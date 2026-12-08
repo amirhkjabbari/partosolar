@@ -1,0 +1,136 @@
+﻿{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "products": "Products",
+    "epc": "EPC",
+    "projects": "Projects",
+    "contact": "Contact",
+    "quote": "Get a Quote"
+  },
+  "hero": {
+    "title1": "POWERING",
+    "title2": "TOMORROW",
+    "subtitle": "International solar energy technology and EPC company delivering utility-scale photovoltaic solutions across borders.",
+    "cta1": "Explore Our Solutions",
+    "cta2": "Start Your Solar Project"
+  },
+  "about": {
+    "title": "Engineering Energy. Building the Future.",
+    "subtitle": "PARTOSOLAR is a technology-driven solar energy company specializing in EPC of utility-scale photovoltaic power plants.",
+    "capabilities": {
+      "title": "Our Capabilities",
+      "items": [
+        "Global procurement network across China, Europe, and the Middle East",
+        "Tier-1 equipment sourcing with full traceability",
+        "Advanced PV system design and yield optimization",
+        "Smart inverter and BESS integration",
+        "Turnkey EPC from feasibility to commissioning",
+        "MV/HV substation engineering",
+        "25-year O&M and performance monitoring"
+      ]
+    },
+    "stats": {
+      "capacity": "MW Delivered",
+      "projects": "Projects Completed",
+      "countries": "Countries Served",
+      "experience": "Years Experience"
+    }
+  },
+  "products": {
+    "title": "Our Solutions",
+    "subtitle": "Tier-1 solar equipment and integrated energy systems for utility, commercial, and industrial applications.",
+    "all": "All Products",
+    "viewDetails": "View Details",
+    "requestQuote": "Request a Quote",
+    "downloadDatasheet": "Download Datasheet",
+    "specifications": "Technical Specifications",
+    "manufacturer": "Manufacturer",
+    "category": "Category",
+    "categories": {
+      "panels": "Solar Panels",
+      "inverters": "Inverters",
+      "storage": "Battery Storage",
+      "electrical": "Electrical Equipment",
+      "systems": "Complete Systems"
+    }
+  },
+  "epc": {
+    "title": "Engineering, Procurement & Construction",
+    "subtitle": "End-to-end solar power plant delivery from site assessment to grid connection.",
+    "cta": "Start Your Project"
+  },
+  "projects": {
+    "title": "Our Projects",
+    "subtitle": "A portfolio of utility-scale solar installations across multiple regions.",
+    "capacity": "Capacity",
+    "location": "Location",
+    "type": "Type",
+    "technology": "Technology"
+  },
+  "contact": {
+    "title": "Let's Build Something Remarkable",
+    "subtitle": "Whether you're planning a utility-scale solar farm or need procurement support, our engineering team is ready to help.",
+    "info": {
+      "title": "Contact Information",
+      "email": "Email",
+      "phone": "Phone",
+      "whatsapp": "WhatsApp",
+      "office": "Office"
+    },
+    "form": {
+      "name": "Full Name",
+      "company": "Company",
+      "email": "Email Address",
+      "phone": "Phone Number",
+      "country": "Country",
+      "projectType": "Project Type",
+      "capacity": "Estimated Capacity",
+      "interest": "Area of Interest",
+      "description": "Project Description",
+      "submit": "Send Inquiry",
+      "success": "Your inquiry has been received. We will contact you within one business day.",
+      "error": "Something went wrong. Please try again."
+    },
+    "projectTypes": {
+      "panels": "Solar Panels",
+      "inverters": "Inverters",
+      "storage": "Battery Storage",
+      "commercial": "Commercial Solar",
+      "industrial": "Industrial Solar",
+      "utility": "Utility-Scale",
+      "epc": "Full EPC"
+    }
+  },
+  "footer": {
+    "tagline": "International solar energy technology and EPC company. Engineering energy, building the future.",
+    "copyright": "© 2026 PARTOSOLAR. All rights reserved.",
+    "sections": {
+      "company": "Company",
+      "solutions": "Solutions",
+      "contact": "Contact"
+    }
+  },
+  "scene": {
+    "stages": [
+      { "title": "Site Assessment & Survey" },
+      { "title": "Foundation Installation" },
+      { "title": "Mounting Structure Assembly" },
+      { "title": "Solar Panel Installation" },
+      { "title": "DC Cabling & Connections" },
+      { "title": "Inverter Integration" },
+      { "title": "Battery Energy Storage" },
+      { "title": "Transformer & Grid Connection" },
+      { "title": "System Commissioning" },
+      { "title": "Full Solar Farm Operational" }
+    ],
+    "final": {
+      "title1": "Your Solar Farm,",
+      "title2": "Ready to Power the Future.",
+      "cta": "Start Your Project"
+    }
+  },
+  "common": {
+    "loading": "Loading..."
+  }
+}
