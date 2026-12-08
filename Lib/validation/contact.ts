@@ -1,15 +1,25 @@
-import { z } from 'zod';
+﻿export interface ContactFormData {
+  name: string;
+  company?: string;
+  email: string;
+  phone?: string;
+  country?: string;
+  projectType?: string;
+  capacity?: string;
+  interest?: string;
+  description?: string;
+}
 
-export const contactSchema = z.object({
-  name: z.string().min(2).max(100),
-  company: z.string().min(2).max(150).optional(),
-  country: z.string().min(2).max(80),
-  email: z.string().email(),
-  phone: z.string().min(6).max(30),
-  projectType: z.enum(['panels', 'inverters', 'storage', 'commercial', 'industrial', 'utility', 'epc']),
-  capacity: z.string().optional(),
-  interest: z.string().max(500).optional(),
-  description: z.string().min(10).max(3000),
-});
+export function validateContactForm(data: ContactFormData): { valid: boolean; errors: Record<string, string> } {
+  const errors: Record<string, string> = {};
 
-export type ContactFormData = z.infer<typeof contactSchema>;
+  if (!data.name || data.name.trim().length < 2) {
+    errors.name = 'Name is required (min 2 characters)';
+  }
+
+  if (!data.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+    errors.email = 'Valid email is required';
+  }
+
+  return { valid: Object.keys(errors).length === 0, errors };
+}

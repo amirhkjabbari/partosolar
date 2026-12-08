@@ -1,4 +1,4 @@
-export interface EPCStage {
+﻿export interface EPCStage {
   id: number;
   title: { en: string; fa: string };
   description: { en: string; fa: string };
@@ -8,110 +8,47 @@ export interface EPCStage {
 export const epcStages: EPCStage[] = [
   {
     id: 1,
-    title: { en: 'Feasibility Study', fa: 'مطالعات امکان‌سنجی' },
-    description: {
-      en: 'Technical and economic assessment of the proposed solar project site.',
-      fa: 'ارزیابی فنی و اقتصادی سایت پروژه خورشیدی پیشنهادی.',
-    },
+    title: { en: 'Site Assessment & Survey', fa: 'ارزیابی و نقشه‌برداری سایت' },
+    description: { en: 'Comprehensive site analysis including solar irradiance, topography, and grid connectivity.', fa: 'تحلیل جامع سایت شامل تابش خورشیدی، توپوگرافی و اتصال به شبکه.' },
     deliverables: {
-      en: ['Site assessment report', 'Preliminary energy yield', 'Financial model'],
-      fa: ['گزارش ارزیابی سایت', 'تولید انرژی اولیه', 'مدل مالی'],
+      en: ['Solar resource assessment', 'Topographic survey', 'Geotechnical analysis', 'Grid connection feasibility'],
+      fa: ['ارزیابی منابع خورشیدی', 'نقشه‌برداری توپوگرافی', 'تحلیل ژئوتکنیک', 'امکان‌سنجی اتصال به شبکه'],
     },
   },
   {
     id: 2,
-    title: { en: 'Site Survey & Topography', fa: 'نقشه‌برداری و توپوگرافی' },
-    description: {
-      en: 'Detailed topographic and geotechnical surveys to define the project layout.',
-      fa: 'نقشه‌برداری دقیق توپوگرافی و ژئوتکنیک برای تعریف چیدمان پروژه.',
-    },
+    title: { en: 'Engineering & Design', fa: 'مهندسی و طراحی' },
+    description: { en: 'Detailed engineering design of PV system, electrical infrastructure, and civil works.', fa: 'طراحی مهندسی دقیق سیستم PV، زیرساخت الکتریکی و کارهای عمرانی.' },
     deliverables: {
-      en: ['Topographic map', 'Geotechnical report', 'Site layout'],
-      fa: ['نقشه توپوگرافی', 'گزارش ژئوتکنیک', 'طرح سایت'],
+      en: ['PV system layout', 'Single-line diagrams', 'Civil & structural drawings', 'Yield simulation report'],
+      fa: ['چیدمان سیستم PV', 'دیاگرام‌های تک‌خطی', 'نقشه‌های عمرانی و سازه‌ای', 'گزارش شبیه‌سازی بازده'],
     },
   },
   {
     id: 3,
-    title: { en: 'Energy Yield Assessment', fa: 'ارزیابی تولید انرژی' },
-    description: {
-      en: 'PVsyst simulation and long-term energy production modeling.',
-      fa: 'شبیه‌سازی PVsyst و مدل‌سازی تولید انرژی بلندمدت.',
-    },
+    title: { en: 'Procurement', fa: 'تأمین تجهیزات' },
+    description: { en: 'Global sourcing of Tier-1 equipment with full traceability and quality assurance.', fa: 'تأمین جهانی تجهیزات Tier-1 با قابلیت ردیابی کامل و تضمین کیفیت.' },
     deliverables: {
-      en: ['PVsyst report', 'P50/P90 estimates', 'Loss diagram'],
-      fa: ['گزارش PVsyst', 'تخمین P50/P90', 'نمودار تلفات'],
+      en: ['Vendor qualification', 'Equipment procurement', 'Quality inspection', 'Logistics coordination'],
+      fa: ['صلاحیت‌سنجی تأمین‌کنندگان', 'خرید تجهیزات', 'بازرسی کیفیت', 'هماهنگی لجستیک'],
     },
   },
   {
     id: 4,
-    title: { en: 'Electrical Engineering', fa: 'مهندسی الکتریکال' },
-    description: {
-      en: 'Detailed electrical design including single-line diagrams, cable sizing, and protection.',
-      fa: 'طراحی الکتریکی دقیق شامل نقشه‌های تک‌خطی، سایزینگ کابل و حفاظت.',
-    },
+    title: { en: 'Construction', fa: 'ساخت و نصب' },
+    description: { en: 'Professional installation of all system components following international standards.', fa: 'نصب حرفه‌ای تمام اجزای سیستم مطابق استانداردهای بین‌المللی.' },
     deliverables: {
-      en: ['Single-line diagrams', 'Cable schedules', 'Protection coordination'],
-      fa: ['نقشه تک‌خطی', 'جدول کابل', 'هماهنگی حفاظتی'],
+      en: ['Civil works', 'Mounting structure installation', 'Panel installation', 'Electrical wiring'],
+      fa: ['کارهای عمرانی', 'نصب سازه نگهدارنده', 'نصب پنل‌ها', 'کابل‌کشی الکتریکی'],
     },
   },
   {
     id: 5,
-    title: { en: 'Civil & Structural Engineering', fa: 'مهندسی عمران و سازه' },
-    description: {
-      en: 'Foundation design, mounting structure engineering, and civil works.',
-      fa: 'طراحی فونداسیون، مهندسی سازه نگهدارنده و عملیات عمرانی.',
-    },
+    title: { en: 'Commissioning & Handover', fa: 'راه‌اندازی و تحویل' },
+    description: { en: 'System testing, performance verification, and official handover to the client.', fa: 'تست سیستم، تأیید عملکرد و تحویل رسمی به کارفرما.' },
     deliverables: {
-      en: ['Foundation drawings', 'Structural calculations', 'Civil BoQ'],
-      fa: ['نقشه فونداسیون', 'محاسبات سازه', 'فهرست بهای عمرانی'],
-    },
-  },
-  {
-    id: 6,
-    title: { en: 'Procurement & Logistics', fa: 'تدارکات و لجستیک' },
-    description: {
-      en: 'Sourcing of Tier-1 equipment, international shipping, and customs clearance.',
-      fa: 'تأمین تجهیزات Tier-1، حمل‌ونقل بین‌المللی و ترخیص کالا.',
-    },
-    deliverables: {
-      en: ['Vendor list', 'Purchase orders', 'Logistics plan'],
-      fa: ['لیست تأمین‌کنندگان', 'سفارش خرید', 'برنامه لجستیک'],
-    },
-  },
-  {
-    id: 7,
-    title: { en: 'Construction & Installation', fa: 'ساخت و نصب' },
-    description: {
-      en: 'Civil works, mounting structure installation, and PV module mounting.',
-      fa: 'عملیات عمرانی، نصب سازه نگهدارنده و نصب ماژول‌های PV.',
-    },
-    deliverables: {
-      en: ['Construction schedule', 'Installation reports', 'HSE documentation'],
-      fa: ['برنامه زمان‌بندی ساخت', 'گزارش نصب', 'مستندات HSE'],
-    },
-  },
-  {
-    id: 8,
-    title: { en: 'Testing & Commissioning', fa: 'آزمایش و راه‌اندازی' },
-    description: {
-      en: 'Electrical testing, grid synchronization, and performance verification.',
-      fa: 'آزمایش‌های الکتریکی، اتصال به شبکه و تأیید عملکرد.',
-    },
-    deliverables: {
-      en: ['Commissioning report', 'Performance ratio', 'Grid compliance'],
-      fa: ['گزارش راه‌اندازی', 'نسبت عملکرد', 'تأییدیه شبکه'],
-    },
-  },
-  {
-    id: 9,
-    title: { en: 'Operation & Maintenance', fa: 'بهره‌برداری و نگهداری' },
-    description: {
-      en: 'Long-term O&M services including monitoring, cleaning, and preventive maintenance.',
-      fa: 'خدمات O&M بلندمدت شامل مانیتورینگ، شست‌وشو و نگهداری پیشگیرانه.',
-    },
-    deliverables: {
-      en: ['SCADA monitoring', 'O&M plan', 'Performance reports'],
-      fa: ['مانیتورینگ SCADA', 'برنامه O&M', 'گزارش عملکرد'],
+      en: ['Performance testing', 'Grid synchronization', 'Documentation package', 'Training & handover'],
+      fa: ['تست عملکرد', 'همگام‌سازی با شبکه', 'بسته مستندات', 'آموزش و تحویل'],
     },
   },
 ];
