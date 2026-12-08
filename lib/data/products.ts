@@ -7,6 +7,8 @@ export interface Product {
   category: ProductCategory;
   manufacturer: string;
   featured?: boolean;
+  datasheet?: string;
+  specs: { label: { en: string; fa: string }; value: string }[];
 }
 
 export const categoryLabels: Record<ProductCategory, { en: string; fa: string }> = {
@@ -25,6 +27,13 @@ export const products: Product[] = [
     category: 'panels',
     manufacturer: 'LONGi Solar',
     featured: true,
+    datasheet: '/datasheets/longi-himalaya-550.pdf',
+    specs: [
+      { label: { en: 'Power Output', fa: 'توان خروجی' }, value: '550W' },
+      { label: { en: 'Efficiency', fa: 'بازده' }, value: '21.3%' },
+      { label: { en: 'Cell Type', fa: 'نوع سلول' }, value: 'Monocrystalline' },
+      { label: { en: 'Warranty', fa: 'گارانتی' }, value: '25 years' },
+    ],
   },
   {
     slug: 'topcon-bifacial-580w',
@@ -32,6 +41,13 @@ export const products: Product[] = [
     shortDesc: { en: 'Bifacial TOPCon technology for maximum energy yield.', fa: 'فناوری دوطرفه TOPCon برای حداکثر بازده انرژی.' },
     category: 'panels',
     manufacturer: 'JinkoSolar',
+    datasheet: '/datasheets/jinko-tiger-neo-580.pdf',
+    specs: [
+      { label: { en: 'Power Output', fa: 'توان خروجی' }, value: '580W' },
+      { label: { en: 'Efficiency', fa: 'بازده' }, value: '22.1%' },
+      { label: { en: 'Cell Type', fa: 'نوع سلول' }, value: 'TOPCon Bifacial' },
+      { label: { en: 'Warranty', fa: 'گارانتی' }, value: '30 years' },
+    ],
   },
   {
     slug: 'string-inverter-100kw',
@@ -40,6 +56,13 @@ export const products: Product[] = [
     category: 'inverters',
     manufacturer: 'Huawei',
     featured: true,
+    datasheet: '/datasheets/huawei-sun2000-100ktl.pdf',
+    specs: [
+      { label: { en: 'Rated Power', fa: 'توان نامی' }, value: '100kW' },
+      { label: { en: 'Max Efficiency', fa: 'حداکثر بازده' }, value: '98.6%' },
+      { label: { en: 'MPPT Channels', fa: 'کانال‌های MPPT' }, value: '10' },
+      { label: { en: 'Warranty', fa: 'گارانتی' }, value: '10 years' },
+    ],
   },
   {
     slug: 'central-inverter-2mw',
@@ -47,6 +70,13 @@ export const products: Product[] = [
     shortDesc: { en: 'Utility-scale central inverter for large solar farms.', fa: 'اینورتر مرکزی مقیاس بزرگ برای نیروگاه‌های خورشیدی.' },
     category: 'inverters',
     manufacturer: 'Sungrow',
+    datasheet: '/datasheets/sungrow-2mwh.pdf',
+    specs: [
+      { label: { en: 'Rated Power', fa: 'توان نامی' }, value: '2MW' },
+      { label: { en: 'Max Efficiency', fa: 'حداکثر بازده' }, value: '99.0%' },
+      { label: { en: 'Input Voltage', fa: 'ولتاژ ورودی' }, value: '1500V DC' },
+      { label: { en: 'Warranty', fa: 'گارانتی' }, value: '10 years' },
+    ],
   },
   {
     slug: 'lifepo4-bess-100kwh',
@@ -55,6 +85,13 @@ export const products: Product[] = [
     category: 'storage',
     manufacturer: 'BYD',
     featured: true,
+    datasheet: '/datasheets/byd-hvm-100.pdf',
+    specs: [
+      { label: { en: 'Capacity', fa: 'ظرفیت' }, value: '100kWh' },
+      { label: { en: 'Chemistry', fa: 'شیمی' }, value: 'LiFePO4' },
+      { label: { en: 'Cycle Life', fa: 'عمر چرخه' }, value: '6000 cycles' },
+      { label: { en: 'Warranty', fa: 'گارانتی' }, value: '10 years' },
+    ],
   },
   {
     slug: 'containerized-bess-2mwh',
@@ -62,5 +99,28 @@ export const products: Product[] = [
     shortDesc: { en: '20ft containerized battery energy storage solution.', fa: 'راهکار ذخیره‌سازی انرژی باتری کانتینری ۲۰ فوت.' },
     category: 'storage',
     manufacturer: 'CATL',
+    datasheet: '/datasheets/catl-containerized-2mwh.pdf',
+    specs: [
+      { label: { en: 'Capacity', fa: 'ظرفیت' }, value: '2MWh' },
+      { label: { en: 'Chemistry', fa: 'شیمی' }, value: 'LiFePO4' },
+      { label: { en: 'Container Size', fa: 'اندازه کانتینر' }, value: '20ft' },
+      { label: { en: 'Warranty', fa: 'گارانتی' }, value: '15 years' },
+    ],
   },
 ];
+
+export function getProductBySlug(slug: string) {
+  return products.find((p) => p.slug === slug);
+}
+
+export function getFeaturedProducts() {
+  return products.filter((p) => p.featured);
+}
+
+export function getProductsByCategory(category: ProductCategory) {
+  return products.filter((p) => p.category === category);
+}
+
+export function getAllSlugs() {
+  return products.map((p) => p.slug);
+}
