@@ -1,0 +1,3786 @@
+﻿
+===== C:\Users\LENOVO\Desktop\partosolar\app\api\route.ts =====
+
+import { NextResponse } from 'next/server';
+
+export async function POST(request: Request) {
+  try {
+    const data = await request.json();
+    const { name, email } = data;
+
+    if (!name || !email) {
+      return NextResponse.json(
+        { success: false, error: 'Missing required fields' },
+        { status: 400 }
+      );
+    }
+
+    return NextResponse.json({ success: true });
+  } catch {
+    return NextResponse.json(
+      { success: false, error: 'Invalid request' },
+      { status: 400 }
+    );
+  }
+}
+
+export async function GET() {
+  return NextResponse.json({ status: 'ok' });
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\app\studio\[[...index]]\page.tsx =====
+
+'use client'
+
+import { NextStudio } from 'next-sanity/studio'
+import config from '../../../sanity.config'
+
+export default function StudioPage() {
+  return <NextStudio config={config} />
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\app\[locale]\about\page.tsx =====
+
+import { getDictionary } from '@/lib/i18n/get-dictionary';
+import type { Locale } from '@/lib/i18n/config';
+import { SectionTitle } from '@/components/ui/SectionTitle';
+import { Button } from '@/components/ui/Button';
+import { Zap, Cpu, Battery, Plug, LayoutGrid, ArrowRight, Shield, Globe, Award } from 'lucide-react';
+import type { Metadata } from 'next';
+
+interface Props {
+  params: { locale: string };
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const dict = await getDictionary(params.locale as Locale);
+  return {
+    title: `PARTOSOLAR â€” ${dict.about.title}`,
+    description: dict.about.subtitle,
+  };
+}
+
+export default async function AboutPage({ params }: Props) {
+  const dict = await getDictionary(params.locale as Locale);
+  const locale = params.locale as Locale;
+
+  const capabilities = [
+    { icon: Globe, title: dict.about.capabilities.items[0] },
+    { icon: Shield, title: dict.about.capabilities.items[1] },
+    { icon: Zap, title: dict.about.capabilities.items[2] },
+    { icon: Cpu, title: dict.about.capabilities.items[3] },
+    { icon: LayoutGrid, title: dict.about.capabilities.items[4] },
+    { icon: Plug, title: dict.about.capabilities.items[5] },
+    { icon: Battery, title: dict.about.capabilities.items[6] },
+  ];
+
+  const stats = [
+    { v: '500+', l: dict.about.stats.capacity },
+    { v: '40+', l: dict.about.stats.projects },
+    { v: '15+', l: dict.about.stats.countries },
+    { v: '20+', l: dict.about.stats.experience },
+  ];
+
+  return (
+    <div className="pt-20">
+      {/* Hero */}
+      <section className="relative py-24 md:py-32 bg-gradient-to-b from-brand-bg to-brand-bg-alt overflow-hidden">
+        <div className="absolute inset-0 bg-grid-pattern opacity-20" />
+        <div className="absolute top-0 right-0 w-96 h-96 bg-brand-gold/10 rounded-full blur-3xl" />
+        <div className="relative max-w-5xl mx-auto px-6 text-center">
+          <SectionTitle
+            eyebrow={dict.about.capabilities.title}
+            title={dict.about.title}
+            subtitle={dict.about.subtitle}
+          />
+        </div>
+      </section>
+
+      {/* Capabilities */}
+      <section className="relative py-24 bg-brand-bg">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {capabilities.map((cap, i) => (
+              <div
+                key={i}
+                className="group p-6 rounded-2xl bg-gradient-to-br from-white/5 to-transparent border border-white/5 hover:border-brand-gold/40 transition-all"
+              >
+                <div className="w-12 h-12 rounded-xl bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                  <cap.icon className="w-6 h-6 text-brand-gold" strokeWidth={1.8} />
+                </div>
+                <p className="text-sm text-brand-gray/80 leading-relaxed">{cap.title}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Stats */}
+      <section className="relative py-24 bg-gradient-to-br from-brand-bg-alt to-brand-bg">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {stats.map((s, i) => (
+              <div key={i} className="text-center">
+                <div className="text-5xl md:text-6xl font-black text-gradient-gold mb-2">{s.v}</div>
+                <div className="text-sm text-brand-gray/60 uppercase tracking-wider">{s.l}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="relative py-24 bg-brand-bg">
+        <div className="max-w-4xl mx-auto px-6 text-center">
+          <h2 className="text-3xl md:text-5xl font-black text-white mb-6">
+            {dict.contact.title}
+          </h2>
+          <p className="text-brand-gray/70 mb-10 max-w-2xl mx-auto">
+            {dict.contact.subtitle}
+          </p>
+          <Button href={`/${locale}/contact`} size="lg">
+            {dict.epc.cta}
+            <ArrowRight className="w-4 h-4" />
+          </Button>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\app\[locale]\contact\page.tsx =====
+
+import { getDictionary } from '@/lib/i18n/get-dictionary';
+import type { Locale } from '@/lib/i18n/config';
+import { SectionTitle } from '@/components/ui/SectionTitle';
+import { ContactForm } from '@/components/contact/ContactForm';
+import { Mail, Phone, MessageCircle, MapPin, Clock } from 'lucide-react';
+import type { Metadata } from 'next';
+
+interface Props {
+  params: { locale: string };
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const dict = await getDictionary(params.locale as Locale);
+  return {
+    title: `PARTOSOLAR â€” ${dict.contact.title}`,
+    description: dict.contact.subtitle,
+  };
+}
+
+export default async function ContactPage({ params }: Props) {
+  const dict = await getDictionary(params.locale as Locale);
+  const locale = params.locale as Locale;
+  const lang = locale as 'en' | 'fa';
+
+  const contactInfo = [
+    {
+      icon: Mail,
+      label: dict.contact.info.email,
+      value: 'contact@partosolar.com',
+      href: 'mailto:contact@partosolar.com',
+    },
+    {
+      icon: Phone,
+      label: dict.contact.info.phone,
+      value: '+98 21 8800 0000',
+      href: 'tel:+982188000000',
+    },
+    {
+      icon: MessageCircle,
+      label: dict.contact.info.whatsapp,
+      value: '+98 912 345 6789',
+      href: 'https://wa.me/989123456789',
+    },
+    {
+      icon: MapPin,
+      label: dict.contact.info.office,
+      value: lang === 'en' ? 'Tehran آ· Dubai آ· Shanghai' : 'طھظ‡ط±ط§ظ† آ· ط¯ط¨غŒ آ· ط´ط§ظ†ع¯ظ‡ط§غŒ',
+      href: null,
+    },
+    {
+      icon: Clock,
+      label: lang === 'en' ? 'Working Hours' : 'ط³ط§ط¹ط§طھ ع©ط§ط±غŒ',
+      value: lang === 'en' ? 'Sunâ€“Thu, 9:00â€“18:00' : 'غŒع©ط´ظ†ط¨ظ‡â€“ظ¾ظ†ط¬â€Œط´ظ†ط¨ظ‡طŒ غ¹:غ°غ°â€“غ±غ¸:غ°غ°',
+      href: null,
+    },
+  ];
+
+  return (
+    <div className="pt-20">
+      {/* Hero */}
+      <section className="relative py-24 md:py-32 bg-gradient-to-b from-brand-bg to-brand-bg-alt overflow-hidden">
+        <div className="absolute inset-0 bg-grid-pattern opacity-20" />
+        <div className="absolute top-0 right-0 w-96 h-96 bg-brand-gold/10 rounded-full blur-3xl" />
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-brand-blue/10 rounded-full blur-3xl" />
+        <div className="relative max-w-5xl mx-auto px-6 text-center">
+          <SectionTitle
+            eyebrow={dict.nav.contact}
+            title={dict.contact.title}
+            subtitle={dict.contact.subtitle}
+          />
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section className="relative py-24 bg-brand-bg">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-12">
+            {/* Form */}
+            <div className="lg:col-span-3">
+              <div className="p-8 md:p-10 rounded-2xl bg-gradient-to-br from-white/5 to-transparent border border-white/5">
+                <h3 className="text-2xl font-bold text-white mb-6">
+                  {dict.contact.form.submit}
+                </h3>
+                <ContactForm />
+              </div>
+            </div>
+
+            {/* Contact Info */}
+            <div className="lg:col-span-2">
+              <div className="sticky top-28 space-y-4">
+                <h3 className="text-2xl font-bold text-white mb-6">
+                  {dict.contact.info.title}
+                </h3>
+                {contactInfo.map((info, i) => (
+                  <div
+                    key={i}
+                    className="group p-5 rounded-xl bg-gradient-to-br from-white/5 to-transparent border border-white/5 hover:border-brand-gold/40 transition-all"
+                  >
+                    <div className="flex items-start gap-4">
+                      <div className="w-10 h-10 rounded-lg bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                        <info.icon className="w-5 h-5 text-brand-gold" strokeWidth={1.8} />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-xs uppercase tracking-wider text-brand-gray/50 mb-1">
+                          {info.label}
+                        </div>
+                        {info.href ? (
+                          <a
+                            href={info.href}
+                            target={info.href.startsWith('http') ? '_blank' : undefined}
+                            rel="noopener noreferrer"
+                            className="text-sm font-semibold text-white hover:text-brand-gold transition-colors break-all"
+                            dir={info.value.includes('+') ? 'ltr' : undefined}
+                          >
+                            {info.value}
+                          </a>
+                        ) : (
+                          <div className="text-sm font-semibold text-white">{info.value}</div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+
+                {/* Office locations */}
+                <div className="mt-8 p-5 rounded-xl bg-gradient-to-br from-brand-gold/5 to-transparent border border-brand-gold/20">
+                  <h4 className="text-sm font-bold text-brand-gold uppercase tracking-wider mb-3">
+                    {lang === 'en' ? 'Global Presence' : 'ط­ط¶ظˆط± ط¬ظ‡ط§ظ†غŒ'}
+                  </h4>
+                  <ul className="space-y-2 text-sm text-brand-gray/70">
+                    <li>ًں‡®ًں‡· {lang === 'en' ? 'Tehran, Iran (Headquarters)' : 'طھظ‡ط±ط§ظ†طŒ ط§غŒط±ط§ظ† (ط¯ظپطھط± ظ…ط±ع©ط²غŒ)'}</li>
+                    <li>ًں‡¦ًں‡ھ {lang === 'en' ? 'Dubai, UAE (Middle East)' : 'ط¯ط¨غŒطŒ ط§ظ…ط§ط±ط§طھ (ط®ط§ظˆط±ظ…غŒط§ظ†ظ‡)'}</li>
+                    <li>ًں‡¨ًں‡³ {lang === 'en' ? 'Shanghai, China (Asia Pacific)' : 'ط´ط§ظ†ع¯ظ‡ط§غŒطŒ ع†غŒظ† (ط¢ط³غŒط§ ظˆ ط§ظ‚غŒط§ظ†ظˆط³غŒظ‡)'}</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Map / Location visual */}
+      <section className="relative py-24 bg-gradient-to-br from-brand-bg-alt to-brand-bg">
+        <div className="max-w-6xl mx-auto px-6 text-center">
+          <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
+            {lang === 'en' ? 'Serving Clients Worldwide' : 'ط®ط¯ظ…طھâ€Œط±ط³ط§ظ†غŒ ط¨ظ‡ ظ…ط´طھط±غŒط§ظ† ط¯ط± ط³ط±ط§ط³ط± ط¬ظ‡ط§ظ†'}
+          </h3>
+          <p className="text-brand-gray/70 mb-10 max-w-2xl mx-auto">
+            {lang === 'en'
+              ? 'From the Middle East to Asia Pacific, our engineering teams deliver solar solutions across borders.'
+              : 'طھغŒظ…â€Œظ‡ط§غŒ ظ…ظ‡ظ†ط¯ط³غŒ ظ…ط§ ط§ط² ط®ط§ظˆط±ظ…غŒط§ظ†ظ‡ طھط§ ط¢ط³غŒط§ ظˆ ط§ظ‚غŒط§ظ†ظˆط³غŒظ‡طŒ ط±ط§ظ‡ع©ط§ط±ظ‡ط§غŒ ط®ظˆط±ط´غŒط¯غŒ ط±ط§ ط¯ط± ظ…ط±ط²ظ‡ط§ ط§ط±ط§ط¦ظ‡ ظ…غŒâ€Œط¯ظ‡ظ†ط¯.'}
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              { flag: 'ًں‡®ًں‡·', city: lang === 'en' ? 'Tehran' : 'طھظ‡ط±ط§ظ†', role: lang === 'en' ? 'HQ & Engineering' : 'ط¯ظپطھط± ظ…ط±ع©ط²غŒ ظˆ ظ…ظ‡ظ†ط¯ط³غŒ' },
+              { flag: 'ًں‡¦ًں‡ھ', city: lang === 'en' ? 'Dubai' : 'ط¯ط¨غŒ', role: lang === 'en' ? 'Middle East Operations' : 'ط¹ظ…ظ„غŒط§طھ ط®ط§ظˆط±ظ…غŒط§ظ†ظ‡' },
+              { flag: 'ًں‡¨ًں‡³', city: lang === 'en' ? 'Shanghai' : 'ط´ط§ظ†ع¯ظ‡ط§غŒ', role: lang === 'en' ? 'Procurement & Logistics' : 'طھط¯ط§ط±ع©ط§طھ ظˆ ظ„ط¬ط³طھغŒع©' },
+            ].map((loc, i) => (
+              <div
+                key={i}
+                className="p-8 rounded-2xl bg-gradient-to-br from-white/5 to-transparent border border-white/5 hover:border-brand-gold/40 transition-all"
+              >
+                <div className="text-5xl mb-4">{loc.flag}</div>
+                <h4 className="text-xl font-bold text-white mb-2">{loc.city}</h4>
+                <p className="text-sm text-brand-gray/60">{loc.role}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\app\[locale]\epc\page.tsx =====
+
+import { getDictionary } from '@/lib/i18n/get-dictionary';
+import type { Locale } from '@/lib/i18n/config';
+import { EPCScrollController } from '@/components/3d/EPCScrollController';
+import { EPCTimeline } from '@/components/epc/EPCTimeline';
+import { SectionTitle } from '@/components/ui/SectionTitle';
+import { Button } from '@/components/ui/Button';
+import { ArrowRight, Shield, Clock, Award, Users } from 'lucide-react';
+import type { Metadata } from 'next';
+
+interface Props {
+  params: { locale: string };
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const dict = await getDictionary(params.locale as Locale);
+  return {
+    title: `PARTOSOLAR â€” ${dict.epc.title}`,
+    description: dict.epc.subtitle,
+  };
+}
+
+export default async function EPCPage({ params }: Props) {
+  const dict = await getDictionary(params.locale as Locale);
+  const locale = params.locale as Locale;
+
+  const advantages = [
+    { icon: Shield, title: 'Quality Assurance', desc: 'Tier-1 equipment and international standards compliance.' },
+    { icon: Clock, title: 'On-Time Delivery', desc: 'Proven project management with strict milestone tracking.' },
+    { icon: Award, title: 'Certified Team', desc: 'Licensed engineers with 20+ years of combined experience.' },
+    { icon: Users, title: 'End-to-End Support', desc: 'From feasibility study to 25-year O&M services.' },
+  ];
+
+  return (
+    <div className="pt-20">
+      {/* 3D Scroll Experience */}
+      <EPCScrollController />
+
+      {/* Timeline Section */}
+      <section className="relative py-24 md:py-32 bg-gradient-to-b from-brand-bg to-brand-bg-alt">
+        <div className="max-w-6xl mx-auto px-6">
+          <SectionTitle
+            eyebrow={dict.epc.title}
+            title={dict.epc.title}
+            subtitle={dict.epc.subtitle}
+          />
+          <EPCTimeline />
+        </div>
+      </section>
+
+      {/* Advantages */}
+      <section className="relative py-24 bg-brand-bg">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {advantages.map((a, i) => (
+              <div
+                key={i}
+                className="p-6 rounded-2xl bg-gradient-to-br from-white/5 to-transparent border border-white/5 hover:border-brand-gold/40 transition-all"
+              >
+                <div className="w-12 h-12 rounded-xl bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center mb-4">
+                  <a.icon className="w-6 h-6 text-brand-gold" strokeWidth={1.8} />
+                </div>
+                <h3 className="text-lg font-bold text-white mb-2">{a.title}</h3>
+                <p className="text-sm text-brand-gray/70 leading-relaxed">{a.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="relative py-24 bg-gradient-to-br from-brand-bg-alt to-brand-bg">
+        <div className="max-w-4xl mx-auto px-6 text-center">
+          <h2 className="text-3xl md:text-5xl font-black text-white mb-6">
+            {dict.contact.title}
+          </h2>
+          <p className="text-brand-gray/70 mb-10 max-w-2xl mx-auto">
+            {dict.contact.subtitle}
+          </p>
+          <Button href={`/${locale}/contact`} size="lg">
+            {dict.epc.cta}
+            <ArrowRight className="w-4 h-4" />
+          </Button>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\app\[locale]\products\[slug]\page.tsx =====
+
+import { getDictionary } from '@/lib/i18n/get-dictionary';
+import type { Locale } from '@/lib/i18n/config';
+import { getProductBySlug, products, categoryLabels } from '@/lib/data/products';
+import { SectionTitle } from '@/components/ui/SectionTitle';
+import { Button } from '@/components/ui/Button';
+import { ArrowLeft, ArrowRight, Download, Check, Zap, Battery, Cpu, Plug, LayoutGrid } from 'lucide-react';
+import { notFound } from 'next/navigation';
+import type { Metadata } from 'next';
+
+interface Props {
+  params: { locale: string; slug: string };
+}
+
+const categoryIcons = {
+  panels: Zap,
+  inverters: Cpu,
+  storage: Battery,
+  electrical: Plug,
+  systems: LayoutGrid,
+};
+
+export async function generateStaticParams() {
+  return products.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const product = getProductBySlug(params.slug);
+  if (!product) return { title: 'Product not found' };
+  const dict = await getDictionary(params.locale as Locale);
+  return {
+    title: `PARTOSOLAR â€” ${product.name[params.locale as 'en' | 'fa']}`,
+    description: product.shortDesc[params.locale as 'en' | 'fa'],
+  };
+}
+
+export default async function ProductDetailPage({ params }: Props) {
+  const product = getProductBySlug(params.slug);
+  if (!product) notFound();
+
+  const dict = await getDictionary(params.locale as Locale);
+  const locale = params.locale as Locale;
+  const lang = locale as 'en' | 'fa';
+  const Icon = categoryIcons[product.category];
+
+  return (
+    <div className="pt-20">
+      {/* Hero */}
+      <section className="relative py-24 md:py-32 bg-gradient-to-b from-brand-bg to-brand-bg-alt overflow-hidden">
+        <div className="absolute inset-0 bg-grid-pattern opacity-20" />
+        <div className="relative max-w-6xl mx-auto px-6">
+          <a
+            href={`/${locale}/products`}
+            className="inline-flex items-center gap-2 text-sm text-brand-gray/60 hover:text-brand-gold transition-colors mb-8"
+          >
+            {lang === 'fa' ? <ArrowRight className="w-4 h-4" /> : <ArrowLeft className="w-4 h-4" />}
+            {dict.products.title}
+          </a>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            {/* Image */}
+            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-gradient-to-br from-brand-blue/10 to-brand-bg-alt border border-white/5">
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="relative">
+                  <div className="absolute inset-0 bg-brand-gold/20 blur-3xl rounded-full" />
+                  <Icon className="relative w-32 h-32 text-brand-gold/80" strokeWidth={1.5} />
+                </div>
+              </div>
+              <div className="absolute top-4 left-4 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-brand-gold bg-brand-bg/80 backdrop-blur-sm rounded-full border border-brand-gold/30">
+                {categoryLabels[product.category][lang]}
+              </div>
+            </div>
+
+            {/* Info */}
+            <div>
+              <h1 className="text-3xl md:text-5xl font-black text-white leading-tight mb-4">
+                {product.name[lang]}
+              </h1>
+              <p className="text-lg text-brand-gray/70 leading-relaxed mb-6">
+                {product.shortDesc[lang]}
+              </p>
+
+              <div className="space-y-3 mb-8">
+                <div className="flex items-center gap-3">
+                  <span className="text-xs uppercase tracking-wider text-brand-gray/50 w-32">
+                    {dict.products.manufacturer}
+                  </span>
+                  <span className="text-sm text-white font-semibold">{product.manufacturer}</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <span className="text-xs uppercase tracking-wider text-brand-gray/50 w-32">
+                    {dict.products.category}
+                  </span>
+                  <span className="text-sm text-white font-semibold">
+                    {categoryLabels[product.category][lang]}
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-3">
+                <Button href={`/${locale}/contact`} size="lg">
+                  {dict.products.requestQuote}
+                </Button>
+                {product.datasheet && (
+                  <Button variant="outline" size="lg">
+                    <Download className="w-4 h-4" />
+                    {dict.products.downloadDatasheet}
+                  </Button>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Specifications */}
+      <section className="relative py-24 bg-brand-bg">
+        <div className="max-w-4xl mx-auto px-6">
+          <SectionTitle
+            eyebrow={dict.products.specifications}
+            title={dict.products.specifications}
+            align="center"
+          />
+          <div className="rounded-2xl bg-gradient-to-br from-white/5 to-transparent border border-white/5 overflow-hidden">
+            {product.specs.map((spec, i) => (
+              <div
+                key={i}
+                className={`flex items-center justify-between px-6 py-5 ${
+                  i !== product.specs.length - 1 ? 'border-b border-white/5' : ''
+                }`}
+              >
+                <span className="text-sm text-brand-gray/70">{spec.label[lang]}</span>
+                <span className="text-sm font-bold text-white">{spec.value}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="relative py-24 bg-gradient-to-br from-brand-bg-alt to-brand-bg">
+        <div className="max-w-4xl mx-auto px-6 text-center">
+          <h2 className="text-3xl md:text-5xl font-black text-white mb-6">
+            {dict.contact.title}
+          </h2>
+          <p className="text-brand-gray/70 mb-10 max-w-2xl mx-auto">
+            {dict.contact.subtitle}
+          </p>
+          <Button href={`/${locale}/contact`} size="lg">
+            {dict.products.requestQuote}
+            <ArrowRight className="w-4 h-4" />
+          </Button>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\app\[locale]\products\page.tsx =====
+
+import { getDictionary } from '@/lib/i18n/get-dictionary';
+import type { Locale } from '@/lib/i18n/config';
+import { SectionTitle } from '@/components/ui/SectionTitle';
+import { ProductCard } from '@/components/products/ProductCard';
+import { getProducts } from '@/lib/sanity/products';
+import { categoryLabels, type ProductCategory } from '@/lib/data/products';
+import type { Metadata } from 'next';
+
+interface Props {
+  params: { locale: string };
+  searchParams: { cat?: string };
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const dict = await getDictionary(params.locale as Locale);
+  return {
+    title: `PARTOSOLAR ? ${dict.products.title}`,
+    description: dict.products.subtitle,
+  };
+}
+
+export default async function ProductsPage({ params, searchParams }: Props) {
+  const dict = await getDictionary(params.locale as Locale);
+  const locale = params.locale as Locale;
+  const lang = locale as 'en' | 'fa';
+  const activeCat = (searchParams.cat as ProductCategory) || null;
+  
+  const allProducts = await getProducts();
+  
+  const filtered = activeCat
+    ? allProducts.filter((p) => p.category === activeCat)
+    : allProducts;
+
+  const categories = Object.entries(categoryLabels) as [ProductCategory, { en: string; fa: string }][];
+
+  return (
+    <div className="pt-20">
+      {/* Hero */}
+      <section className="relative py-24 md:py-32 bg-gradient-to-b from-brand-bg to-brand-bg-alt overflow-hidden">
+        <div className="absolute inset-0 bg-grid-pattern opacity-20" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-brand-blue/10 rounded-full blur-3xl" />
+        <div className="relative max-w-5xl mx-auto px-6 text-center">
+          <SectionTitle
+            eyebrow={dict.products.title}
+            title={dict.products.title}
+            subtitle={dict.products.subtitle}
+          />
+        </div>
+      </section>
+
+      {/* Category filter */}
+      <section className="relative py-12 bg-brand-bg-alt border-y border-white/5">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <a
+              href={`/${locale}/products`}
+              className={`px-5 py-2.5 text-xs font-bold uppercase tracking-wider rounded-full border transition-all ${
+                !activeCat
+                  ? 'bg-brand-gold text-brand-bg border-brand-gold'
+                  : 'bg-white/5 text-brand-gray/70 border-white/10 hover:border-brand-gold/40 hover:text-white'
+              }`}
+            >
+              {dict.products.all}
+            </a>
+            {categories.map(([key, label]) => (
+              <a
+                key={key}
+                href={`/${locale}/products?cat=${key}`}
+                className={`px-5 py-2.5 text-xs font-bold uppercase tracking-wider rounded-full border transition-all ${
+                  activeCat === key
+                    ? 'bg-brand-gold text-brand-bg border-brand-gold'
+                    : 'bg-white/5 text-brand-gray/70 border-white/10 hover:border-brand-gold/40 hover:text-white'
+                }`}
+              >
+                {label[lang]}
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Products grid */}
+      <section className="relative py-24 bg-brand-bg">
+        <div className="max-w-7xl mx-auto px-6">
+          {filtered.length === 0 ? (
+            <div className="text-center py-20">
+              <p className="text-brand-gray/60">No products found in this category.</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+              {filtered.map((product, i) => (
+                <ProductCard key={product._id} product={product} index={i} />
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\app\[locale]\projects\page.tsx =====
+
+import { getDictionary } from '@/lib/i18n/get-dictionary';
+import type { Locale } from '@/lib/i18n/config';
+import { projects } from '@/lib/data/projects';
+import { SectionTitle } from '@/components/ui/SectionTitle';
+import { Button } from '@/components/ui/Button';
+import { MapPin, Zap, Layers, Cpu, ArrowRight } from 'lucide-react';
+import type { Metadata } from 'next';
+
+interface Props {
+  params: { locale: string };
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const dict = await getDictionary(params.locale as Locale);
+  return {
+    title: `PARTOSOLAR â€” ${dict.projects.title}`,
+    description: dict.projects.subtitle,
+  };
+}
+
+export default async function ProjectsPage({ params }: Props) {
+  const dict = await getDictionary(params.locale as Locale);
+  const locale = params.locale as Locale;
+  const lang = locale as 'en' | 'fa';
+
+  const statusColors = {
+    completed: 'bg-green-500/20 text-green-400 border-green-500/30',
+    'in-progress': 'bg-brand-blue/20 text-brand-blue border-brand-blue/30',
+    planned: 'bg-brand-gold/20 text-brand-gold border-brand-gold/30',
+  };
+
+  const statusLabels: Record<string, { en: string; fa: string }> = {
+    completed: { en: 'Completed', fa: 'طھع©ظ…غŒظ„â€Œط´ط¯ظ‡' },
+    'in-progress': { en: 'In Progress', fa: 'ط¯ط± ط­ط§ظ„ ط§ط¬ط±ط§' },
+    planned: { en: 'Planned', fa: 'ط¨ط±ظ†ط§ظ…ظ‡â€Œط±غŒط²غŒâ€Œط´ط¯ظ‡' },
+  };
+
+  return (
+    <div className="pt-20">
+      {/* Hero */}
+      <section className="relative py-24 md:py-32 bg-gradient-to-b from-brand-bg to-brand-bg-alt overflow-hidden">
+        <div className="absolute inset-0 bg-grid-pattern opacity-20" />
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-brand-blue/10 rounded-full blur-3xl" />
+        <div className="relative max-w-5xl mx-auto px-6 text-center">
+          <SectionTitle
+            eyebrow={dict.projects.title}
+            title={dict.projects.title}
+            subtitle={dict.projects.subtitle}
+          />
+        </div>
+      </section>
+
+      {/* Projects Grid */}
+      <section className="relative py-24 bg-brand-bg">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {projects.map((project, i) => (
+              <div
+                key={project.slug}
+                className="group relative rounded-2xl overflow-hidden bg-gradient-to-br from-brand-bg-alt to-brand-bg border border-white/5 hover:border-brand-gold/40 transition-all"
+              >
+                {/* Image area */}
+                <div className="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-brand-blue/10 to-brand-bg">
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="relative">
+                      <div className="absolute inset-0 bg-brand-gold/10 blur-3xl rounded-full" />
+                      <Zap className="relative w-24 h-24 text-brand-gold/60" strokeWidth={1.5} />
+                    </div>
+                  </div>
+                  <div className="absolute top-4 left-4">
+                    <span className={`px-3 py-1.5 text-xs font-bold uppercase tracking-wider rounded-full border ${statusColors[project.status]}`}>
+                      {statusLabels[project.status][lang]}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Content */}
+                <div className="p-6">
+                  <h3 className="text-xl md:text-2xl font-bold text-white mb-3 group-hover:text-brand-gold transition-colors">
+                    {project.name[lang]}
+                  </h3>
+                  <p className="text-sm text-brand-gray/70 leading-relaxed mb-5">
+                    {project.description[lang]}
+                  </p>
+
+                  <div className="grid grid-cols-2 gap-4 pt-4 border-t border-white/5">
+                    <div>
+                      <div className="flex items-center gap-1.5 text-xs text-brand-gray/50 mb-1">
+                        <Zap className="w-3 h-3" />
+                        {dict.projects.capacity}
+                      </div>
+                      <div className="text-sm font-bold text-white">{project.capacity}</div>
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-1.5 text-xs text-brand-gray/50 mb-1">
+                        <MapPin className="w-3 h-3" />
+                        {dict.projects.location}
+                      </div>
+                      <div className="text-sm font-bold text-white">{project.location[lang]}</div>
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-1.5 text-xs text-brand-gray/50 mb-1">
+                        <Layers className="w-3 h-3" />
+                        {dict.projects.type}
+                      </div>
+                      <div className="text-sm font-bold text-white">{project.type[lang]}</div>
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-1.5 text-xs text-brand-gray/50 mb-1">
+                        <Cpu className="w-3 h-3" />
+                        {dict.projects.technology}
+                      </div>
+                      <div className="text-sm font-bold text-white">{project.technology[lang]}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="relative py-24 bg-gradient-to-br from-brand-bg-alt to-brand-bg">
+        <div className="max-w-4xl mx-auto px-6 text-center">
+          <h2 className="text-3xl md:text-5xl font-black text-white mb-6">
+            {dict.contact.title}
+          </h2>
+          <p className="text-brand-gray/70 mb-10 max-w-2xl mx-auto">
+            {dict.contact.subtitle}
+          </p>
+          <Button href={`/${locale}/contact`} size="lg">
+            {dict.epc.cta}
+            <ArrowRight className="w-4 h-4" />
+          </Button>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\app\[locale]\layout.tsx =====
+
+import type { Metadata } from 'next';
+import { NextIntlClientProvider } from 'next-intl';
+import { getMessages, setRequestLocale } from 'next-intl/server';
+import { notFound } from 'next/navigation';
+import { locales, type Locale, isRTL } from '@/lib/i18n/config';
+import { Navbar } from '@/components/layout/Navbar';
+import { Footer } from '@/components/layout/Footer';
+
+export const dynamic = 'force-dynamic';
+
+export function generateStaticParams() {
+  return locales.map((locale) => ({ locale }));
+}
+
+export const metadata: Metadata = {
+  alternates: {
+    languages: {
+      en: '/en',
+      fa: '/fa',
+    },
+  },
+};
+
+export default async function LocaleLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode;
+  params: { locale: string };
+}) {
+  const locale = params.locale as Locale;
+  if (!locales.includes(locale)) notFound();
+
+  // Enable static rendering
+  setRequestLocale(locale);
+
+  const messages = await getMessages();
+  const dir = isRTL(locale) ? 'rtl' : 'ltr';
+  const lang = locale;
+
+  return (
+    <html lang={lang} dir={dir} suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+      </head>
+      <body className={isRTL(locale) ? 'font-fa' : 'font-sans'}>
+        <NextIntlClientProvider messages={messages}>
+          <Navbar />
+          <main className="relative z-10">{children}</main>
+          <Footer />
+        </NextIntlClientProvider>
+      </body>
+    </html>
+  );
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\app\[locale]\page.tsx =====
+
+import { getDictionary } from '@/lib/i18n/get-dictionary';
+import type { Locale } from '@/lib/i18n/config';
+import { HeroSection } from '@/components/hero/HeroSection';
+import { AnimatedSection } from '@/components/ui/AnimatedSection';
+import Link from 'next/link';
+import { ArrowRight, Zap, Cpu, Battery, Shield, Globe, Award } from 'lucide-react';
+import type { Metadata } from 'next';
+
+interface Props {
+  params: { locale: string };
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  return {
+    title: 'PARTOSOLAR — POWERING TOMORROW',
+    description: 'International solar energy technology and EPC company.',
+  };
+}
+
+export default async function HomePage({ params }: Props) {
+  const dict = await getDictionary(params.locale as Locale);
+  const locale = params.locale as Locale;
+
+  return (
+    <div>
+      <HeroSection />
+
+      {/* Products Highlights */}
+      <AnimatedSection direction="up">
+        <section style={{ background: '#071426', padding: '100px 24px' }}>
+          <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+            <div style={{ textAlign: 'center', marginBottom: '60px' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginBottom: '16px' }}>
+                <span style={{ width: '32px', height: '1px', background: '#F5B82E' }} />
+                <span style={{ fontSize: '12px', fontWeight: 'bold', letterSpacing: '0.3em', color: '#F5B82E', textTransform: 'uppercase' }}>
+                  {dict.products.title}
+                </span>
+                <span style={{ width: '32px', height: '1px', background: '#F5B82E' }} />
+              </div>
+              <h2 style={{ fontSize: '48px', fontWeight: '900', color: 'white', marginBottom: '16px' }}>
+                {dict.products.title}
+              </h2>
+              <p style={{ fontSize: '18px', color: 'rgba(220,229,239,0.7)', maxWidth: '700px', margin: '0 auto' }}>
+                {dict.products.subtitle}
+              </p>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '24px' }}>
+              {[
+                { Icon: Zap, title: dict.products.categories.panels, desc: 'Tier-1 monocrystalline, TOPCon, and bifacial modules.' },
+                { Icon: Cpu, title: dict.products.categories.inverters, desc: 'String, central, and hybrid inverter solutions.' },
+                { Icon: Battery, title: dict.products.categories.storage, desc: 'LiFePO4 racks and containerized BESS.' },
+              ].map((item, i) => (
+                <AnimatedSection key={i} direction="up" delay={i * 0.15}>
+                  <div
+                    className="hover-lift"
+                    style={{
+                      padding: '32px',
+                      borderRadius: '16px',
+                      background: 'rgba(255,255,255,0.05)',
+                      border: '1px solid rgba(255,255,255,0.05)',
+                    }}
+                  >
+                    <div style={{ width: '56px', height: '56px', borderRadius: '12px', background: 'rgba(245,184,46,0.1)', border: '1px solid rgba(245,184,46,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '20px' }}>
+                      <item.Icon style={{ width: '28px', height: '28px', color: '#F5B82E' }} strokeWidth={1.8} />
+                    </div>
+                    <h3 style={{ fontSize: '20px', fontWeight: 'bold', color: 'white', marginBottom: '12px' }}>{item.title}</h3>
+                    <p style={{ fontSize: '14px', color: 'rgba(220,229,239,0.7)', lineHeight: '1.6' }}>{item.desc}</p>
+                  </div>
+                </AnimatedSection>
+              ))}
+            </div>
+
+            <div style={{ textAlign: 'center', marginTop: '48px' }}>
+              <Link href={`/${locale}/products`} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '16px 32px', fontSize: '14px', fontWeight: 'bold', color: '#071426', background: '#F5B82E', borderRadius: '9999px', textDecoration: 'none' }}>
+                {dict.products.viewDetails}
+                <ArrowRight style={{ width: '16px', height: '16px' }} />
+              </Link>
+            </div>
+          </div>
+        </section>
+      </AnimatedSection>
+
+      {/* Stats */}
+      <AnimatedSection direction="scale">
+        <section style={{ background: '#0C2038', padding: '100px 24px' }}>
+          <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '32px', textAlign: 'center' }}>
+              {[
+                { v: '500+', l: dict.about.stats.capacity },
+                { v: '40+', l: dict.about.stats.projects },
+                { v: '15+', l: dict.about.stats.countries },
+                { v: '20+', l: dict.about.stats.experience },
+              ].map((s, i) => (
+                <AnimatedSection key={i} direction="scale" delay={i * 0.1}>
+                  <div>
+                    <div style={{ fontSize: '56px', fontWeight: '900', background: 'linear-gradient(135deg, #F5B82E, #FFD97A)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', marginBottom: '8px' }}>{s.v}</div>
+                    <div style={{ fontSize: '12px', color: 'rgba(220,229,239,0.6)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>{s.l}</div>
+                  </div>
+                </AnimatedSection>
+              ))}
+            </div>
+          </div>
+        </section>
+      </AnimatedSection>
+
+      {/* Why PARTOSOLAR */}
+      <AnimatedSection direction="up">
+        <section style={{ background: '#071426', padding: '100px 24px' }}>
+          <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+            <div style={{ textAlign: 'center', marginBottom: '60px' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginBottom: '16px' }}>
+                <span style={{ width: '32px', height: '1px', background: '#F5B82E' }} />
+                <span style={{ fontSize: '12px', fontWeight: 'bold', letterSpacing: '0.3em', color: '#F5B82E', textTransform: 'uppercase' }}>
+                  {dict.about.capabilities.title}
+                </span>
+                <span style={{ width: '32px', height: '1px', background: '#F5B82E' }} />
+              </div>
+              <h2 style={{ fontSize: '48px', fontWeight: '900', color: 'white', marginBottom: '16px' }}>
+                {dict.about.title}
+              </h2>
+              <p style={{ fontSize: '18px', color: 'rgba(220,229,239,0.7)', maxWidth: '700px', margin: '0 auto' }}>
+                {dict.about.subtitle}
+              </p>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '24px' }}>
+              {[
+                { Icon: Globe, title: 'Global Reach', desc: 'Operations across Middle East, Asia Pacific, and Europe.', color: '#168BFF' },
+                { Icon: Shield, title: 'Quality First', desc: 'Tier-1 equipment with full traceability and warranties.', color: '#168BFF' },
+                { Icon: Award, title: 'Proven Track Record', desc: '500+ MW delivered across 15+ countries.', color: '#168BFF' },
+              ].map((item, i) => (
+                <AnimatedSection key={i} direction="up" delay={i * 0.15}>
+                  <div
+                    className="hover-lift"
+                    style={{
+                      padding: '32px',
+                      borderRadius: '16px',
+                      background: 'rgba(255,255,255,0.05)',
+                      border: '1px solid rgba(255,255,255,0.05)',
+                    }}
+                  >
+                    <div style={{ width: '56px', height: '56px', borderRadius: '12px', background: 'rgba(22,139,255,0.1)', border: '1px solid rgba(22,139,255,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '20px' }}>
+                      <item.Icon style={{ width: '28px', height: '28px', color: item.color }} strokeWidth={1.8} />
+                    </div>
+                    <h3 style={{ fontSize: '20px', fontWeight: 'bold', color: 'white', marginBottom: '12px' }}>{item.title}</h3>
+                    <p style={{ fontSize: '14px', color: 'rgba(220,229,239,0.7)', lineHeight: '1.6' }}>{item.desc}</p>
+                  </div>
+                </AnimatedSection>
+              ))}
+            </div>
+          </div>
+        </section>
+      </AnimatedSection>
+
+      {/* CTA */}
+      <AnimatedSection direction="scale">
+        <section style={{ background: 'linear-gradient(135deg, #0C2038, #071426)', padding: '100px 24px' }}>
+          <div style={{ maxWidth: '900px', margin: '0 auto', textAlign: 'center' }}>
+            <h2 style={{ fontSize: '48px', fontWeight: '900', color: 'white', marginBottom: '24px' }}>
+              {dict.contact.title}
+            </h2>
+            <p style={{ fontSize: '18px', color: 'rgba(220,229,239,0.7)', marginBottom: '40px', maxWidth: '600px', margin: '0 auto 40px' }}>
+              {dict.contact.subtitle}
+            </p>
+            <Link href={`/${locale}/contact`} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '16px 32px', fontSize: '14px', fontWeight: 'bold', color: '#071426', background: '#F5B82E', borderRadius: '9999px', textDecoration: 'none' }} className="hover-glow">
+              {dict.epc.cta}
+              <ArrowRight style={{ width: '16px', height: '16px' }} />
+            </Link>
+          </div>
+        </section>
+      </AnimatedSection>
+    </div>
+  );
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\app\globals.css =====
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-bg: #092B50;
+  --brand-bg-alt: #0C2038;
+  --brand-blue: #0B7BC9;
+  --brand-gold: #F5B52E;
+  --brand-green: #2E5B56;
+  --brand-white: #FFFFFF;
+  --brand-gray: #DCE5EF;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: var(--brand-bg);
+  color: var(--brand-white);
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+html[dir='rtl'] body {
+  font-family: 'Vazirmatn', system-ui, sans-serif;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--brand-bg); }
+::-webkit-scrollbar-thumb { background: var(--brand-bg-alt); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--brand-blue); }
+
+/* Gradients */
+.text-gradient-gold {
+  background: linear-gradient(135deg, #F5B52E 0%, #FFD97A 50%, #F5B52E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-blue {
+  background: linear-gradient(135deg, #0B7BC9 0%, #66B2FF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(rgba(11, 123, 201, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 123, 201, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.glow-gold {
+  box-shadow: 0 0 40px rgba(245, 181, 46, 0.4);
+}
+
+/* ===== ANIMATIONS ===== */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(245, 181, 46, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(245, 181, 46, 0.6); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Animation classes */
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 1s ease-out both;
+}
+
+.animate-slide-left {
+  animation: slideInLeft 0.8s ease-out both;
+}
+
+.animate-slide-right {
+  animation: slideInRight 0.8s ease-out both;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.6s ease-out both;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Staggered delays */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-600 { animation-delay: 600ms; }
+.delay-700 { animation-delay: 700ms; }
+.delay-800 { animation-delay: 800ms; }
+.delay-1000 { animation-delay: 1000ms; }
+
+/* Hover transitions */
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 30px rgba(245, 181, 46, 0.4);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\app\layout.tsx =====
+
+import type { Metadata } from 'next';
+import './globals.css';
+
+export const metadata: Metadata = {
+  title: 'PARTOSOLAR — International Solar Energy EPC',
+  description: 'PARTOSOLAR delivers integrated solar energy solutions.',
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\app\page.tsx =====
+
+import { redirect } from 'next/navigation';
+
+export default function Home() {
+  redirect('/en');
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\components\3d\BESSContainer.tsx =====
+
+interface Props {
+  position: [number, number, number];
+  visible?: boolean;
+}
+
+export function BESSContainer({ position, visible = true }: Props) {
+  if (!visible) return null;
+
+  return (
+    <group position={position}>
+      <mesh castShadow receiveShadow>
+        <boxGeometry args={[6, 2.6, 2.4]} />
+        <meshStandardMaterial color="#e8e8e8" metalness={0.3} roughness={0.6} />
+      </mesh>
+      {Array.from({ length: 12 }).map((_, i) => (
+        <mesh key={i} position={[-2.75 + i * 0.5, 0, 1.21]}>
+          <boxGeometry args={[0.02, 2.5, 0.02]} />
+          <meshStandardMaterial color="#c8c8c8" />
+        </mesh>
+      ))}
+      <mesh position={[3.01, 0, 0]}>
+        <boxGeometry args={[0.02, 2.4, 2.2]} />
+        <meshStandardMaterial color="#d0d0d0" />
+      </mesh>
+      <mesh position={[0, 0.5, 1.22]}>
+        <boxGeometry args={[2, 0.3, 0.01]} />
+        <meshStandardMaterial color="#F5B82E" emissive="#F5B82E" emissiveIntensity={0.3} />
+      </mesh>
+      <mesh position={[2, 1.5, 0]} castShadow>
+        <boxGeometry args={[0.8, 0.4, 0.6]} />
+        <meshStandardMaterial color="#3a3a3a" />
+      </mesh>
+    </group>
+  );
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\components\3d\EPCScrollController.tsx =====
+
+'use client';
+
+import { useEffect, useRef, useState, lazy, Suspense } from 'react';
+import { useTranslations } from 'next-intl';
+import { Loader } from '@/components/ui/Loader';
+
+const SolarFarmScene = lazy(() =>
+  import('./SolarFarmScene').then((m) => ({ default: m.SolarFarmScene }))
+);
+
+const STAGE_COUNT = 10;
+
+const STAGES_EN = [
+  'Site Assessment & Survey',
+  'Foundation Installation',
+  'Mounting Structure Assembly',
+  'Solar Panel Installation',
+  'DC Cabling & Connections',
+  'Inverter Integration',
+  'Battery Energy Storage',
+  'Transformer & Grid Connection',
+  'System Commissioning',
+  'Full Solar Farm Operational',
+];
+
+const STAGES_FA = [
+  'ارزیابی و نقشه‌برداری سایت',
+  'نصب فونداسیون',
+  'مونتاژ سازه نگهدارنده',
+  'نصب پنل‌های خورشیدی',
+  'کابل‌کشی DC و اتصالات',
+  'یکپارچه‌سازی اینورتر',
+  'ذخیره‌سازی انرژی باتری',
+  'ترانسفورماتور و اتصال به شبکه',
+  'راه‌اندازی سیستم',
+  'نیروگاه خورشیدی کامل و عملیاتی',
+];
+
+export function EPCScrollController() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [progress, setProgress] = useState(0);
+  const [currentStage, setCurrentStage] = useState(0);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setLoaded(true), 800);
+    return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (!containerRef.current) return;
+      const rect = containerRef.current.getBoundingClientRect();
+      const viewportH = window.innerHeight;
+      const scrollable = rect.height - viewportH;
+      const scrolled = -rect.top;
+      const p = Math.max(0, Math.min(1, scrolled / scrollable));
+      setProgress(p);
+      setCurrentStage(Math.min(STAGE_COUNT - 1, Math.floor(p * STAGE_COUNT)));
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const lang = typeof window !== 'undefined' && window.location.pathname.includes('/fa') ? 'fa' : 'en';
+  const stages = lang === 'fa' ? STAGES_FA : STAGES_EN;
+
+  return (
+    <div ref={containerRef} className="relative" style={{ height: `${STAGE_COUNT * 100}vh` }}>
+      <div className="fixed inset-0 z-0">
+        {!loaded && <Loader />}
+        <Suspense fallback={<Loader />}>
+          <SolarFarmScene progress={progress} />
+        </Suspense>
+      </div>
+
+      <div className="relative z-10 pointer-events-none">
+        {stages.map((stage, i) => (
+          <div
+            key={i}
+            className="h-screen flex items-center px-6 md:px-16"
+            style={{ opacity: currentStage === i ? 1 : 0.15, transition: 'opacity 0.5s' }}
+          >
+            <div className="max-w-2xl">
+              <div className="inline-flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 rounded-full bg-brand-gold/20 border border-brand-gold/50 flex items-center justify-center backdrop-blur-sm">
+                  <span className="text-brand-gold font-bold text-sm">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                </div>
+                <div className="h-px w-16 bg-gradient-to-r from-brand-gold to-transparent" />
+              </div>
+              <h3 className="text-2xl md:text-4xl lg:text-5xl font-extrabold text-white leading-tight drop-shadow-2xl">
+                {stage}
+              </h3>
+            </div>
+          </div>
+        ))}
+
+        <div
+          className="h-screen flex items-center justify-center px-6"
+          style={{ opacity: progress > 0.95 ? 1 : 0, transition: 'opacity 0.5s' }}
+        >
+          <div className="text-center max-w-3xl pointer-events-auto">
+            <h2 className="text-4xl md:text-6xl lg:text-7xl font-black text-white leading-[1.05] mb-6 drop-shadow-2xl">
+              <span className="text-gradient-gold">Your Solar Farm,</span>
+              <br />
+              Ready to Power the Future.
+            </h2>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 px-8 py-4 text-sm font-bold uppercase tracking-widest text-brand-bg bg-gradient-to-r from-brand-gold to-yellow-400 rounded-full glow-gold hover:scale-105 transition-transform"
+            >
+              Start Your Project
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div className="fixed right-6 top-1/2 -translate-y-1/2 z-20 hidden md:flex flex-col gap-2">
+        {stages.map((_, i) => (
+          <div
+            key={i}
+            className="w-1 rounded-full transition-all duration-300"
+            style={{
+              height: currentStage === i ? 32 : 12,
+              background: currentStage === i ? '#F5B82E' : 'rgba(255,255,255,0.2)',
+            }}
+          />
+        ))}
+      </div>
+
+      {progress < 0.05 && (
+        <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 animate-bounce">
+          <span className="text-xs uppercase tracking-[0.3em] text-brand-gray/60">
+            Scroll to explore
+          </span>
+          <div className="w-6 h-10 rounded-full border-2 border-brand-gray/40 flex items-start justify-center p-1">
+            <div className="w-1 h-2 bg-brand-gold rounded-full" />
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\components\3d\FoundationSystem.tsx =====
+
+interface Props {
+  position: [number, number, number];
+  visible?: boolean;
+}
+
+export function FoundationSystem({ position, visible = true }: Props) {
+  if (!visible) return null;
+
+  return (
+    <group position={position}>
+      <mesh position={[0, 0.1, 0]} receiveShadow castShadow>
+        <boxGeometry args={[0.6, 0.2, 0.6]} />
+        <meshStandardMaterial color="#5a5a5a" roughness={0.9} />
+      </mesh>
+      <mesh position={[0, 0.25, 0]}>
+        <cylinderGeometry args={[0.02, 0.02, 0.15, 8]} />
+        <meshStandardMaterial color="#c0c0c0" metalness={0.9} roughness={0.3} />
+      </mesh>
+    </group>
+  );
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\components\3d\Inverter3D.tsx =====
+
+interface Props {
+  position: [number, number, number];
+  visible?: boolean;
+}
+
+export function Inverter3D({ position, visible = true }: Props) {
+  if (!visible) return null;
+
+  return (
+    <group position={position}>
+      <mesh castShadow receiveShadow>
+        <boxGeometry args={[1.2, 1.8, 0.6]} />
+        <meshStandardMaterial color="#e8e8e8" metalness={0.4} roughness={0.5} />
+      </mesh>
+      <mesh position={[0, 0, 0.31]}>
+        <boxGeometry args={[1.1, 1.7, 0.02]} />
+        <meshStandardMaterial color="#2a2a2a" roughness={0.6} />
+      </mesh>
+      <mesh position={[0, 0.5, 0.33]}>
+        <boxGeometry args={[0.4, 0.2, 0.01]} />
+        <meshStandardMaterial color="#168BFF" emissive="#168BFF" emissiveIntensity={0.5} />
+      </mesh>
+      {[-0.4, 0, 0.4].map((y, i) => (
+        <mesh key={i} position={[0, y - 0.3, 0.33]}>
+          <boxGeometry args={[0.8, 0.05, 0.01]} />
+          <meshStandardMaterial color="#1a1a1a" />
+        </mesh>
+      ))}
+      <mesh position={[0, -0.6, 0.33]}>
+        <boxGeometry args={[0.5, 0.1, 0.01]} />
+        <meshStandardMaterial color="#F5B82E" emissive="#F5B82E" emissiveIntensity={0.3} />
+      </mesh>
+    </group>
+  );
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\components\3d\MountingStructure.tsx =====
+
+interface Props {
+  position: [number, number, number];
+  visible?: boolean;
+}
+
+export function MountingStructure({ position, visible = true }: Props) {
+  if (!visible) return null;
+
+  return (
+    <group position={position}>
+      {[-0.9, 0.9].map((x, i) => (
+        <mesh key={i} position={[x, 0.5, 0]} castShadow>
+          <cylinderGeometry args={[0.04, 0.05, 1, 8]} />
+          <meshStandardMaterial color="#6a7080" metalness={0.8} roughness={0.4} />
+        </mesh>
+      ))}
+      <mesh position={[0, 0.7, 0]} rotation={[0, 0, 0.35]} castShadow>
+        <boxGeometry args={[1.8, 0.03, 0.03]} />
+        <meshStandardMaterial color="#6a7080" metalness={0.8} roughness={0.4} />
+      </mesh>
+      <mesh position={[0, 1, 0]} castShadow>
+        <boxGeometry args={[2.2, 0.04, 0.04]} />
+        <meshStandardMaterial color="#8a90a0" metalness={0.9} roughness={0.3} />
+      </mesh>
+      <mesh position={[0, 0.5, 0.4]} castShadow>
+        <boxGeometry args={[2.2, 0.04, 0.04]} />
+        <meshStandardMaterial color="#8a90a0" metalness={0.9} roughness={0.3} />
+      </mesh>
+    </group>
+  );
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\components\3d\SolarFarmScene.tsx =====
+
+'use client';
+
+import { useMemo, useState, useEffect } from 'react';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { Sky, ContactShadows } from '@react-three/drei';
+import * as THREE from 'three';
+import { SolarTerrain } from './SolarTerrain';
+import { FoundationSystem } from './FoundationSystem';
+import { MountingStructure } from './MountingStructure';
+import { SolarPanel3D } from './SolarPanel3D';
+import { Inverter3D } from './Inverter3D';
+import { Transformer3D } from './Transformer3D';
+import { BESSContainer } from './BESSContainer';
+
+const ROWS = 8;
+const COLS = 10;
+const ROW_SPACING = 4;
+const COL_SPACING = 2.8;
+
+function generatePositions() {
+  const positions: [number, number, number][] = [];
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      const x = (c - (COLS - 1) / 2) * COL_SPACING;
+      const z = (r - (ROWS - 1) / 2) * ROW_SPACING - 5;
+      positions.push([x, 0, z]);
+    }
+  }
+  return positions;
+}
+
+function CameraRig({ progress }: { progress: number }) {
+  const { camera } = useThree();
+  const target = useMemo(() => new THREE.Vector3(0, 1, 0), []);
+
+  useFrame(() => {
+    const stages = [
+      { pos: [25, 15, 25], look: [0, 0, 0] },
+      { pos: [18, 8, 18], look: [0, 0, -5] },
+      { pos: [15, 6, 15], look: [0, 1, -5] },
+      { pos: [10, 5, 10], look: [0, 1.5, -5] },
+      { pos: [8, 4, 8], look: [0, 1, -3] },
+      { pos: [12, 5, 5], look: [15, 1, 5] },
+      { pos: [-10, 5, 10], look: [-15, 1, 5] },
+      { pos: [5, 6, -15], look: [0, 2, -20] },
+      { pos: [0, 8, -18], look: [0, 2, -20] },
+      { pos: [40, 25, 40], look: [0, 0, -5] },
+    ];
+
+    const totalStages = stages.length;
+    const scaledProgress = progress * (totalStages - 1);
+    const stageIndex = Math.min(Math.floor(scaledProgress), totalStages - 2);
+    const t = scaledProgress - stageIndex;
+
+    const from = stages[stageIndex];
+    const to = stages[stageIndex + 1];
+
+    const smoothT = t * t * (3 - 2 * t);
+
+    const px = THREE.MathUtils.lerp(from.pos[0], to.pos[0], smoothT);
+    const py = THREE.MathUtils.lerp(from.pos[1], to.pos[1], smoothT);
+    const pz = THREE.MathUtils.lerp(from.pos[2], to.pos[2], smoothT);
+
+    camera.position.set(px, py, pz);
+    target.set(
+      THREE.MathUtils.lerp(from.look[0], to.look[0], smoothT),
+      THREE.MathUtils.lerp(from.look[1], to.look[1], smoothT),
+      THREE.MathUtils.lerp(from.look[2], to.look[2], smoothT)
+    );
+    camera.lookAt(target);
+  });
+
+  return null;
+}
+
+function SiteBoundary({ visible }: { visible: boolean }) {
+  if (!visible) return null;
+  const size = 30;
+  return (
+    <group>
+      {[
+        [-size, 0, -size],
+        [size, 0, -size],
+        [size, 0, size],
+        [-size, 0, size],
+      ].map((p, i) => (
+        <mesh key={i} position={p as [number, number, number]}>
+          <cylinderGeometry args={[0.1, 0.1, 1, 8]} />
+          <meshStandardMaterial color="#F5B82E" emissive="#F5B82E" emissiveIntensity={0.5} />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
+function DCCabling({ visible }: { visible: boolean }) {
+  if (!visible) return null;
+  const positions = generatePositions();
+  return (
+    <group>
+      {positions.map((pos, i) => (
+        <mesh key={i} position={[pos[0], 0.3, pos[2]]}>
+          <cylinderGeometry args={[0.02, 0.02, 0.6, 6]} />
+          <meshStandardMaterial color="#168BFF" emissive="#168BFF" emissiveIntensity={0.4} />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
+function SceneContent({ progress }: { progress: number }) {
+  const positions = useMemo(() => generatePositions(), []);
+
+  const stage = (n: number) => n / 10;
+
+  const showBoundary = progress >= stage(0);
+  const showFoundations = progress >= stage(1);
+  const showMounting = progress >= stage(2);
+  const showPanels = progress >= stage(3);
+  const showDC = progress >= stage(4);
+  const showInverters = progress >= stage(5);
+  const showBESS = progress >= stage(6);
+  const showTransformer = progress >= stage(7);
+
+  const panelRevealProgress = Math.max(0, Math.min(1, (progress - stage(3)) / (stage(4) - stage(3))));
+  const visiblePanelCount = Math.floor(panelRevealProgress * positions.length);
+
+  return (
+    <>
+      <CameraRig progress={progress} />
+
+      <ambientLight intensity={0.4} />
+      <directionalLight
+        position={[30, 40, 20]}
+        intensity={1.8}
+        castShadow
+        shadow-mapSize-width={2048}
+        shadow-mapSize-height={2048}
+        shadow-camera-far={100}
+        shadow-camera-left={-40}
+        shadow-camera-right={40}
+        shadow-camera-top={40}
+        shadow-camera-bottom={-40}
+        color="#fff4e0"
+      />
+      <directionalLight position={[-20, 20, -10]} intensity={0.3} color="#88aaff" />
+
+      <Sky
+        distance={450000}
+        sunPosition={[30, 40, 20]}
+        inclination={0.5}
+        azimuth={0.25}
+        rayleigh={0.5}
+      />
+
+      <SolarTerrain size={200} />
+
+      <ContactShadows
+        position={[0, 0.01, 0]}
+        opacity={0.4}
+        scale={80}
+        blur={2}
+        far={20}
+      />
+
+      <SiteBoundary visible={showBoundary} />
+
+      {showFoundations && positions.map((pos, i) => (
+        <FoundationSystem key={`f-${i}`} position={pos} />
+      ))}
+
+      {showMounting && positions.map((pos, i) => (
+        <MountingStructure key={`m-${i}`} position={pos} />
+      ))}
+
+      {showPanels && positions.slice(0, visiblePanelCount).map((pos, i) => (
+        <SolarPanel3D
+          key={`p-${i}`}
+          position={[pos[0], 1.3, pos[2]]}
+          rotation={[-0.35, 0, 0]}
+        />
+      ))}
+
+      <DCCabling visible={showDC} />
+
+      {showInverters && (
+        <group>
+          <Inverter3D position={[18, 0.9, 5]} />
+          <Inverter3D position={[18, 0.9, 10]} />
+          <Inverter3D position={[18, 0.9, 15]} />
+        </group>
+      )}
+
+      {showBESS && (
+        <group>
+          <BESSContainer position={[-18, 1.3, 8]} />
+          <BESSContainer position={[-18, 1.3, 15]} />
+        </group>
+      )}
+
+      {showTransformer && (
+        <Transformer3D position={[0, 1.1, -22]} />
+      )}
+
+      <fog attach="fog" args={['#0a1a2e', 40, 120]} />
+    </>
+  );
+}
+
+interface SolarFarmSceneProps {
+  progress: number;
+}
+
+export function SolarFarmScene({ progress }: SolarFarmSceneProps) {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    setIsMobile(window.innerWidth < 768);
+  }, []);
+
+  return (
+    <Canvas
+      shadows
+      dpr={isMobile ? [1, 1.5] : [1, 2]}
+      gl={{
+        antialias: !isMobile,
+        powerPreference: 'high-performance',
+        alpha: false,
+      }}
+      camera={{ position: [25, 15, 25], fov: 45, near: 0.1, far: 500 }}
+      style={{ background: '#071426' }}
+    >
+      <SceneContent progress={progress} />
+    </Canvas>
+  );
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\components\3d\SolarPanel3D.tsx =====
+
+import { useRef, useMemo } from 'react';
+import * as THREE from 'three';
+
+interface Props {
+  position: [number, number, number];
+  rotation?: [number, number, number];
+  visible?: boolean;
+  opacity?: number;
+}
+
+export function SolarPanel3D({ position, rotation = [-0.35, 0, 0], visible = true, opacity = 1 }: Props) {
+  const group = useRef<THREE.Group>(null);
+
+  const panelTexture = useMemo(() => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 256;
+    canvas.height = 160;
+    const ctx = canvas.getContext('2d')!;
+
+    const grad = ctx.createLinearGradient(0, 0, 256, 160);
+    grad.addColorStop(0, '#0a1a3a');
+    grad.addColorStop(0.5, '#0f2a5a');
+    grad.addColorStop(1, '#0a1a3a');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 256, 160);
+
+    const cols = 12;
+    const rows = 6;
+    const cellW = 256 / cols;
+    const cellH = 160 / rows;
+
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const x = c * cellW;
+        const y = r * cellH;
+
+        const cellGrad = ctx.createLinearGradient(x, y, x + cellW, y + cellH);
+        cellGrad.addColorStop(0, '#1a3a7a');
+        cellGrad.addColorStop(0.5, '#2a5aaa');
+        cellGrad.addColorStop(1, '#1a3a7a');
+        ctx.fillStyle = cellGrad;
+        ctx.fillRect(x + 1, y + 1, cellW - 2, cellH - 2);
+
+        ctx.strokeStyle = '#c0c0c0';
+        ctx.lineWidth = 0.5;
+        for (let i = 1; i < 4; i++) {
+          ctx.beginPath();
+          ctx.moveTo(x + (cellW / 4) * i, y + 1);
+          ctx.lineTo(x + (cellW / 4) * i, y + cellH - 1);
+          ctx.stroke();
+        }
+      }
+    }
+
+    ctx.strokeStyle = '#000000';
+    ctx.lineWidth = 1.5;
+    for (let c = 1; c < cols; c++) {
+      ctx.beginPath();
+      ctx.moveTo(c * cellW, 0);
+      ctx.lineTo(c * cellW, 160);
+      ctx.stroke();
+    }
+    for (let r = 1; r < rows; r++) {
+      ctx.beginPath();
+      ctx.moveTo(0, r * cellH);
+      ctx.lineTo(256, r * cellH);
+      ctx.stroke();
+    }
+
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.anisotropy = 8;
+    return tex;
+  }, []);
+
+  if (!visible) return null;
+
+  return (
+    <group ref={group} position={position} rotation={rotation}>
+      <mesh castShadow receiveShadow>
+        <boxGeometry args={[2.3, 0.08, 1.35]} />
+        <meshStandardMaterial color="#b8bcc2" metalness={0.9} roughness={0.3} />
+      </mesh>
+      <mesh position={[0, 0.041, 0]} castShadow>
+        <boxGeometry args={[2.22, 0.005, 1.27]} />
+        <meshPhysicalMaterial
+          map={panelTexture}
+          color="#ffffff"
+          metalness={0.3}
+          roughness={0.15}
+          clearcoat={1}
+          clearcoatRoughness={0.05}
+          reflectivity={0.8}
+          transparent
+          opacity={opacity}
+        />
+      </mesh>
+      <mesh position={[0, -0.04, 0]}>
+        <boxGeometry args={[2.22, 0.005, 1.27]} />
+        <meshStandardMaterial color="#1a1a1a" roughness={0.8} />
+      </mesh>
+      <mesh position={[0, -0.06, 0.5]} castShadow>
+        <boxGeometry args={[0.2, 0.04, 0.12]} />
+        <meshStandardMaterial color="#2a2a2a" roughness={0.6} />
+      </mesh>
+    </group>
+  );
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\components\3d\SolarTerrain.tsx =====
+
+import { useMemo } from 'react';
+import * as THREE from 'three';
+
+interface Props {
+  size?: number;
+}
+
+export function SolarTerrain({ size = 100 }: Props) {
+  const geometry = useMemo(() => {
+    const geo = new THREE.PlaneGeometry(size, size, 64, 64);
+    const pos = geo.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i);
+      const y = pos.getY(i);
+      const dist = Math.sqrt(x * x + y * y);
+      const z =
+        Math.sin(x * 0.05) * 0.3 +
+        Math.cos(y * 0.07) * 0.25 +
+        Math.sin((x + y) * 0.03) * 0.4 -
+        dist * 0.005;
+      pos.setZ(i, z);
+    }
+    geo.computeVertexNormals();
+    return geo;
+  }, [size]);
+
+  return (
+    <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow geometry={geometry}>
+      <meshStandardMaterial
+        color="#3a4a3a"
+        roughness={0.95}
+        metalness={0.05}
+      />
+    </mesh>
+  );
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\components\3d\Transformer3D.tsx =====
+
+interface Props {
+  position: [number, number, number];
+  visible?: boolean;
+}
+
+export function Transformer3D({ position, visible = true }: Props) {
+  if (!visible) return null;
+
+  return (
+    <group position={position}>
+      <mesh castShadow receiveShadow>
+        <boxGeometry args={[2.5, 2.2, 1.5]} />
+        <meshStandardMaterial color="#4a5a6a" metalness={0.6} roughness={0.5} />
+      </mesh>
+      {[-1, 1].map((side, i) => (
+        <mesh key={i} position={[side * 1.4, 0, 0]} castShadow>
+          <boxGeometry args={[0.3, 2, 1.3]} />
+          <meshStandardMaterial color="#3a4a5a" metalness={0.7} roughness={0.4} />
+        </mesh>
+      ))}
+      {[-0.6, 0, 0.6].map((x, i) => (
+        <mesh key={i} position={[x, 1.5, 0]} castShadow>
+          <cylinderGeometry args={[0.08, 0.12, 0.8, 12]} />
+          <meshStandardMaterial color="#c8a878" roughness={0.7} />
+        </mesh>
+      ))}
+      <mesh position={[0, 1.6, 0]} castShadow>
+        <cylinderGeometry args={[0.2, 0.2, 1.2, 12]} />
+        <meshStandardMaterial color="#4a5a6a" metalness={0.6} roughness={0.5} />
+      </mesh>
+    </group>
+  );
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\components\contact\ContactForm.tsx =====
+
+'use client';
+
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useTranslations, useLocale } from 'next-intl';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Send, CheckCircle, AlertCircle } from 'lucide-react';
+import { contactSchema, type ContactFormData } from '@/lib/validation/contact';
+
+export function ContactForm() {
+  const t = useTranslations('contact');
+  const locale = useLocale();
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm<ContactFormData>({
+    resolver: zodResolver(contactSchema),
+  });
+
+  const onSubmit = async (data: ContactFormData) => {
+    setStatus('submitting');
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      if (res.ok) {
+        setStatus('success');
+        reset();
+        setTimeout(() => setStatus('idle'), 5000);
+      } else {
+        setStatus('error');
+      }
+    } catch {
+      setStatus('error');
+    }
+  };
+
+  const projectTypes = [
+    { value: 'panels', label: t('projectTypes.panels') },
+    { value: 'inverters', label: t('projectTypes.inverters') },
+    { value: 'storage', label: t('projectTypes.storage') },
+    { value: 'commercial', label: t('projectTypes.commercial') },
+    { value: 'industrial', label: t('projectTypes.industrial') },
+    { value: 'utility', label: t('projectTypes.utility') },
+    { value: 'epc', label: t('projectTypes.epc') },
+  ];
+
+  const inputClass =
+    'w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder:text-brand-gray/40 focus:outline-none focus:border-brand-gold focus:bg-white/10 transition-all';
+
+  return (
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div>
+          <label className="block text-xs font-semibold uppercase tracking-wider text-brand-gray/60 mb-2">
+            {t('form.name')} *
+          </label>
+          <input {...register('name')} className={inputClass} />
+          {errors.name && <p className="mt-1 text-xs text-red-400">{errors.name.message}</p>}
+        </div>
+        <div>
+          <label className="block text-xs font-semibold uppercase tracking-wider text-brand-gray/60 mb-2">
+            {t('form.company')}
+          </label>
+          <input {...register('company')} className={inputClass} />
+        </div>
+        <div>
+          <label className="block text-xs font-semibold uppercase tracking-wider text-brand-gray/60 mb-2">
+            {t('form.email')} *
+          </label>
+          <input type="email" {...register('email')} className={inputClass} dir="ltr" />
+          {errors.email && <p className="mt-1 text-xs text-red-400">{errors.email.message}</p>}
+        </div>
+        <div>
+          <label className="block text-xs font-semibold uppercase tracking-wider text-brand-gray/60 mb-2">
+            {t('form.phone')} *
+          </label>
+          <input {...register('phone')} className={inputClass} dir="ltr" />
+          {errors.phone && <p className="mt-1 text-xs text-red-400">{errors.phone.message}</p>}
+        </div>
+        <div>
+          <label className="block text-xs font-semibold uppercase tracking-wider text-brand-gray/60 mb-2">
+            {t('form.country')} *
+          </label>
+          <input {...register('country')} className={inputClass} />
+          {errors.country && <p className="mt-1 text-xs text-red-400">{errors.country.message}</p>}
+        </div>
+        <div>
+          <label className="block text-xs font-semibold uppercase tracking-wider text-brand-gray/60 mb-2">
+            {t('form.projectType')} *
+          </label>
+          <select {...register('projectType')} className={inputClass}>
+            {projectTypes.map((pt) => (
+              <option key={pt.value} value={pt.value} className="bg-brand-bg text-white">
+                {pt.label}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label className="block text-xs font-semibold uppercase tracking-wider text-brand-gray/60 mb-2">
+            {t('form.capacity')}
+          </label>
+          <input {...register('capacity')} className={inputClass} placeholder="e.g. 10 MW" dir="ltr" />
+        </div>
+        <div>
+          <label className="block text-xs font-semibold uppercase tracking-wider text-brand-gray/60 mb-2">
+            {t('form.interest')}
+          </label>
+          <input {...register('interest')} className={inputClass} />
+        </div>
+      </div>
+
+      <div>
+        <label className="block text-xs font-semibold uppercase tracking-wider text-brand-gray/60 mb-2">
+          {t('form.description')} *
+        </label>
+        <textarea {...register('description')} rows={5} className={inputClass} />
+        {errors.description && (
+          <p className="mt-1 text-xs text-red-400">{errors.description.message}</p>
+        )}
+      </div>
+
+      <button
+        type="submit"
+        disabled={status === 'submitting'}
+        className="w-full inline-flex items-center justify-center gap-2 px-8 py-4 text-sm font-bold uppercase tracking-widest text-brand-bg bg-gradient-to-r from-brand-gold to-yellow-400 rounded-full glow-gold hover:scale-[1.02] transition-transform disabled:opacity-50 disabled:cursor-not-allowed"
+      >
+        {status === 'submitting' ? (
+          <>
+            <div className="w-4 h-4 border-2 border-brand-bg border-t-transparent rounded-full animate-spin" />
+            Sending...
+          </>
+        ) : (
+          <>
+            <Send className="w-4 h-4" />
+            {t('form.submit')}
+          </>
+        )}
+      </button>
+
+      <AnimatePresence>
+        {status === 'success' && (
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            className="flex items-center gap-2 p-4 bg-green-500/10 border border-green-500/30 rounded-lg text-green-400 text-sm"
+          >
+            <CheckCircle className="w-5 h-5" />
+            {t('form.success')}
+          </motion.div>
+        )}
+        {status === 'error' && (
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            className="flex items-center gap-2 p-4 bg-red-500/10 border border-red-500/30 rounded-lg text-red-400 text-sm"
+          >
+            <AlertCircle className="w-5 h-5" />
+            {t('form.error')}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </form>
+  );
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\components\epc\EPCTimeline.tsx =====
+
+'use client';
+
+import { useLocale } from 'next-intl';
+import { epcStages } from '@/lib/data/epc-stages';
+import { CheckCircle } from 'lucide-react';
+
+export function EPCTimeline() {
+  const locale = useLocale();
+  const lang = locale as 'en' | 'fa';
+
+  return (
+    <div className="relative">
+      <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-brand-gold via-brand-blue to-transparent" />
+
+      {epcStages.map((stage, i) => {
+        const isEven = i % 2 === 0;
+        return (
+          <div key={stage.id} className={`relative flex items-center mb-12 ${isEven ? 'md:flex-row' : 'md:flex-row-reverse'} flex-row animate-fade-in-up`} style={{ animationDelay: `${i * 50}ms` }}>
+            <div className={`flex-1 ${isEven ? 'md:pr-12 md:text-right' : 'md:pl-12'} pl-16 md:pl-0`}>
+              <div className="p-6 rounded-2xl bg-gradient-to-br from-white/5 to-transparent border border-white/5 hover:border-brand-gold/30 transition-all">
+                <div className="flex items-center gap-3 mb-3">
+                  <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-brand-gold/20 border border-brand-gold/40 text-brand-gold text-xs font-bold">
+                    {String(stage.id).padStart(2, '0')}
+                  </span>
+                  <h3 className="text-xl md:text-2xl font-bold text-white">
+                    {stage.title[lang]}
+                  </h3>
+                </div>
+                <p className="text-sm text-brand-gray/70 leading-relaxed mb-4">
+                  {stage.description[lang]}
+                </p>
+                <ul className="space-y-1.5">
+                  {stage.deliverables[lang].map((d, j) => (
+                    <li key={j} className="flex items-start gap-2 text-xs text-brand-gray/60">
+                      <CheckCircle className="w-3.5 h-3.5 text-brand-gold mt-0.5 flex-shrink-0" />
+                      <span>{d}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div className="absolute left-6 md:left-1/2 md:-translate-x-1/2 w-3 h-3 rounded-full bg-brand-gold border-2 border-brand-bg shadow-lg shadow-brand-gold/50 z-10" />
+            <div className="hidden md:block flex-1" />
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\components\hero\HeroSection.tsx =====
+
+'use client';
+
+import { useTranslations, useLocale } from 'next-intl';
+import { ArrowRight, Sparkles } from 'lucide-react';
+import Link from 'next/link';
+
+export function HeroSection() {
+  const t = useTranslations('hero');
+  const locale = useLocale();
+
+  return (
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      {/* Background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-[#071426] via-[#0C2038] to-[#071426]" />
+      <div className="absolute inset-0 bg-grid-pattern opacity-30" />
+
+      {/* Animated glow orbs */}
+      <div className="absolute top-1/4 -left-20 w-96 h-96 bg-[#168BFF]/20 rounded-full blur-3xl animate-pulse" />
+      <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-[#F5B82E]/15 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
+
+      <div className="relative z-10 max-w-6xl mx-auto px-6 py-32 text-center">
+        {/* Badge */}
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-[#F5B82E]/30 backdrop-blur-sm mb-8 animate-fade-in-up">
+          <Sparkles className="w-4 h-4 text-[#F5B82E]" />
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F5B82E]">
+            International Solar EPC
+          </span>
+        </div>
+
+        {/* Headline */}
+        <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black leading-[0.95] tracking-tight mb-8 animate-fade-in-up delay-200">
+          <span className="block text-white">{t('title1')}</span>
+          <span className="block text-gradient-gold mt-2">{t('title2')}</span>
+        </h1>
+
+        {/* Subtitle */}
+        <p className="max-w-3xl mx-auto text-base md:text-lg lg:text-xl text-[#DCE5EF]/70 leading-relaxed mb-12 animate-fade-in-up delay-400">
+          {t('subtitle')}
+        </p>
+
+        {/* CTAs */}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in-up delay-600">
+          <Link
+            href={`/${locale}/products`}
+            className="group inline-flex items-center gap-2 px-8 py-4 text-sm font-bold uppercase tracking-widest text-[#071426] bg-gradient-to-r from-[#F5B82E] to-yellow-400 rounded-full glow-gold hover:scale-105 transition-transform"
+          >
+            {t('cta1')}
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          </Link>
+          <Link
+            href={`/${locale}/contact`}
+            className="inline-flex items-center gap-2 px-8 py-4 text-sm font-bold uppercase tracking-widest text-white border border-white/20 hover:border-[#F5B82E] hover:text-[#F5B82E] rounded-full transition-all"
+          >
+            {t('cta2')}
+          </Link>
+        </div>
+
+        {/* Stats */}
+        <div className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto animate-fade-in-up delay-1000">
+          {[
+            { v: '500+', l: 'MW Delivered' },
+            { v: '40+', l: 'Projects' },
+            { v: '15+', l: 'Countries' },
+            { v: '20+', l: 'Years' },
+          ].map((s, i) => (
+            <div key={i} className="text-center">
+              <div className="text-3xl md:text-4xl font-black text-gradient-blue">{s.v}</div>
+              <div className="text-xs uppercase tracking-widest text-[#DCE5EF]/50 mt-1">{s.l}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Scroll cue */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+        <div className="w-6 h-10 rounded-full border-2 border-[#DCE5EF]/40 flex items-start justify-center p-1">
+          <div className="w-1 h-2 bg-[#F5B82E] rounded-full" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\components\layout\Footer.tsx =====
+
+import Link from 'next/link';
+import { useLocale, useTranslations } from 'next-intl';
+import { Sun, Mail, Phone, MapPin } from 'lucide-react';
+import { isRTL } from '@/lib/i18n/config';
+
+export function Footer() {
+  const t = useTranslations('footer');
+  const tn = useTranslations('nav');
+  const locale = useLocale();
+  const rtl = isRTL(locale as any);
+
+  return (
+    <footer className="relative z-10 border-t border-white/5 bg-brand-bg">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className={`grid grid-cols-1 md:grid-cols-4 gap-10 ${rtl ? 'md:grid-flow-dense' : ''}`}>
+          {/* Brand */}
+          <div className="md:col-span-1">
+            <div className={`flex items-center gap-2 mb-4 ${rtl ? 'flex-row-reverse' : ''}`}>
+              <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-brand-gold to-brand-blue flex items-center justify-center">
+                <Sun className="w-5 h-5 text-brand-bg" strokeWidth={2.5} />
+              </div>
+              <span className={`text-lg font-extrabold text-white ${rtl ? 'flex-row-reverse' : ''}`}>
+                PARTO<span className="text-gradient-gold">SOLAR</span>
+              </span>
+            </div>
+            <p className={`text-sm text-brand-gray/60 leading-relaxed ${rtl ? 'text-right' : ''}`}>
+              {t('tagline')}
+            </p>
+          </div>
+
+          {/* Company */}
+          <div className={rtl ? 'text-right' : ''}>
+            <h4 className="text-xs font-bold uppercase tracking-widest text-brand-gold mb-4">
+              {t('sections.company')}
+            </h4>
+            <ul className="space-y-2 text-sm">
+              <li><Link href={`/${locale}/about`} className="text-brand-gray/70 hover:text-white transition-colors">{tn('about')}</Link></li>
+              <li><Link href={`/${locale}/epc`} className="text-brand-gray/70 hover:text-white transition-colors">{tn('epc')}</Link></li>
+              <li><Link href={`/${locale}/projects`} className="text-brand-gray/70 hover:text-white transition-colors">{tn('projects')}</Link></li>
+            </ul>
+          </div>
+
+          {/* Solutions */}
+          <div className={rtl ? 'text-right' : ''}>
+            <h4 className="text-xs font-bold uppercase tracking-widest text-brand-gold mb-4">
+              {t('sections.solutions')}
+            </h4>
+            <ul className="space-y-2 text-sm">
+              <li><Link href={`/${locale}/products`} className="text-brand-gray/70 hover:text-white transition-colors">{tn('products')}</Link></li>
+              <li><Link href={`/${locale}/products?cat=panels`} className="text-brand-gray/70 hover:text-white transition-colors">Solar Panels</Link></li>
+              <li><Link href={`/${locale}/products?cat=inverters`} className="text-brand-gray/70 hover:text-white transition-colors">Inverters</Link></li>
+              <li><Link href={`/${locale}/products?cat=storage`} className="text-brand-gray/70 hover:text-white transition-colors">Battery Storage</Link></li>
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div className={rtl ? 'text-right' : ''}>
+            <h4 className="text-xs font-bold uppercase tracking-widest text-brand-gold mb-4">
+              {t('sections.contact')}
+            </h4>
+            <ul className="space-y-3 text-sm">
+              <li className={`flex items-start gap-2 text-brand-gray/70 ${rtl ? 'flex-row-reverse' : ''}`}>
+                <Mail className="w-4 h-4 mt-0.5 text-brand-blue flex-shrink-0" />
+                <span>Technical@partosolar.com</span>
+              </li>
+              <li className={`flex items-start gap-2 text-brand-gray/70 ${rtl ? 'flex-row-reverse' : ''}`}>
+                <Phone className="w-4 h-4 mt-0.5 text-brand-blue flex-shrink-0" />
+                <span dir="ltr">+98 912 736 8463</span>
+              </li>
+              <li className={`flex items-start gap-2 text-brand-gray/70 ${rtl ? 'flex-row-reverse' : ''}`}>
+                <MapPin className="w-4 h-4 mt-0.5 text-brand-blue flex-shrink-0" />
+                <span>Tehran آ· Yiwu آ· Shanghai</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className={`mt-12 pt-6 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-3 ${rtl ? 'md:flex-row-reverse' : ''}`}>
+          <p className="text-xs text-brand-gray/50">{t('copyright')}</p>
+          <p className="text-xs text-brand-gray/40">
+            Engineering Energy. Building the Future.
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\components\layout\Navbar.tsx =====
+
+'use client';
+
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
+import { useLocale, useTranslations } from 'next-intl';
+import { useState } from 'react';
+import { Menu, X, Sun, MessageCircle } from 'lucide-react';
+import { locales, localeNames, type Locale, isRTL } from '@/lib/i18n/config';
+import { AnimatePresence, motion } from 'framer-motion';
+
+export function Navbar() {
+  const t = useTranslations('nav');
+  const locale = useLocale() as Locale;
+  const pathname = usePathname();
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+
+  const otherLocale: Locale = locale === 'en' ? 'fa' : 'en';
+  const rtl = isRTL(locale);
+
+  const switchLocale = () => {
+    const segments = pathname.split('/').filter(Boolean);
+    segments[0] = otherLocale;
+    router.push('/' + segments.join('/'));
+  };
+
+  const navItems = [
+    { href: `/${locale}`, label: t('home') },
+    { href: `/${locale}/about`, label: t('about') },
+    { href: `/${locale}/products`, label: t('products') },
+    { href: `/${locale}/epc`, label: t('epc') },
+    { href: `/${locale}/projects`, label: t('projects') },
+    { href: `/${locale}/contact`, label: t('contact') },
+  ];
+
+  return (
+    <header className="fixed top-0 inset-x-0 z-50 backdrop-blur-xl bg-brand-bg/70 border-b border-white/5">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className={`flex items-center justify-between h-16 md:h-20 ${rtl ? 'flex-row-reverse' : ''}`}>
+          {/* Logo */}
+          <Link href={`/${locale}`} className={`flex items-center gap-2 group ${rtl ? 'flex-row-reverse' : ''}`}>
+            <div className="relative w-9 h-9 rounded-lg bg-gradient-to-br from-brand-gold to-brand-blue flex items-center justify-center glow-gold">
+              <Sun className="w-5 h-5 text-brand-bg" strokeWidth={2.5} />
+            </div>
+            <div className={`flex flex-col leading-none ${rtl ? 'items-end' : ''}`}>
+              <span className="text-lg font-extrabold tracking-tight text-white">
+                PARTO<span className="text-gradient-gold">SOLAR</span>
+              </span>
+              <span className="text-[9px] uppercase tracking-[0.2em] text-brand-gray/70">
+                Energy Engineering
+              </span>
+            </div>
+          </Link>
+
+          {/* Desktop Nav */}
+          <nav className={`hidden lg:flex items-center gap-1 ${rtl ? 'flex-row-reverse' : ''}`}>
+            {navItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="px-3 py-2 text-sm font-medium text-brand-gray/80 hover:text-white transition-colors relative group"
+              >
+                {item.label}
+                <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-brand-gold group-hover:w-full transition-all duration-300" />
+              </Link>
+            ))}
+          </nav>
+
+          {/* Actions */}
+          <div className={`flex items-center gap-2 ${rtl ? 'flex-row-reverse' : ''}`}>
+            <button
+              onClick={switchLocale}
+              className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-brand-gray/80 hover:text-white border border-white/10 hover:border-brand-gold/50 rounded-full transition-all"
+              dir={isRTL(otherLocale) ? 'rtl' : 'ltr'}
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-brand-gold" />
+              {localeNames[otherLocale]}
+            </button>
+
+            <a
+              href="https://wa.me/989123456789"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`hidden md:flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-green-600 hover:bg-green-500 rounded-full transition-all ${rtl ? 'flex-row-reverse' : ''}`}
+            >
+              <MessageCircle className="w-3.5 h-3.5" />
+              WhatsApp
+            </a>
+
+            <Link
+              href={`/${locale}/contact`}
+              className="hidden md:inline-flex items-center px-4 py-2 text-xs font-bold uppercase tracking-wider text-brand-bg bg-gradient-to-r from-brand-gold to-yellow-400 hover:from-yellow-400 hover:to-brand-gold rounded-full transition-all glow-gold"
+            >
+              {t('quote')}
+            </Link>
+
+            <button
+              onClick={() => setOpen(!open)}
+              className="lg:hidden p-2 text-white"
+              aria-label="Menu"
+            >
+              {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Menu */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            className="lg:hidden border-t border-white/5 bg-brand-bg/95 backdrop-blur-xl overflow-hidden"
+          >
+            <nav className="px-4 py-4 flex flex-col gap-1">
+              {navItems.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className={`px-3 py-3 text-base font-medium text-brand-gray/80 hover:text-white hover:bg-white/5 rounded-lg transition-colors ${rtl ? 'text-right' : ''}`}
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <div className={`flex gap-2 mt-3 pt-3 border-t border-white/5 ${rtl ? 'flex-row-reverse' : ''}`}>
+                <button
+                  onClick={switchLocale}
+                  className="flex-1 px-3 py-2 text-sm font-semibold text-white border border-white/10 rounded-lg"
+                  dir={isRTL(otherLocale) ? 'rtl' : 'ltr'}
+                >
+                  {localeNames[otherLocale]}
+                </button>
+                <Link
+                  href={`/${locale}/contact`}
+                  onClick={() => setOpen(false)}
+                  className="flex-1 px-3 py-2 text-sm font-bold text-brand-bg bg-brand-gold rounded-lg text-center"
+                >
+                  {t('quote')}
+                </Link>
+              </div>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\components\products\ProductCard.tsx =====
+
+'use client';
+import Link from 'next/link';
+import { useLocale, useTranslations } from 'next-intl';
+import { ArrowRight, Zap, Battery, Cpu, Plug, LayoutGrid } from 'lucide-react';
+import { categoryLabels } from '@/lib/data/products';
+
+const categoryIcons: Record<string, any> = {
+  panels: Zap,
+  inverters: Cpu,
+  storage: Battery,
+  electrical: Plug,
+  systems: LayoutGrid,
+};
+
+interface Product {
+  _id: string;
+  slug: { current: string };
+  name: { en: string; fa: string };
+  shortDesc: { en: string; fa: string };
+  category: string;
+  manufacturer: string;
+  featured: boolean;
+  image?: any;
+}
+
+interface Props {
+  product: Product;
+  index: number;
+}
+
+export function ProductCard({ product, index }: Props) {
+  const locale = useLocale();
+  const t = useTranslations('products');
+  const Icon = categoryIcons[product.category] || Zap;
+  const lang = locale as 'en' | 'fa';
+
+  return (
+    <div className="animate-fade-in-up" style={{ animationDelay: `${index * 50}ms` }}>
+      <Link
+        href={`/${locale}/products/${product.slug.current}`}
+        className="group relative block h-full rounded-2xl bg-gradient-to-br from-brand-bg-alt to-brand-bg border border-white/5 hover:border-brand-gold/40 overflow-hidden transition-all duration-500"
+      >
+        <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-brand-blue/10 to-brand-bg">
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="relative">
+              <div className="absolute inset-0 bg-brand-gold/20 blur-3xl rounded-full" />
+              <Icon className="relative w-20 h-20 text-brand-gold/80 group-hover:scale-110 transition-transform duration-500" strokeWidth={1.5} />
+            </div>
+          </div>
+          <div className="absolute top-3 left-3 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-brand-gold bg-brand-bg/80 backdrop-blur-sm rounded-full border border-brand-gold/30">
+            {categoryLabels[product.category as keyof typeof categoryLabels]?.[lang] || product.category}
+          </div>
+          {product.featured && (
+            <div className="absolute top-3 right-3 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-brand-bg bg-brand-gold rounded-full">
+              Featured
+            </div>
+          )}
+        </div>
+        <div className="p-5">
+          <h3 className="text-lg font-bold text-white mb-2 group-hover:text-brand-gold transition-colors line-clamp-1">
+            {product.name[lang]}
+          </h3>
+          <p className="text-sm text-brand-gray/70 leading-relaxed line-clamp-2 mb-4">
+            {product.shortDesc[lang]}
+          </p>
+          <div className="flex items-center justify-between pt-3 border-t border-white/5">
+            <span className="text-xs text-brand-gray/50">{product.manufacturer}</span>
+            <ArrowRight className="w-4 h-4 text-brand-gold/60 group-hover:translate-x-1 transition-transform" />
+          </div>
+        </div>
+      </Link>
+    </div>
+  );
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\components\ui\AnimatedSection.tsx =====
+
+'use client';
+
+import { motion } from 'framer-motion';
+import type { ReactNode } from 'react';
+
+interface Props {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+  direction?: 'up' | 'left' | 'right' | 'scale';
+}
+
+const offsets = {
+  up: { y: 60 },
+  left: { x: -60 },
+  right: { x: 60 },
+  scale: { scale: 0.9 },
+};
+
+export function AnimatedSection({ children, className, delay = 0, direction = 'up' }: Props) {
+  return (
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, ...offsets[direction] }}
+      whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+      viewport={{ once: true, margin: '-100px' }}
+      transition={{ duration: 0.8, delay, ease: 'easeOut' }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\components\ui\Button.tsx =====
+
+import { cn } from '@/lib/utils/cn';
+import type { ButtonHTMLAttributes, AnchorHTMLAttributes } from 'react';
+
+type BaseProps = {
+  variant?: 'primary' | 'secondary' | 'ghost' | 'outline';
+  size?: 'sm' | 'md' | 'lg';
+};
+
+type ButtonProps = BaseProps & ButtonHTMLAttributes<HTMLButtonElement> & { href?: never };
+type LinkProps = BaseProps & AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };
+
+export function Button({ variant = 'primary', size = 'md', className, ...props }: ButtonProps | LinkProps) {
+  const base =
+    'inline-flex items-center justify-center gap-2 font-semibold rounded-full transition-all duration-300 whitespace-nowrap';
+
+  const variants = {
+    primary:
+      'bg-gradient-to-r from-brand-gold to-yellow-400 text-brand-bg hover:from-yellow-400 hover:to-brand-gold glow-gold',
+    secondary:
+      'bg-brand-blue/20 text-white border border-brand-blue/40 hover:bg-brand-blue/30 hover:border-brand-blue',
+    ghost: 'text-brand-gray hover:text-white hover:bg-white/5',
+    outline: 'border border-white/20 text-white hover:border-brand-gold hover:text-brand-gold',
+  };
+
+  const sizes = {
+    sm: 'px-4 py-2 text-xs',
+    md: 'px-6 py-3 text-sm',
+    lg: 'px-8 py-4 text-base',
+  };
+
+  const classes = cn(base, variants[variant], sizes[size], className);
+
+  if ('href' in props && props.href) {
+    const { href, ...rest } = props as LinkProps;
+    return (
+      <a href={href} className={classes} {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)}>
+        {(rest as any).children}
+      </a>
+    );
+  }
+
+  return <button className={classes} {...(props as ButtonHTMLAttributes<HTMLButtonElement>)} />;
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\components\ui\Loader.tsx =====
+
+'use client';
+
+import { Sun } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+
+export function Loader() {
+  const t = useTranslations('common');
+  return (
+    <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-brand-bg">
+      <div className="relative">
+        <div className="absolute inset-0 rounded-full bg-brand-gold/20 blur-2xl animate-pulse" />
+        <div className="relative w-20 h-20 rounded-full bg-gradient-to-br from-brand-gold to-brand-blue flex items-center justify-center animate-spin" style={{ animationDuration: '3s' }}>
+          <Sun className="w-10 h-10 text-brand-bg" strokeWidth={2.5} />
+        </div>
+      </div>
+      <p className="mt-8 text-sm uppercase tracking-[0.3em] text-brand-gray/60">
+        {t('loading')}
+      </p>
+    </div>
+  );
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\components\ui\SectionTitle.tsx =====
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  align?: 'left' | 'center';
+}
+
+export function SectionTitle({ eyebrow, title, subtitle, align = 'center' }: Props) {
+  return (
+    <div className={`max-w-3xl ${align === 'center' ? 'mx-auto text-center' : 'text-left'} mb-12 md:mb-16 animate-fade-in-up`}>
+      {eyebrow && (
+        <div className="inline-flex items-center gap-2 mb-4">
+          <span className="w-8 h-px bg-brand-gold" />
+          <span className="text-xs font-bold uppercase tracking-[0.3em] text-brand-gold">
+            {eyebrow}
+          </span>
+          <span className="w-8 h-px bg-brand-gold" />
+        </div>
+      )}
+      <h2 className="text-3xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1]">
+        {title}
+      </h2>
+      {subtitle && (
+        <p className="mt-5 text-base md:text-lg text-brand-gray/70 leading-relaxed">
+          {subtitle}
+        </p>
+      )}
+    </div>
+  );
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\lib\data\epc-stages.ts =====
+
+export interface EPCStage {
+  id: number;
+  title: { en: string; fa: string };
+  description: { en: string; fa: string };
+  deliverables: { en: string[]; fa: string[] };
+}
+
+export const epcStages: EPCStage[] = [
+  {
+    id: 1,
+    title: { en: 'Site Assessment & Survey', fa: 'ارزیابی و نقشه‌برداری سایت' },
+    description: { en: 'Comprehensive site analysis including solar irradiance, topography, and grid connectivity.', fa: 'تحلیل جامع سایت شامل تابش خورشیدی، توپوگرافی و اتصال به شبکه.' },
+    deliverables: {
+      en: ['Solar resource assessment', 'Topographic survey', 'Geotechnical analysis', 'Grid connection feasibility'],
+      fa: ['ارزیابی منابع خورشیدی', 'نقشه‌برداری توپوگرافی', 'تحلیل ژئوتکنیک', 'امکان‌سنجی اتصال به شبکه'],
+    },
+  },
+  {
+    id: 2,
+    title: { en: 'Engineering & Design', fa: 'مهندسی و طراحی' },
+    description: { en: 'Detailed engineering design of PV system, electrical infrastructure, and civil works.', fa: 'طراحی مهندسی دقیق سیستم PV، زیرساخت الکتریکی و کارهای عمرانی.' },
+    deliverables: {
+      en: ['PV system layout', 'Single-line diagrams', 'Civil & structural drawings', 'Yield simulation report'],
+      fa: ['چیدمان سیستم PV', 'دیاگرام‌های تک‌خطی', 'نقشه‌های عمرانی و سازه‌ای', 'گزارش شبیه‌سازی بازده'],
+    },
+  },
+  {
+    id: 3,
+    title: { en: 'Procurement', fa: 'تأمین تجهیزات' },
+    description: { en: 'Global sourcing of Tier-1 equipment with full traceability and quality assurance.', fa: 'تأمین جهانی تجهیزات Tier-1 با قابلیت ردیابی کامل و تضمین کیفیت.' },
+    deliverables: {
+      en: ['Vendor qualification', 'Equipment procurement', 'Quality inspection', 'Logistics coordination'],
+      fa: ['صلاحیت‌سنجی تأمین‌کنندگان', 'خرید تجهیزات', 'بازرسی کیفیت', 'هماهنگی لجستیک'],
+    },
+  },
+  {
+    id: 4,
+    title: { en: 'Construction', fa: 'ساخت و نصب' },
+    description: { en: 'Professional installation of all system components following international standards.', fa: 'نصب حرفه‌ای تمام اجزای سیستم مطابق استانداردهای بین‌المللی.' },
+    deliverables: {
+      en: ['Civil works', 'Mounting structure installation', 'Panel installation', 'Electrical wiring'],
+      fa: ['کارهای عمرانی', 'نصب سازه نگهدارنده', 'نصب پنل‌ها', 'کابل‌کشی الکتریکی'],
+    },
+  },
+  {
+    id: 5,
+    title: { en: 'Commissioning & Handover', fa: 'راه‌اندازی و تحویل' },
+    description: { en: 'System testing, performance verification, and official handover to the client.', fa: 'تست سیستم، تأیید عملکرد و تحویل رسمی به کارفرما.' },
+    deliverables: {
+      en: ['Performance testing', 'Grid synchronization', 'Documentation package', 'Training & handover'],
+      fa: ['تست عملکرد', 'همگام‌سازی با شبکه', 'بسته مستندات', 'آموزش و تحویل'],
+    },
+  },
+];
+
+===== C:\Users\LENOVO\Desktop\partosolar\lib\data\products.ts =====
+
+export type ProductCategory = 'panels' | 'inverters' | 'storage' | 'electrical' | 'systems';
+
+export interface Product {
+  slug: string;
+  name: { en: string; fa: string };
+  shortDesc: { en: string; fa: string };
+  category: ProductCategory;
+  manufacturer: string;
+  featured?: boolean;
+  datasheet?: string;
+  specs: { label: { en: string; fa: string }; value: string }[];
+}
+
+export const categoryLabels: Record<ProductCategory, { en: string; fa: string }> = {
+  panels: { en: 'Solar Panels', fa: 'پنل خورشیدی' },
+  inverters: { en: 'Inverters', fa: 'اینورتر' },
+  storage: { en: 'Battery Storage', fa: 'ذخیره‌سازی باتری' },
+  electrical: { en: 'Electrical Equipment', fa: 'تجهیزات الکتریکی' },
+  systems: { en: 'Complete Systems', fa: 'سیستم‌های کامل' },
+};
+
+export const products: Product[] = [
+  {
+    slug: 'tier1-monocrystalline-550w',
+    name: { en: 'Tier-1 Monocrystalline 550W', fa: 'پنل مونوکریستالین Tier-1 ۵۵۰ وات' },
+    shortDesc: { en: 'High-efficiency monocrystalline module for utility-scale projects.', fa: 'ماژول مونوکریستالین با بازده بالا برای پروژه‌های مقیاس بزرگ.' },
+    category: 'panels',
+    manufacturer: 'LONGi Solar',
+    featured: true,
+    datasheet: '/datasheets/longi-himalaya-550.pdf',
+    specs: [
+      { label: { en: 'Power Output', fa: 'توان خروجی' }, value: '550W' },
+      { label: { en: 'Efficiency', fa: 'بازده' }, value: '21.3%' },
+      { label: { en: 'Cell Type', fa: 'نوع سلول' }, value: 'Monocrystalline' },
+      { label: { en: 'Warranty', fa: 'گارانتی' }, value: '25 years' },
+    ],
+  },
+  {
+    slug: 'topcon-bifacial-580w',
+    name: { en: 'TOPCon Bifacial 580W', fa: 'پنل دوطرفه TOPCon ۵۸۰ وات' },
+    shortDesc: { en: 'Bifacial TOPCon technology for maximum energy yield.', fa: 'فناوری دوطرفه TOPCon برای حداکثر بازده انرژی.' },
+    category: 'panels',
+    manufacturer: 'JinkoSolar',
+    datasheet: '/datasheets/jinko-tiger-neo-580.pdf',
+    specs: [
+      { label: { en: 'Power Output', fa: 'توان خروجی' }, value: '580W' },
+      { label: { en: 'Efficiency', fa: 'بازده' }, value: '22.1%' },
+      { label: { en: 'Cell Type', fa: 'نوع سلول' }, value: 'TOPCon Bifacial' },
+      { label: { en: 'Warranty', fa: 'گارانتی' }, value: '30 years' },
+    ],
+  },
+  {
+    slug: 'string-inverter-100kw',
+    name: { en: 'String Inverter 100kW', fa: 'اینورتر استرینگ ۱۰۰ کیلووات' },
+    shortDesc: { en: 'Commercial-grade string inverter with smart monitoring.', fa: 'اینورتر استرینگ تجاری با پایش هوشمند.' },
+    category: 'inverters',
+    manufacturer: 'Huawei',
+    featured: true,
+    datasheet: '/datasheets/huawei-sun2000-100ktl.pdf',
+    specs: [
+      { label: { en: 'Rated Power', fa: 'توان نامی' }, value: '100kW' },
+      { label: { en: 'Max Efficiency', fa: 'حداکثر بازده' }, value: '98.6%' },
+      { label: { en: 'MPPT Channels', fa: 'کانال‌های MPPT' }, value: '10' },
+      { label: { en: 'Warranty', fa: 'گارانتی' }, value: '10 years' },
+    ],
+  },
+  {
+    slug: 'central-inverter-2mw',
+    name: { en: 'Central Inverter 2MW', fa: 'اینورتر مرکزی ۲ مگاوات' },
+    shortDesc: { en: 'Utility-scale central inverter for large solar farms.', fa: 'اینورتر مرکزی مقیاس بزرگ برای نیروگاه‌های خورشیدی.' },
+    category: 'inverters',
+    manufacturer: 'Sungrow',
+    datasheet: '/datasheets/sungrow-2mwh.pdf',
+    specs: [
+      { label: { en: 'Rated Power', fa: 'توان نامی' }, value: '2MW' },
+      { label: { en: 'Max Efficiency', fa: 'حداکثر بازده' }, value: '99.0%' },
+      { label: { en: 'Input Voltage', fa: 'ولتاژ ورودی' }, value: '1500V DC' },
+      { label: { en: 'Warranty', fa: 'گارانتی' }, value: '10 years' },
+    ],
+  },
+  {
+    slug: 'lifepo4-bess-100kwh',
+    name: { en: 'LiFePO4 BESS 100kWh', fa: 'سیستم ذخیره‌سازی LiFePO4 ۱۰۰ کیلووات‌ساعت' },
+    shortDesc: { en: 'Rack-mounted LiFePO4 battery energy storage system.', fa: 'سیستم ذخیره‌سازی انرژی باتری LiFePO4 رک‌مونت.' },
+    category: 'storage',
+    manufacturer: 'BYD',
+    featured: true,
+    datasheet: '/datasheets/byd-hvm-100.pdf',
+    specs: [
+      { label: { en: 'Capacity', fa: 'ظرفیت' }, value: '100kWh' },
+      { label: { en: 'Chemistry', fa: 'شیمی' }, value: 'LiFePO4' },
+      { label: { en: 'Cycle Life', fa: 'عمر چرخه' }, value: '6000 cycles' },
+      { label: { en: 'Warranty', fa: 'گارانتی' }, value: '10 years' },
+    ],
+  },
+  {
+    slug: 'containerized-bess-2mwh',
+    name: { en: 'Containerized BESS 2MWh', fa: 'سیستم ذخیره‌سازی کانتینری ۲ مگاوات‌ساعت' },
+    shortDesc: { en: '20ft containerized battery energy storage solution.', fa: 'راهکار ذخیره‌سازی انرژی باتری کانتینری ۲۰ فوت.' },
+    category: 'storage',
+    manufacturer: 'CATL',
+    datasheet: '/datasheets/catl-containerized-2mwh.pdf',
+    specs: [
+      { label: { en: 'Capacity', fa: 'ظرفیت' }, value: '2MWh' },
+      { label: { en: 'Chemistry', fa: 'شیمی' }, value: 'LiFePO4' },
+      { label: { en: 'Container Size', fa: 'اندازه کانتینر' }, value: '20ft' },
+      { label: { en: 'Warranty', fa: 'گارانتی' }, value: '15 years' },
+    ],
+  },
+];
+
+export function getProductBySlug(slug: string) {
+  return products.find((p) => p.slug === slug);
+}
+
+export function getFeaturedProducts() {
+  return products.filter((p) => p.featured);
+}
+
+export function getProductsByCategory(category: ProductCategory) {
+  return products.filter((p) => p.category === category);
+}
+
+export function getAllSlugs() {
+  return products.map((p) => p.slug);
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\lib\data\projects.ts =====
+
+export type ProjectStatus = 'completed' | 'in-progress' | 'planned';
+
+export interface Project {
+  slug: string;
+  name: { en: string; fa: string };
+  title: { en: string; fa: string };
+  location: { en: string; fa: string };
+  country: { en: string; fa: string };
+  capacity: string;
+  type: { en: string; fa: string };
+  technology: { en: string; fa: string };
+  year: number;
+  description: { en: string; fa: string };
+  status: ProjectStatus;
+}
+
+export const statusLabels: Record<ProjectStatus, { en: string; fa: string }> = {
+  completed: { en: 'Completed', fa: 'تکمیل شده' },
+  'in-progress': { en: 'In Progress', fa: 'در حال انجام' },
+  planned: { en: 'Planned', fa: 'برنامه‌ریزی شده' },
+};
+
+export const statusColors: Record<ProjectStatus, string> = {
+  completed: 'border-green-500 text-green-400',
+  'in-progress': 'border-yellow-500 text-yellow-400',
+  planned: 'border-blue-500 text-blue-400',
+};
+
+export const projects: Project[] = [
+  {
+    slug: 'kerman-utility-plant',
+    name: { en: 'Kerman Utility-Scale Solar Plant', fa: 'نیروگاه خورشیدی مقیاس بزرگ کرمان' },
+    title: { en: 'Kerman Utility-Scale Solar Plant', fa: 'نیروگاه خورشیدی مقیاس بزرگ کرمان' },
+    location: { en: 'Kerman Province', fa: 'استان کرمان' },
+    country: { en: 'Iran', fa: 'ایران' },
+    capacity: '120 MW',
+    type: { en: 'Utility-Scale', fa: 'مقیاس بزرگ' },
+    technology: { en: 'Bifacial TOPCon + Trackers', fa: 'دوطرفه TOPCon + ردیاب' },
+    year: 2025,
+    description: {
+      en: 'Full EPC delivery including 230kV substation and 18-month construction schedule.',
+      fa: 'تحویل کامل EPC شامل پست ۲۳۰ کیلوولت و برنامه ساخت ۱۸ ماهه.',
+    },
+    status: 'in-progress',
+  },
+  {
+    slug: 'yazd-industrial-rooftop',
+    name: { en: 'Yazd Industrial Rooftop Cluster', fa: 'مجموعه پشت‌بام صنعتی یزد' },
+    title: { en: 'Yazd Industrial Rooftop Cluster', fa: 'مجموعه پشت‌بام صنعتی یزد' },
+    location: { en: 'Yazd Province', fa: 'استان یزد' },
+    country: { en: 'Iran', fa: 'ایران' },
+    capacity: '35 MW',
+    type: { en: 'Industrial', fa: 'صنعتی' },
+    technology: { en: 'Monocrystalline PERC', fa: 'مونوکریستال PERC' },
+    year: 2024,
+    description: {
+      en: 'Rooftop PV cluster across 12 industrial facilities with self-consumption optimization.',
+      fa: 'مجموعه PV پشت‌بام در ۱۲ واحد صنعتی با بهینه‌سازی مصرف داخلی.',
+    },
+    status: 'completed',
+  },
+  {
+    slug: 'oman-commercial-bess',
+    name: { en: 'Muscat Commercial + BESS', fa: 'تجاری مسقط + باتری' },
+    title: { en: 'Muscat Commercial + BESS', fa: 'تجاری مسقط + باتری' },
+    location: { en: 'Muscat', fa: 'مسقط' },
+    country: { en: 'Oman', fa: 'عمان' },
+    capacity: '18 MW / 8 MWh',
+    type: { en: 'Commercial + Storage', fa: 'تجاری + ذخیره‌سازی' },
+    technology: { en: 'TOPCon + LiFePO4 BESS', fa: 'TOPCon + باتری LiFePO4' },
+    year: 2025,
+    description: {
+      en: 'Hybrid solar and battery storage system for peak shaving and backup power.',
+      fa: 'سیستم هیبریدی خورشیدی و ذخیره‌سازی باتری برای مدیریت پیک و برق اضطراری.',
+    },
+    status: 'in-progress',
+  },
+  {
+    slug: 'uzbekistan-agri-pv',
+    name: { en: 'Samarkand Agri-PV Park', fa: 'پارک آگری‌PV سمرقند' },
+    title: { en: 'Samarkand Agri-PV Park', fa: 'پارک آگری‌PV سمرقند' },
+    location: { en: 'Samarkand', fa: 'سمرقند' },
+    country: { en: 'Uzbekistan', fa: 'ازبکستان' },
+    capacity: '60 MW',
+    type: { en: 'Utility-Scale', fa: 'مقیاس بزرگ' },
+    technology: { en: 'Bifacial + Trackers', fa: 'دوطرفه + ردیاب' },
+    year: 2024,
+    description: {
+      en: 'Agrivoltaic installation combining solar generation with agricultural land use.',
+      fa: 'نصب آگری‌ولتائیک ترکیب تولید خورشیدی با کاربری کشاورزی زمین.',
+    },
+    status: 'completed',
+  },
+];
+
+===== C:\Users\LENOVO\Desktop\partosolar\lib\i18n\config.ts =====
+
+export const locales = ['en', 'fa'] as const;
+export type Locale = (typeof locales)[number];
+export const defaultLocale: Locale = 'en';
+export const localeNames: Record<Locale, string> = {
+  en: 'English',
+  fa: 'فارسی',
+};
+export const isRTL = (locale: Locale) => locale === 'fa';
+
+===== C:\Users\LENOVO\Desktop\partosolar\lib\i18n\get-dictionary.ts =====
+
+import en from '@/messages/en.json';
+import fa from '@/messages/fa.json';
+import type { Locale } from './config';
+
+const dictionaries: Record<string, any> = { en, fa };
+
+export const getDictionary = async (locale: Locale) => {
+  return dictionaries[locale] ?? dictionaries.en;
+};
+
+===== C:\Users\LENOVO\Desktop\partosolar\lib\sanity\client.ts =====
+
+import { createClient } from '@sanity/client'
+
+export const client = createClient({
+  projectId: 'ofn64qdk',
+  dataset: 'production',
+  apiVersion: '2024-01-01',
+  useCdn: false,
+})
+
+===== C:\Users\LENOVO\Desktop\partosolar\lib\sanity\products.ts =====
+
+import { client } from './client'
+import { PRODUCTS_QUERY, PRODUCT_BY_SLUG_QUERY } from './queries'
+import imageUrlBuilder from '@sanity/image-url'
+
+const builder = imageUrlBuilder(client)
+
+export function urlFor(source: any) {
+  return builder.image(source)
+}
+
+export interface Product {
+  _id: string
+  slug: { current: string }
+  name: { en: string; fa: string }
+  shortDesc: { en: string; fa: string }
+  category: string
+  manufacturer: string
+  featured: boolean
+  specs: Array<{ label: { en: string; fa: string }; value: string }>
+  image?: any
+}
+
+export async function getProducts(): Promise<Product[]> {
+  return await client.fetch(PRODUCTS_QUERY)
+}
+
+export async function getProductBySlug(slug: string): Promise<Product | null> {
+  return await client.fetch(PRODUCT_BY_SLUG_QUERY, { slug })
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\lib\sanity\projects.ts =====
+
+import { client } from './client'
+import { PROJECTS_QUERY, PROJECT_BY_SLUG_QUERY } from './queries'
+
+export interface Project {
+  _id: string
+  slug: { current: string }
+  name: { en: string; fa: string }
+  title: { en: string; fa: string }
+  location: { en: string; fa: string }
+  country: { en: string; fa: string }
+  capacity: string
+  type: { en: string; fa: string }
+  technology: { en: string; fa: string }
+  year: number
+  description: { en: string; fa: string }
+  status: string
+  image?: any
+}
+
+export async function getProjects(): Promise<Project[]> {
+  return await client.fetch(PROJECTS_QUERY)
+}
+
+export async function getProjectBySlug(slug: string): Promise<Project | null> {
+  return await client.fetch(PROJECT_BY_SLUG_QUERY, { slug })
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\lib\sanity\queries.ts =====
+
+// Products
+export const PRODUCTS_QUERY = '*[_type == "product"] | order(_createdAt desc)'
+
+export const PRODUCT_BY_SLUG_QUERY = '*[_type == "product" && slug.current == $slug][0]'
+
+// Projects
+export const PROJECTS_QUERY = '*[_type == "project"] | order(year desc)'
+
+export const PROJECT_BY_SLUG_QUERY = '*[_type == "project" && slug.current == $slug][0]'
+
+// Contact Messages
+export const CONTACT_MESSAGES_QUERY = '*[_type == "contactMessage"] | order(createdAt desc)'
+
+===== C:\Users\LENOVO\Desktop\partosolar\lib\utils\cn.ts =====
+
+export type ClassValue = string | number | null | undefined | boolean;
+
+export function cn(...inputs: ClassValue[]): string {
+  return inputs.filter(Boolean).map(String).join(' ');
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\lib\validation\contact.ts =====
+
+import { z } from 'zod';
+
+export const contactSchema = z.object({
+  name: z.string().min(2, 'Name is required (min 2 characters)'),
+  email: z.string().email('Valid email is required'),
+  company: z.string().optional(),
+  phone: z.string().optional(),
+  country: z.string().optional(),
+  projectType: z.string().optional(),
+  capacity: z.string().optional(),
+  interest: z.string().optional(),
+  description: z.string().optional(),
+});
+
+export type ContactFormData = z.infer<typeof contactSchema>;
+
+export function validateContactForm(data: ContactFormData): { valid: boolean; errors: Record<string, string> } {
+  const result = contactSchema.safeParse(data);
+  if (result.success) {
+    return { valid: true, errors: {} };
+  }
+  const errors: Record<string, string> = {};
+  result.error.issues.forEach((issue) => {
+    const key = String(issue.path[0] || 'form');
+    errors[key] = issue.message;
+  });
+  return { valid: false, errors };
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\messages\en.json =====
+
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "products": "Products",
+    "epc": "EPC",
+    "projects": "Projects",
+    "contact": "Contact",
+    "quote": "Get a Quote"
+  },
+  "hero": {
+    "title1": "POWERING",
+    "title2": "TOMORROW",
+    "subtitle": "International solar energy technology and EPC company delivering utility-scale photovoltaic solutions across borders.",
+    "cta1": "Explore Our Solutions",
+    "cta2": "Start Your Solar Project"
+  },
+  "about": {
+    "title": "Engineering Energy. Building the Future.",
+    "subtitle": "PARTOSOLAR is a technology-driven solar energy company specializing in EPC of utility-scale photovoltaic power plants.",
+    "capabilities": {
+      "title": "Our Capabilities",
+      "items": [
+        "Global procurement network across China, Europe, and the Middle East",
+        "Tier-1 equipment sourcing with full traceability",
+        "Advanced PV system design and yield optimization",
+        "Smart inverter and BESS integration",
+        "Turnkey EPC from feasibility to commissioning",
+        "MV/HV substation engineering",
+        "25-year O&M and performance monitoring"
+      ]
+    },
+    "stats": {
+      "capacity": "MW Delivered",
+      "projects": "Projects Completed",
+      "countries": "Countries Served",
+      "experience": "Years Experience"
+    }
+  },
+  "products": {
+    "title": "Our Solutions",
+    "subtitle": "Tier-1 solar equipment and integrated energy systems for utility, commercial, and industrial applications.",
+    "all": "All Products",
+    "viewDetails": "View Details",
+    "requestQuote": "Request a Quote",
+    "downloadDatasheet": "Download Datasheet",
+    "specifications": "Technical Specifications",
+    "manufacturer": "Manufacturer",
+    "category": "Category",
+    "categories": {
+      "panels": "Solar Panels",
+      "inverters": "Inverters",
+      "storage": "Battery Storage",
+      "electrical": "Electrical Equipment",
+      "systems": "Complete Systems"
+    }
+  },
+  "epc": {
+    "title": "Engineering, Procurement & Construction",
+    "subtitle": "End-to-end solar power plant delivery from site assessment to grid connection.",
+    "cta": "Start Your Project"
+  },
+  "projects": {
+    "title": "Our Projects",
+    "subtitle": "A portfolio of utility-scale solar installations across multiple regions.",
+    "capacity": "Capacity",
+    "location": "Location",
+    "type": "Type",
+    "technology": "Technology"
+  },
+  "contact": {
+    "title": "Let's Build Something Remarkable",
+    "subtitle": "Whether you're planning a utility-scale solar farm or need procurement support, our engineering team is ready to help.",
+    "info": {
+      "title": "Contact Information",
+      "email": "Email",
+      "phone": "Phone",
+      "whatsapp": "WhatsApp",
+      "office": "Office"
+    },
+    "form": {
+      "name": "Full Name",
+      "company": "Company",
+      "email": "Email Address",
+      "phone": "Phone Number",
+      "country": "Country",
+      "projectType": "Project Type",
+      "capacity": "Estimated Capacity",
+      "interest": "Area of Interest",
+      "description": "Project Description",
+      "submit": "Send Inquiry",
+      "success": "Your inquiry has been received. We will contact you within one business day.",
+      "error": "Something went wrong. Please try again."
+    },
+    "projectTypes": {
+      "panels": "Solar Panels",
+      "inverters": "Inverters",
+      "storage": "Battery Storage",
+      "commercial": "Commercial Solar",
+      "industrial": "Industrial Solar",
+      "utility": "Utility-Scale",
+      "epc": "Full EPC"
+    }
+  },
+  "footer": {
+    "tagline": "International solar energy technology and EPC company. Engineering energy, building the future.",
+    "copyright": "© 2026 PARTOSOLAR. All rights reserved.",
+    "sections": {
+      "company": "Company",
+      "solutions": "Solutions",
+      "contact": "Contact"
+    }
+  },
+  "scene": {
+    "stages": [
+      { "title": "Site Assessment & Survey" },
+      { "title": "Foundation Installation" },
+      { "title": "Mounting Structure Assembly" },
+      { "title": "Solar Panel Installation" },
+      { "title": "DC Cabling & Connections" },
+      { "title": "Inverter Integration" },
+      { "title": "Battery Energy Storage" },
+      { "title": "Transformer & Grid Connection" },
+      { "title": "System Commissioning" },
+      { "title": "Full Solar Farm Operational" }
+    ],
+    "final": {
+      "title1": "Your Solar Farm,",
+      "title2": "Ready to Power the Future.",
+      "cta": "Start Your Project"
+    }
+  },
+  "common": {
+    "loading": "Loading..."
+  }
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\messages\fa.json =====
+
+{
+  "nav": {
+    "home": "خانه",
+    "about": "درباره ما",
+    "products": "محصولات",
+    "epc": "EPC",
+    "projects": "پروژه‌ها",
+    "contact": "تماس",
+    "quote": "درخواست قیمت"
+  },
+  "hero": {
+    "title1": "تأمین انرژی",
+    "title2": "آینده",
+    "subtitle": "شرکت بین‌المللی فناوری انرژی خورشیدی و EPC، ارائه‌دهنده راهکارهای فتوولتائیک مقیاس بزرگ در سطح جهانی.",
+    "cta1": "مشاهده راهکارها",
+    "cta2": "شروع پروژه خورشیدی"
+  },
+  "about": {
+    "title": "مهندسی انرژی. ساختن آینده.",
+    "subtitle": "پارتوسولار یک شرکت فناوری‌محور انرژی خورشیدی است که در EPC نیروگاه‌های فتوولتائیک مقیاس بزرگ تخصص دارد.",
+    "capabilities": {
+      "title": "توانمندی‌های ما",
+      "items": [
+        "شبکه تأمین جهانی در چین، اروپا و خاورمیانه",
+        "تأمین تجهیزات Tier-1 با قابلیت ردیابی کامل",
+        "طراحی پیشرفته سیستم PV و بهینه‌سازی بازده",
+        "یکپارچه‌سازی اینورتر هوشمند و BESS",
+        "EPC کلید در دست از امکان‌سنجی تا راه‌اندازی",
+        "مهندسی پست‌های MV/HV",
+        "O&M و پایش عملکرد ۲۵ ساله"
+      ]
+    },
+    "stats": {
+      "capacity": "مگاوات تحویل‌شده",
+      "projects": "پروژه تکمیل‌شده",
+      "countries": "کشور تحت پوشش",
+      "experience": "سال تجربه"
+    }
+  },
+  "products": {
+    "title": "راهکارهای ما",
+    "subtitle": "تجهیزات خورشیدی Tier-1 و سیستم‌های انرژی یکپارچه برای کاربردهای مقیاس بزرگ، تجاری و صنعتی.",
+    "all": "همه محصولات",
+    "viewDetails": "مشاهده جزئیات",
+    "requestQuote": "درخواست قیمت",
+    "downloadDatasheet": "دانلود دیتاشیت",
+    "specifications": "مشخصات فنی",
+    "manufacturer": "سازنده",
+    "category": "دسته‌بندی",
+    "categories": {
+      "panels": "پنل خورشیدی",
+      "inverters": "اینورتر",
+      "storage": "ذخیره‌سازی باتری",
+      "electrical": "تجهیزات الکتریکی",
+      "systems": "سیستم‌های کامل"
+    }
+  },
+  "epc": {
+    "title": "مهندسی، تأمین و ساخت",
+    "subtitle": "تحویل کامل نیروگاه خورشیدی از ارزیابی سایت تا اتصال به شبکه.",
+    "cta": "شروع پروژه شما"
+  },
+  "projects": {
+    "title": "پروژه‌های ما",
+    "subtitle": "مجموعه‌ای از نصب‌های خورشیدی مقیاس بزرگ در مناطق مختلف.",
+    "capacity": "ظرفیت",
+    "location": "مکان",
+    "type": "نوع",
+    "technology": "فناوری"
+  },
+  "contact": {
+    "title": "بیایید چیزی چشمگیر بسازیم",
+    "subtitle": "چه در حال برنامه‌ریزی برای یک نیروگاه خورشیدی مقیاس بزرگ باشید و چه به پشتیبانی تأمین نیاز دارید، تیم مهندسی ما آماده کمک است.",
+    "info": {
+      "title": "اطلاعات تماس",
+      "email": "ایمیل",
+      "phone": "تلفن",
+      "whatsapp": "واتساپ",
+      "office": "دفتر"
+    },
+    "form": {
+      "name": "نام کامل",
+      "company": "شرکت",
+      "email": "آدرس ایمیل",
+      "phone": "شماره تلفن",
+      "country": "کشور",
+      "projectType": "نوع پروژه",
+      "capacity": "ظرفیت تخمینی",
+      "interest": "حوزه علاقه",
+      "description": "توضیحات پروژه",
+      "submit": "ارسال درخواست",
+      "success": "درخواست شما دریافت شد. ظرف یک روز کاری با شما تماس خواهیم گرفت.",
+      "error": "خطایی رخ داد. لطفاً دوباره تلاش کنید."
+    },
+    "projectTypes": {
+      "panels": "پنل خورشیدی",
+      "inverters": "اینورتر",
+      "storage": "ذخیره‌سازی باتری",
+      "commercial": "خورشیدی تجاری",
+      "industrial": "خورشیدی صنعتی",
+      "utility": "مقیاس بزرگ",
+      "epc": "EPC کامل"
+    }
+  },
+  "footer": {
+    "tagline": "شرکت بین‌المللی فناوری انرژی خورشیدی و EPC. مهندسی انرژی، ساختن آینده.",
+    "copyright": "© ۲۰۲۶ پارتوسولار. تمامی حقوق محفوظ است.",
+    "sections": {
+      "company": "شرکت",
+      "solutions": "راهکارها",
+      "contact": "تماس"
+    }
+  },
+  "scene": {
+    "stages": [
+      { "title": "ارزیابی و نقشه‌برداری سایت" },
+      { "title": "نصب فونداسیون" },
+      { "title": "مونتاژ سازه نگهدارنده" },
+      { "title": "نصب پنل‌های خورشیدی" },
+      { "title": "کابل‌کشی DC و اتصالات" },
+      { "title": "یکپارچه‌سازی اینورتر" },
+      { "title": "ذخیره‌سازی انرژی باتری" },
+      { "title": "ترانسفورماتور و اتصال به شبکه" },
+      { "title": "راه‌اندازی سیستم" },
+      { "title": "نیروگاه خورشیدی کامل و عملیاتی" }
+    ],
+    "final": {
+      "title1": "نیروگاه خورشیدی شما،",
+      "title2": "آماده تأمین انرژی آینده.",
+      "cta": "شروع پروژه"
+    }
+  },
+  "common": {
+    "loading": "در حال بارگذاری..."
+  }
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\i18n.ts =====
+
+import { getRequestConfig } from 'next-intl/server';
+import { locales, type Locale } from '@/lib/i18n/config';
+
+export default getRequestConfig(async ({ locale }) => {
+  return {
+    messages: (await import(`@/messages/${locale}.json`)).default,
+  };
+});
+
+===== C:\Users\LENOVO\Desktop\partosolar\middleware.ts =====
+
+import createMiddleware from 'next-intl/middleware';
+import { locales, defaultLocale } from '@/lib/i18n/config';
+
+export default createMiddleware({
+  locales,
+  defaultLocale,
+});
+
+export const config = {
+  matcher: ['/', '/(fa|en)/:path*'],
+};
+
+===== C:\Users\LENOVO\Desktop\partosolar\next-env.d.ts =====
+
+/// <reference types="next" />
+/// <reference types="next/image-types/global" />
+
+// NOTE: This file should not be edited
+// see https://nextjs.org/docs/app/building-your-application/configuring/typescript for more information.
+
+===== C:\Users\LENOVO\Desktop\partosolar\next.config.js =====
+
+const createNextIntlPlugin = require('next-intl/plugin');
+const withNextIntl = createNextIntlPlugin('./i18n.ts');
+
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  transpilePackages: ['framer-motion', 'three', '@react-three/fiber', '@react-three/drei'],
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: '**',
+      },
+    ],
+  },
+};
+
+module.exports = withNextIntl(nextConfig);
+
+===== C:\Users\LENOVO\Desktop\partosolar\package.json =====
+
+{
+  "name": "partosolar",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^3.9.0",
+    "@react-three/drei": "^9.114.3",
+    "@react-three/fiber": "^8.17.10",
+    "@sanity/client": "^8.18.0",
+    "@sanity/image-url": "^2.2.0",
+    "clsx": "^2.1.1",
+    "framer-motion": "^11.15.0",
+    "lucide-react": "^0.453.0",
+    "next": "^14.2.15",
+    "next-intl": "^3.22.0",
+    "next-sanity": "^9.12.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-hook-form": "^7.53.0",
+    "sanity": "^3.99.0",
+    "server-only": "^0.0.1",
+    "styled-components": "^6.7.0",
+    "three": "^0.169.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.5",
+    "@types/react": "^18.3.11",
+    "@types/react-dom": "18.3.1",
+    "@types/three": "0.169.0",
+    "autoprefixer": "^10.4.20",
+    "eslint": "8.57.1",
+    "eslint-config-next": "14.2.15",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.14",
+    "typescript": "^5.6.3"
+  }
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\postcss.config.js =====
+
+module.exports = {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
+  },
+};
+
+===== C:\Users\LENOVO\Desktop\partosolar\sanity.cli.ts =====
+
+import { defineCliConfig } from 'sanity/cli'
+
+export default defineCliConfig({
+  api: {
+    projectId: 'ofn64qdk',
+    dataset: 'production',
+  },
+})
+
+===== C:\Users\LENOVO\Desktop\partosolar\sanity.config.ts =====
+
+import { defineConfig } from 'sanity'
+import { deskTool } from 'sanity/desk'
+
+export default defineConfig({
+  name: 'partosolar-cms',
+  title: 'Partosolar CMS',
+  projectId: 'ofn64qdk',
+  dataset: 'production',
+  basePath: '/studio',
+  plugins: [deskTool()],
+  schema: {
+    types: [
+      {
+        name: 'product',
+        type: 'document',
+        title: 'Product',
+        fields: [
+          { name: 'slug', type: 'slug', title: 'Slug', options: { source: 'name.en' } },
+          { name: 'name', type: 'object', title: 'Name (EN/FA)', fields: [
+            { name: 'en', type: 'string', title: 'English' },
+            { name: 'fa', type: 'string', title: '?????' }
+          ]},
+          { name: 'shortDesc', type: 'object', title: 'Short Description', fields: [
+            { name: 'en', type: 'text', title: 'English' },
+            { name: 'fa', type: 'text', title: '?????' }
+          ]},
+          { name: 'category', type: 'string', title: 'Category', options: {
+            list: [
+              { title: 'Panels', value: 'panels' },
+              { title: 'Inverters', value: 'inverters' },
+              { title: 'Storage', value: 'storage' },
+              { title: 'Electrical', value: 'electrical' },
+              { title: 'Systems', value: 'systems' }
+            ]
+          }},
+          { name: 'manufacturer', type: 'string', title: 'Manufacturer' },
+          { name: 'featured', type: 'boolean', title: 'Featured Product' },
+          { name: 'datasheet', type: 'file', title: 'Datasheet PDF' },
+          { name: 'specs', type: 'array', title: 'Specifications', of: [{
+            type: 'object',
+            fields: [
+              { name: 'label', type: 'object', fields: [
+                { name: 'en', type: 'string', title: 'English' },
+                { name: 'fa', type: 'string', title: '?????' }
+              ]},
+              { name: 'value', type: 'string', title: 'Value' }
+            ]
+          }]},
+          { name: 'image', type: 'image', title: 'Product Image', options: { hotspot: true } }
+        ]
+      },
+      {
+        name: 'project',
+        type: 'document',
+        title: 'Project',
+        fields: [
+          { name: 'slug', type: 'slug', title: 'Slug', options: { source: 'name.en' } },
+          { name: 'name', type: 'object', title: 'Name', fields: [
+            { name: 'en', type: 'string', title: 'English' },
+            { name: 'fa', type: 'string', title: '?????' }
+          ]},
+          { name: 'title', type: 'object', title: 'Title', fields: [
+            { name: 'en', type: 'string', title: 'English' },
+            { name: 'fa', type: 'string', title: '?????' }
+          ]},
+          { name: 'location', type: 'object', title: 'Location', fields: [
+            { name: 'en', type: 'string', title: 'English' },
+            { name: 'fa', type: 'string', title: '?????' }
+          ]},
+          { name: 'country', type: 'object', title: 'Country', fields: [
+            { name: 'en', type: 'string', title: 'English' },
+            { name: 'fa', type: 'string', title: '?????' }
+          ]},
+          { name: 'capacity', type: 'string', title: 'Capacity (e.g. 120 MW)' },
+          { name: 'type', type: 'object', title: 'Type', fields: [
+            { name: 'en', type: 'string', title: 'English' },
+            { name: 'fa', type: 'string', title: '?????' }
+          ]},
+          { name: 'technology', type: 'object', title: 'Technology', fields: [
+            { name: 'en', type: 'string', title: 'English' },
+            { name: 'fa', type: 'string', title: '?????' }
+          ]},
+          { name: 'year', type: 'number', title: 'Year' },
+          { name: 'description', type: 'object', title: 'Description', fields: [
+            { name: 'en', type: 'text', title: 'English' },
+            { name: 'fa', type: 'text', title: '?????' }
+          ]},
+          { name: 'status', type: 'string', title: 'Status', options: {
+            list: [
+              { title: 'Completed', value: 'completed' },
+              { title: 'In Progress', value: 'in-progress' },
+              { title: 'Planned', value: 'planned' }
+            ]
+          }},
+          { name: 'image', type: 'image', title: 'Project Image', options: { hotspot: true } }
+        ]
+      },
+      {
+        name: 'contactMessage',
+        type: 'document',
+        title: 'Contact Message',
+        fields: [
+          { name: 'name', type: 'string', title: 'Name' },
+          { name: 'email', type: 'string', title: 'Email' },
+          { name: 'phone', type: 'string', title: 'Phone' },
+          { name: 'message', type: 'text', title: 'Message' },
+          { name: 'createdAt', type: 'datetime', title: 'Created At' }
+        ]
+      }
+    ]
+  }
+})
+
+===== C:\Users\LENOVO\Desktop\partosolar\tailwind.config.js =====
+
+module.exports = {
+  content: [
+    './app/**/*.{js,ts,jsx,tsx}',
+    './components/**/*.{js,ts,jsx,tsx}',
+  ],
+  theme: {
+    extend: {
+      colors: {
+        brand: {
+          bg: '#071426',
+          bgAlt: '#0C2038',
+          blue: '#168BFF',
+          gold: '#F5B82E',
+          white: '#FFFFFF',
+          gray: '#DCE5EF',
+        },
+      },
+      fontFamily: {
+        sans: ['Inter', 'Manrope', 'system-ui', 'sans-serif'],
+        fa: ['Vazirmatn', 'system-ui', 'sans-serif'],
+      },
+    },
+  },
+  plugins: [],
+};
+
+===== C:\Users\LENOVO\Desktop\partosolar\tsconfig.json =====
+
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "plugins": [{ "name": "next" }],
+    "paths": {
+      "@/*": ["./*"]
+    }
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "exclude": ["node_modules"]
+}
+
+===== C:\Users\LENOVO\Desktop\partosolar\vercel.json =====
+
+{ "framework": "nextjs" }
+
+===== C:\Users\LENOVO\Desktop\partosolar\write-studio.js =====
+
+const fs = require('fs');
+const content = `'use client'
+
+import { NextStudio } from 'next-sanity/studio'
+import config from '../../../sanity.config'
+
+export default function StudioPage() {
+  return <NextStudio config={config} />
+}
+`;
+fs.writeFileSync('app/studio/[[...index]]/page.tsx', content);
+console.log('page.tsx created successfully');

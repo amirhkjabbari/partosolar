@@ -1,4 +1,4 @@
-﻿import Link from 'next/link';
+import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { Sun, Mail, Phone, MapPin } from 'lucide-react';
 import { isRTL } from '@/lib/i18n/config';
@@ -61,15 +61,15 @@ export function Footer() {
             <ul className="space-y-3 text-sm">
               <li className={`flex items-start gap-2 text-brand-gray/70 ${rtl ? 'flex-row-reverse' : ''}`}>
                 <Mail className="w-4 h-4 mt-0.5 text-brand-blue flex-shrink-0" />
-                <span>contact@partosolar.com</span>
+                <span>Technical@partosolar.com</span>
               </li>
               <li className={`flex items-start gap-2 text-brand-gray/70 ${rtl ? 'flex-row-reverse' : ''}`}>
                 <Phone className="w-4 h-4 mt-0.5 text-brand-blue flex-shrink-0" />
-                <span dir="ltr">+98 21 8800 0000</span>
+                <span dir="ltr">+98 912 736 8463</span>
               </li>
               <li className={`flex items-start gap-2 text-brand-gray/70 ${rtl ? 'flex-row-reverse' : ''}`}>
                 <MapPin className="w-4 h-4 mt-0.5 text-brand-blue flex-shrink-0" />
-                <span>Tehran · Dubai · Shanghai</span>
+                <span>Tehran · Yiwu · Shanghai</span>
               </li>
             </ul>
           </div>

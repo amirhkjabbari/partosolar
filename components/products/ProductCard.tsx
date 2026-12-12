@@ -1,18 +1,27 @@
-﻿'use client';
-
+'use client';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { ArrowRight, Zap, Battery, Cpu, Plug, LayoutGrid } from 'lucide-react';
-import type { Product } from '@/lib/data/products';
 import { categoryLabels } from '@/lib/data/products';
 
-const categoryIcons = {
+const categoryIcons: Record<string, any> = {
   panels: Zap,
   inverters: Cpu,
   storage: Battery,
   electrical: Plug,
   systems: LayoutGrid,
 };
+
+interface Product {
+  _id: string;
+  slug: { current: string };
+  name: { en: string; fa: string };
+  shortDesc: { en: string; fa: string };
+  category: string;
+  manufacturer: string;
+  featured: boolean;
+  image?: any;
+}
 
 interface Props {
   product: Product;
@@ -22,12 +31,13 @@ interface Props {
 export function ProductCard({ product, index }: Props) {
   const locale = useLocale();
   const t = useTranslations('products');
-  const Icon = categoryIcons[product.category];
+  const Icon = categoryIcons[product.category] || Zap;
+  const lang = locale as 'en' | 'fa';
 
   return (
     <div className="animate-fade-in-up" style={{ animationDelay: `${index * 50}ms` }}>
       <Link
-        href={`/${locale}/products/${product.slug}`}
+        href={`/${locale}/products/${product.slug.current}`}
         className="group relative block h-full rounded-2xl bg-gradient-to-br from-brand-bg-alt to-brand-bg border border-white/5 hover:border-brand-gold/40 overflow-hidden transition-all duration-500"
       >
         <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-brand-blue/10 to-brand-bg">
@@ -38,7 +48,7 @@ export function ProductCard({ product, index }: Props) {
             </div>
           </div>
           <div className="absolute top-3 left-3 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-brand-gold bg-brand-bg/80 backdrop-blur-sm rounded-full border border-brand-gold/30">
-            {categoryLabels[product.category][locale as 'en' | 'fa']}
+            {categoryLabels[product.category as keyof typeof categoryLabels]?.[lang] || product.category}
           </div>
           {product.featured && (
             <div className="absolute top-3 right-3 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-brand-bg bg-brand-gold rounded-full">
@@ -46,20 +56,16 @@ export function ProductCard({ product, index }: Props) {
             </div>
           )}
         </div>
-
         <div className="p-5">
-          <h3 className="text-lg font-bold text-white group-hover:text-brand-gold transition-colors leading-snug mb-2 min-h-[3.5rem]">
-            {product.name[locale as 'en' | 'fa']}
+          <h3 className="text-lg font-bold text-white mb-2 group-hover:text-brand-gold transition-colors line-clamp-1">
+            {product.name[lang]}
           </h3>
-          <p className="text-sm text-brand-gray/60 leading-relaxed line-clamp-2 mb-4">
-            {product.shortDesc[locale as 'en' | 'fa']}
+          <p className="text-sm text-brand-gray/70 leading-relaxed line-clamp-2 mb-4">
+            {product.shortDesc[lang]}
           </p>
           <div className="flex items-center justify-between pt-3 border-t border-white/5">
             <span className="text-xs text-brand-gray/50">{product.manufacturer}</span>
-            <span className="inline-flex items-center gap-1 text-xs font-semibold text-brand-gold group-hover:gap-2 transition-all">
-              {t('viewDetails')}
-              <ArrowRight className="w-3 h-3" />
-            </span>
+            <ArrowRight className="w-4 h-4 text-brand-gold/60 group-hover:translate-x-1 transition-transform" />
           </div>
         </div>
       </Link>

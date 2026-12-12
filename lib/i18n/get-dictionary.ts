@@ -1,8 +1,9 @@
-﻿import type { Locale } from './config';
+﻿import en from '@/messages/en.json';
+import fa from '@/messages/fa.json';
+import type { Locale } from './config';
 
-const dictionaries = {
-  en: () => import('@/messages/en.json').then((m) => m.default),
-  fa: () => import('@/messages/fa.json').then((m) => m.default),
+const dictionaries: Record<string, any> = { en, fa };
+
+export const getDictionary = async (locale: Locale) => {
+  return dictionaries[locale] ?? dictionaries.en;
 };
-
-export const getDictionary = async (locale: Locale) => dictionaries[locale]();
