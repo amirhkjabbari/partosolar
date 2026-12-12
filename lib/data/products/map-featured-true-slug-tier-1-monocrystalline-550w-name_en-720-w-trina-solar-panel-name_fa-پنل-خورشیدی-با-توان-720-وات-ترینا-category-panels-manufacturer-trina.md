@@ -5,4 +5,5 @@ name_fa: "پنل خورشیدی با توان  720 وات ترینا "
 category: panels
 manufacturer: Trina
 featured: true
+image: /uploads/1789716089dd86.png
 ---
