@@ -12,6 +12,7 @@ export interface Project {
   year: number;
   description: { en: string; fa: string };
   status: ProjectStatus;
+  image?: string;
 }
 
 export const statusLabels: Record<ProjectStatus, { en: string; fa: string }> = {

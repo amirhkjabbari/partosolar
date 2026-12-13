@@ -1,6 +1,7 @@
 import { getDictionary } from '@/lib/i18n/get-dictionary';
 import type { Locale } from '@/lib/i18n/config';
-import { projects } from '@/lib/data/projects';
+import { projects as hardcodedProjects } from '@/lib/data/projects';
+import { getProjects } from '@/lib/data/cms';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { Button } from '@/components/ui/Button';
 import { MapPin, Zap, Layers, Cpu, ArrowRight } from 'lucide-react';
@@ -22,6 +23,8 @@ export default async function ProjectsPage({ params }: Props) {
   const dict = await getDictionary(params.locale as Locale);
   const locale = params.locale as Locale;
   const lang = locale as 'en' | 'fa';
+  const cmsProjects = getProjects();
+  const projects = cmsProjects.length > 0 ? cmsProjects : hardcodedProjects;
 
   const statusColors = {
     completed: 'bg-green-500/20 text-green-400 border-green-500/30',
