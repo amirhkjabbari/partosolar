@@ -1,4 +1,5 @@
 ---
+<<<<<<< HEAD
 hero_title_en: "Get in Touch"
 hero_title_fa: "تماس با ما"
 hero_subtitle_en: "We'd love to hear from you. Reach out for inquiries, partnerships, or support."
@@ -40,3 +41,9 @@ offices:
     role_en: "Procurement & Logistics"
     role_fa: "تأمین و تدارکات"
 ---
+=======
+hero_title_en: YIWU OFFICE
+hero_title_fa: دفتر اییوو
+hero_image: /uploads/gemini_generated_image_n8h5kfn8h5kfn8h5.jpeg
+---
+>>>>>>> 4a2207b6ace99945bef75662572522d67e67ccc8
