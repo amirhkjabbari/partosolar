@@ -12,8 +12,8 @@ contact_info:
   - icon: MessageCircle
     label_en: WhatsApp
     label_fa: واتساپ
-    value_en: +98 912 345 6789
-    value_fa: +98 912 345 6789
+    value_en: +98 999 888 7777
+    value_fa: +98 999 888 7777
     href: https://wa.me/989123456789
   - icon: MapPin
     label_en: Our Offices
