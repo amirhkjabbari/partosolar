@@ -22,7 +22,7 @@ contact_info:
     label_en: Working Hours
     label_fa: ساعت کاری
     value_en: Sun-Thu, 9:00-18:00
-    value_fa: یکشنبه-پنجشنبه، ۹:۰۰-۱۸:۰۰
+    value_fa: دوشنبه شب -پنجشنبه، ۹:۰۰-۱۸:۰۰
     href: ""
 offices:
   - flag: IR
