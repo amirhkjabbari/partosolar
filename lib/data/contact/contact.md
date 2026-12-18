@@ -2,8 +2,11 @@
 hero_title_en: YIWU OFFICE
 hero_title_fa: دفتر ایوو
 hero_subtitle_en: We'd love to hear from you. Reach out for inquiries, partnerships, or support.
-hero_subtitle_fa: ما مشتاق شنیدن صدای شما هستیم. برای پرسش‌ها، همکاری یا
-  پشتیبانی با ما تماس بگیرید.
+hero_subtitle_fa: >-
+  ما مشتاق شنیدن صدای شما هستیم. برای پرسش‌ها، همکاری یا پشتیبانی با ما تماس
+  بگیرید
+
+  بلافاصله تماس میگیرم 
 hero_image: /uploads/gemini_generated_image_n8h5kfn8h5kfn8h5.jpeg
 contact_info:
   - icon: MessageCircle
