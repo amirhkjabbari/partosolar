@@ -39,17 +39,11 @@ export function Navbar() {
         <div className={`flex items-center justify-between h-16 md:h-20 ${rtl ? 'flex-row-reverse' : ''}`}>
           {/* Logo */}
           <Link href={`/${locale}`} className={`flex items-center gap-2 group ${rtl ? 'flex-row-reverse' : ''}`}>
-            <div className="relative w-9 h-9 rounded-lg bg-gradient-to-br from-brand-gold to-brand-blue flex items-center justify-center glow-gold">
-              <Sun className="w-5 h-5 text-brand-bg" strokeWidth={2.5} />
-            </div>
-            <div className={`flex flex-col leading-none ${rtl ? 'items-end' : ''}`}>
-              <span className="text-lg font-extrabold tracking-tight text-white">
-                PARTO<span className="text-gradient-gold">SOLAR</span>
-              </span>
-              <span className="text-[9px] uppercase tracking-[0.2em] text-brand-gray/70">
-                Energy Engineering
-              </span>
-            </div>
+            <img
+              src="/logo.png"
+              alt="PartoSolar"
+              className="h-12 w-auto object-contain"
+            />
           </Link>
 
           {/* Desktop Nav */}

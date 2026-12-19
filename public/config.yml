@@ -1,7 +1,5 @@
 backend:
-  name: github
-  repo: amirhkjabbari/partosolar
-  branch: main
+  name: local
   auth_type: implicit
   app_id: 0v231ilxelaitya4K9tk
 
@@ -89,3 +87,9 @@ collections:
               - { label: City (Farsi), name: city_fa, widget: string }
               - { label: Role (English), name: role_en, widget: string }
               - { label: Role (Farsi), name: role_fa, widget: string }
+              - { label: Address (English), name: address_en, widget: text, required: false }
+              - { label: Address (Farsi), name: address_fa, widget: text, required: false }
+              - { label: Phone, name: phone, widget: string, required: false }
+              - { label: WhatsApp, name: whatsapp, widget: string, required: false }
+              - { label: Email, name: email, widget: string, required: false }
+              - { label: Working Hours, name: working_hours, widget: string, required: false }

@@ -2,7 +2,8 @@ import { getDictionary } from '@/lib/i18n/get-dictionary';
 import type { Locale } from '@/lib/i18n/config';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { ProductCard } from '@/components/products/ProductCard';
-import { products, categoryLabels, type ProductCategory } from '@/lib/data/products';
+import { categoryLabels, type ProductCategory, type Product } from '@/lib/data/products';
+import { getProducts } from '@/lib/data/cms';
 import type { Metadata } from 'next';
 
 interface Props {
@@ -23,6 +24,8 @@ export default async function ProductsPage({ params, searchParams }: Props) {
   const locale = params.locale as Locale;
   const lang = locale as 'en' | 'fa';
   const activeCat = (searchParams.cat as ProductCategory) || null;
+
+  const products: Product[] = getProducts();
 
   const filtered = activeCat
     ? products.filter((p) => p.category === activeCat)
@@ -48,16 +51,24 @@ export default async function ProductsPage({ params, searchParams }: Props) {
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-wrap items-center justify-center gap-3">
             <a
-              href={'/' + locale + '/products'}
-              className={'px-5 py-2.5 text-xs font-bold uppercase tracking-wider rounded-full border transition-all ' + (!activeCat ? 'bg-brand-gold text-brand-bg border-brand-gold' : 'bg-white/5 text-brand-gray/70 border-white/10 hover:border-brand-gold/40 hover:text-white')}
+              href={`/${locale}/products`}
+              className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all ${
+                !activeCat
+                  ? 'bg-brand-gold text-brand-bg shadow-lg shadow-brand-gold/20'
+                  : 'bg-white/5 text-white/70 hover:bg-white/10 hover:text-white border border-white/10'
+              }`}
             >
-              {dict.products.all}
+              {dict.products.allProducts}
             </a>
             {categories.map(([key, label]) => (
               <a
                 key={key}
-                href={'/' + locale + '/products?cat=' + key}
-                className={'px-5 py-2.5 text-xs font-bold uppercase tracking-wider rounded-full border transition-all ' + (activeCat === key ? 'bg-brand-gold text-brand-bg border-brand-gold' : 'bg-white/5 text-brand-gray/70 border-white/10 hover:border-brand-gold/40 hover:text-white')}
+                href={`/${locale}/products?cat=${key}`}
+                className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all ${
+                  activeCat === key
+                    ? 'bg-brand-gold text-brand-bg shadow-lg shadow-brand-gold/20'
+                    : 'bg-white/5 text-white/70 hover:bg-white/10 hover:text-white border border-white/10'
+                }`}
               >
                 {label[lang]}
               </a>

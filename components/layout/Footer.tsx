@@ -16,12 +16,11 @@ export function Footer() {
           {/* Brand */}
           <div className="md:col-span-1">
             <div className={`flex items-center gap-2 mb-4 ${rtl ? 'flex-row-reverse' : ''}`}>
-              <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-brand-gold to-brand-blue flex items-center justify-center">
-                <Sun className="w-5 h-5 text-brand-bg" strokeWidth={2.5} />
-              </div>
-              <span className={`text-lg font-extrabold text-white ${rtl ? 'flex-row-reverse' : ''}`}>
-                PARTO<span className="text-gradient-gold">SOLAR</span>
-              </span>
+              <img
+                src="/logo.png"
+                alt="PartoSolar"
+                className="h-16 w-auto object-contain"
+              />
             </div>
             <p className={`text-sm text-brand-gray/60 leading-relaxed ${rtl ? 'text-right' : ''}`}>
               {t('tagline')}

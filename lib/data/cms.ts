@@ -64,8 +64,16 @@ export function getProjectBySlug(slug: string): Project | null {
 }
 
 export interface ContactInfo { icon: string; label: { en: string; fa: string }; value: { en: string; fa: string }; href?: string; }
-export interface Office { flag: string; city: { en: string; fa: string }; role: { en: string; fa: string }; }
-export interface ContactData { heroTitle: { en: string; fa: string }; heroSubtitle: { en: string; fa: string }; heroImage?: string; contactInfo: ContactInfo[]; offices: Office[]; }
+export interface Office {
+  flag: string;
+  city: { en: string; fa: string };
+  role: { en: string; fa: string };
+  address?: { en: string; fa: string };
+  phone?: string;
+  whatsapp?: string;
+  email?: string;
+  working_hours?: string;
+}
 
 export function getContactData(): ContactData {
   const filePath = path.join(process.cwd(), 'lib', 'data', 'contact', 'contact.md');
@@ -76,6 +84,15 @@ export function getContactData(): ContactData {
     heroSubtitle: { en: (data.hero_subtitle_en || '').trim(), fa: (data.hero_subtitle_fa || '').trim() },
     heroImage: data.hero_image || undefined,
     contactInfo: Array.isArray(data.contact_info) ? data.contact_info.map((i: any) => ({ icon: i.icon || 'Mail', label: { en: i.label_en || '', fa: i.label_fa || '' }, value: { en: i.value_en || '', fa: i.value_fa || '' }, href: i.href || undefined })) : [],
-    offices: Array.isArray(data.offices) ? data.offices.map((o: any) => ({ flag: o.flag || '', city: { en: o.city_en || '', fa: o.city_fa || '' }, role: { en: o.role_en || '', fa: o.role_fa || '' } })) : []
+    offices: Array.isArray(data.offices) ? data.offices.map((o: any) => ({
+      flag: o.flag || '',
+      city: { en: o.city_en || '', fa: o.city_fa || '' },
+      role: { en: o.role_en || '', fa: o.role_fa || '' },
+      address: { en: o.address_en || '', fa: o.address_fa || '' },
+      phone: o.phone || '',
+      whatsapp: o.whatsapp || '',
+      email: o.email || '',
+      working_hours: o.working_hours || ''
+    })) : []
   };
 }

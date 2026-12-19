@@ -67,7 +67,15 @@ export default async function ProjectsPage({ params }: Props) {
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div className="relative">
                       <div className="absolute inset-0 bg-brand-gold/10 blur-3xl rounded-full" />
-                      <Zap className="relative w-24 h-24 text-brand-gold/60" strokeWidth={1.5} />
+                      {project.image ? (
+            <img
+              src={project.image}
+              alt={project.name[lang]}
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          ) : (
+            <Zap className="relative w-24 h-24 text-brand-gold/60" strokeWidth={1.5} />
+          )}
                     </div>
                   </div>
                   <div className="absolute top-4 left-4">

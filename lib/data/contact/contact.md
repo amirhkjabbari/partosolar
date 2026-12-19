@@ -1,46 +1,68 @@
----
-hero_title_en: TEST 123
-hero_title_fa: دفتر ایوو
-hero_subtitle_en: We'd love to hear from you. Reach out for inquiries, partnerships, or support.
-hero_subtitle_fa: >-
-  ما مشتاق شنیدن صدای شما هستیم. برای پرسش‌ها، همکاری یا پشتیبانی با ما تماس
-  بگیرید
+﻿---
+hero_title_en: "Let''s Build Something Remarkable"
+hero_title_fa: "بیایید چیزی چشمگیر بسازیم"
+hero_subtitle_en: "Whether you''re planning a utility-scale solar farm or need procurement support, our engineering team is ready to help."
+hero_subtitle_fa: "چه در حال برنامه‌ریزی برای یک نیروگاه خورشیدی بزرگ‌مقیاس باشید یا به پشتیبانی تدارکات نیاز دارید، تیم مهندسی ما آماده کمک است."
+hero_image: ""
 
-  بلافاصله تماس میگیرم 
-hero_image: /uploads/gemini_generated_image_n8h5kfn8h5kfn8h5.jpeg
 contact_info:
   - icon: MessageCircle
-    label_en: WhatsApp
-    label_fa: واتساپ
-    value_en: +98 999 888 7777
-    value_fa: +98 999 888 7777
-    href: https://wa.me/989123456789
-  - icon: MapPin
-    label_en: Our Offices
-    label_fa: دفاتر ما
-    value_en: Tehran · Dubai · Shanghai
-    value_fa: تهران  · شانگهای
-    href: ""
+    label_en: "WhatsApp"
+    label_fa: "واتساپ"
+    value_en: "+98 912 345 6789"
+    value_fa: "+98 912 345 6789"
+    href: "https://wa.me/989123456789"
+  - icon: Mail
+    label_en: "Email"
+    label_fa: "ایمیل"
+    value_en: "contact@partosolar.com"
+    value_fa: "contact@partosolar.com"
+    href: "mailto:contact@partosolar.com"
+  - icon: Phone
+    label_en: "Phone"
+    label_fa: "تلفن"
+    value_en: "+98 21 8800 0000"
+    value_fa: "+98 21 8800 0000"
+    href: "tel:+982188000000"
   - icon: Clock
-    label_en: Working Hours
-    label_fa: ساعت کاری
-    value_en: Sun-Thu, 9:00-18:00
-    value_fa: دوشنبه شب -پنجشنبه، ۹:۰۰-۱۸:۰۰
+    label_en: "Working Hours"
+    label_fa: "ساعات کاری"
+    value_en: "Sun-Thu, 9:00-18:00"
+    value_fa: "یکشنبه تا پنجشنبه، ۹:۰۰-۱۸:۰۰"
     href: ""
+
 offices:
-  - flag: IR
-    city_en: Tehran
-    city_fa: تهران
-    role_en: HQ & Engineering
-    role_fa: ستاد مرکزی و مهندسی
-  - flag: AE
-    city_en: Dubai
-    city_fa: دبی
-    role_en: Middle East Operations
-    role_fa: عملیات خاورمیانه
-  - flag: CN
-    city_en: Shanghai
-    city_fa: شانگهای
-    role_en: Procurement & Logistics
-    role_fa: تأمین و تدارکات
+  - flag: "IR"
+    city_en: "Tehran"
+    city_fa: "تهران"
+    role_en: "HQ & Engineering"
+    role_fa: "دفتر مرکزی و مهندسی"
+    address_en: "No. 123, Valiasr Street, Tehran, Iran"
+    address_fa: "ایران، تهران، خیابان ولیعصر، پلاک ۱۲۳"
+    phone: "+98 21 8800 0000"
+    whatsapp: "+98 912 345 6789"
+    email: "tehran@partosolar.com"
+    working_hours: "Sun-Thu, 9:00-18:00"
+  - flag: "AE"
+    city_en: "Dubai"
+    city_fa: "دبی"
+    role_en: "Middle East Operations"
+    role_fa: "عملیات خاورمیانه"
+    address_en: "Office 456, Business Bay, Dubai, UAE"
+    address_fa: "امارات، دبی، بیزینس بی، دفتر ۴۵۶"
+    phone: "+971 4 123 4567"
+    whatsapp: "+971 50 123 4567"
+    email: "dubai@partosolar.com"
+    working_hours: "Mon-Fri, 9:00-18:00"
+  - flag: "CN"
+    city_en: "Shanghai"
+    city_fa: "شانگهای"
+    role_en: "Procurement & Logistics"
+    role_fa: "تدارکات و لجستیک"
+    address_en: "Room 789, Pudong District, Shanghai, China"
+    address_fa: "چین، شانگهای، منطقه پودونگ، اتاق ۷۸۹"
+    phone: "+86 21 1234 5678"
+    whatsapp: "+86 138 1234 5678"
+    email: "shanghai@partosolar.com"
+    working_hours: "Mon-Fri, 9:00-18:00"
 ---

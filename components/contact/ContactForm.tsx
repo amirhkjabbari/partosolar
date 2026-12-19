@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useSearchParams, usePathname } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations, useLocale } from 'next-intl';
@@ -11,6 +12,10 @@ import { contactSchema, type ContactFormData } from '@/lib/validation/contact';
 export function ContactForm() {
   const t = useTranslations('contact');
   const locale = useLocale();
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
+  const lang = pathname.startsWith('/fa') ? 'fa' : 'en';
+  const product = searchParams.get('product') || '';
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
 
   const {
@@ -114,7 +119,7 @@ export function ContactForm() {
           <label className="block text-xs font-semibold uppercase tracking-wider text-brand-gray/60 mb-2">
             {t('form.interest')}
           </label>
-          <input {...register('interest')} className={inputClass} />
+          <input {...register('interest')} className={inputClass} defaultValue={product} placeholder={product || (lang === 'fa' ? 'مثلاً: 720 W Trina Solar panel' : 'e.g. 720 W Trina Solar panel')} />
         </div>
       </div>
 
@@ -122,7 +127,11 @@ export function ContactForm() {
         <label className="block text-xs font-semibold uppercase tracking-wider text-brand-gray/60 mb-2">
           {t('form.description')} *
         </label>
-        <textarea {...register('description')} rows={5} className={inputClass} />
+        {product ? (
+            <textarea {...register('description')} rows={5} className={inputClass} defaultValue={lang === 'fa' ? `من به محصول ${product} علاقه‌مند هستم. لطفاً اطلاعات بیشتر و قیمت ارسال کنید.` : `I'm interested in ${product}. Please send me more information and a quotation.`} />
+          ) : (
+            <textarea {...register('description')} rows={5} className={inputClass} />
+          )}
         {errors.description && (
           <p className="mt-1 text-xs text-red-400">{errors.description.message}</p>
         )}

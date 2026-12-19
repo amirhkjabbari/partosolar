@@ -4,6 +4,7 @@ import { HeroSection } from '@/components/hero/HeroSection';
 import { AnimatedSection } from '@/components/ui/AnimatedSection';
 import Link from 'next/link';
 import { ArrowRight, Zap, Cpu, Battery, Shield, Globe, Award } from 'lucide-react';
+import { getProducts, getProjects } from '@/lib/data/cms';
 import type { Metadata } from 'next';
 
 interface Props {
@@ -18,6 +19,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function HomePage({ params }: Props) {
+  const lang: 'en' | 'fa' = params.locale === 'fa' ? 'fa' : 'en';
+  const cmsProducts = getProducts();
+  const cmsProjects = getProjects();
   const dict = await getDictionary(params.locale as Locale);
   const locale = params.locale as Locale;
 
@@ -104,7 +108,45 @@ export default async function HomePage({ params }: Props) {
         </section>
       </AnimatedSection>
 
-      {/* Why PARTOSOLAR */}
+      {/* Featured Products (CMS) */}
+      {cmsProducts.length > 0 && (
+        <AnimatedSection direction="up">
+          <section style={{ background: '#0C1729', padding: '100px 24px' }}>
+            <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginBottom: '16px' }}>
+                <span style={{ width: '32px', height: '1px', background: '#F5B82E' }} />
+                <span style={{ fontSize: '12px', fontWeight: 'bold', letterSpacing: '0.3em', color: '#F5B82E', textTransform: 'uppercase' }}>{lang === 'fa' ? '\u0645\u062D\u0635\u0648\u0644\u0627\u062A \u0645\u0646\u062A\u062E\u0628' : 'Featured Products'}</span>
+                <span style={{ width: '32px', height: '1px', background: '#F5B82E' }} />
+              </div>
+              <h2 style={{ fontSize: '48px', fontWeight: '900', color: 'white', marginBottom: '48px' }}>{lang === 'fa' ? '\u062A\u062C\u0647\u06CC\u0632\u0627\u062A \u062E\u0648\u0631\u0634\u06CC\u062F\u06CC \u062F\u0631\u062C\u0647 \u06CC\u06A9' : 'Tier-1 Solar Equipment'}</h2>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '24px' }}>
+                {cmsProducts.slice(0, 3).map((p, i) => (
+                  <AnimatedSection key={p.slug} direction="up" delay={i * 0.15}>
+                    <Link href={'/' + params.locale + '/products/' + p.slug} style={{ display: 'block', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '16px', overflow: 'hidden', textDecoration: 'none' }}>
+                      <div style={{ position: 'relative', aspectRatio: '16/10', overflow: 'hidden', background: 'linear-gradient(135deg, rgba(22,139,255,0.15), rgba(245,184,46,0.15))' }}>
+                        {p.image ? (
+                          <img src={p.image} alt={p.name[lang]} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+                        ) : (
+                          <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                            <Zap style={{ width: '40px', height: '40px', color: 'rgba(245,184,46,0.4)' }} />
+                          </div>
+                        )}
+                      </div>
+                      <div style={{ padding: '24px' }}>
+                        <span style={{ fontSize: '11px', fontWeight: 'bold', letterSpacing: '0.15em', textTransform: 'uppercase', color: '#F5B82E' }}>{p.category}</span>
+                        <h3 style={{ fontSize: '20px', fontWeight: 'bold', color: 'white', margin: '8px 0 12px' }}>{p.name[lang]}</h3>
+                        <p style={{ fontSize: '14px', color: 'rgba(220,229,239,0.7)', lineHeight: '1.6' }}>{p.shortDesc?.[lang] ?? ''}</p>
+                      </div>
+                    </Link>
+                  </AnimatedSection>
+                ))}
+              </div>
+            </div>
+          </section>
+        </AnimatedSection>
+      )}
+
+            {/* Why PARTOSOLAR */}
       <AnimatedSection direction="up">
         <section style={{ background: '#071426', padding: '100px 24px' }}>
           <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
@@ -153,7 +195,57 @@ export default async function HomePage({ params }: Props) {
         </section>
       </AnimatedSection>
 
-      {/* CTA */}
+      {/* Featured Projects (CMS) */}
+      {cmsProjects.length > 0 && (
+        <AnimatedSection direction="up">
+          <section style={{ background: '#071426', padding: '100px 24px' }}>
+            <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginBottom: '16px' }}>
+                <span style={{ width: '32px', height: '1px', background: '#F5B82E' }} />
+                <span style={{ fontSize: '12px', fontWeight: 'bold', letterSpacing: '0.3em', color: '#F5B82E', textTransform: 'uppercase' }}>{lang === 'fa' ? '\u067E\u0631\u0648\u0698\u0647\u200C\u0647\u0627\u06CC \u0645\u0646\u062A\u062E\u0628' : 'Featured Projects'}</span>
+                <span style={{ width: '32px', height: '1px', background: '#F5B82E' }} />
+              </div>
+              <h2 style={{ fontSize: '48px', fontWeight: '900', color: 'white', marginBottom: '48px' }}>{lang === 'fa' ? '\u067E\u0631\u0648\u0698\u0647\u200C\u0647\u0627\u06CC \u0627\u062C\u0631\u0627 \u0634\u062F\u0647' : 'Delivered Projects'}</h2>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '24px' }}>
+                {cmsProjects.slice(0, 3).map((pr, i) => (
+                  <AnimatedSection key={pr.slug} direction="up" delay={i * 0.15}>
+                    <Link href={'/' + params.locale + '/projects'} style={{ display: 'block', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '16px', overflow: 'hidden', textDecoration: 'none' }}>
+                      <div style={{ position: 'relative', aspectRatio: '16/10', overflow: 'hidden', background: 'linear-gradient(135deg, rgba(22,139,255,0.15), rgba(245,184,46,0.15))' }}>
+                        {pr.image ? (
+                          <img src={pr.image} alt={pr.name[lang]} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+                        ) : (
+                          <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                            <Zap style={{ width: '40px', height: '40px', color: 'rgba(245,184,46,0.4)' }} />
+                          </div>
+                        )}
+                        <span style={{ position: 'absolute', top: '12px', right: '12px', fontSize: '11px', fontWeight: 'bold', padding: '4px 10px', borderRadius: '999px', background: pr.status === 'completed' ? 'rgba(34,197,94,0.25)' : 'rgba(22,139,255,0.25)', color: pr.status === 'completed' ? '#4ade80' : '#168BFF' }}>
+                          {pr.status === 'completed' ? (lang === 'fa' ? '\u062A\u06A9\u0645\u06CC\u0644 \u0634\u062F\u0647' : 'Completed') : (lang === 'fa' ? '\u062F\u0631 \u062D\u0627\u0644 \u0627\u062C\u0631\u0627' : 'In Progress')}
+                        </span>
+                      </div>
+                      <div style={{ padding: '24px' }}>
+                        <h3 style={{ fontSize: '20px', fontWeight: 'bold', color: 'white', margin: '0 0 12px' }}>{pr.name[lang]}</h3>
+                        <div style={{ display: 'flex', gap: '16px', fontSize: '13px', color: 'rgba(220,229,239,0.7)' }}>
+                          <span>{pr.capacity}</span>
+                          <span>|</span>
+                          <span>{pr.location[lang]}</span>
+                        </div>
+                      </div>
+                    </Link>
+                  </AnimatedSection>
+                ))}
+              </div>
+              <div style={{ textAlign: 'center', marginTop: '48px' }}>
+                <Link href={'/' + params.locale + '/projects'} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', color: '#F5B82E', fontWeight: 'bold', textDecoration: 'none' }}>
+                  {lang === 'fa' ? '\u0645\u0634\u0627\u0647\u062F\u0647 \u0647\u0645\u0647 \u067E\u0631\u0648\u0698\u0647\u200C\u0647\u0627' : 'View All Projects'}
+                  <ArrowRight style={{ width: '16px', height: '16px' }} />
+                </Link>
+              </div>
+            </div>
+          </section>
+        </AnimatedSection>
+      )}
+
+            {/* CTA */}
       <AnimatedSection direction="scale">
         <section style={{ background: 'linear-gradient(135deg, #0C2038, #071426)', padding: '100px 24px' }}>
           <div style={{ maxWidth: '900px', margin: '0 auto', textAlign: 'center' }}>

@@ -7,8 +7,8 @@ module.exports = {
     extend: {
       colors: {
         brand: {
-          bg: '#071426',
-          bgAlt: '#0C2038',
+          bg: '#0C1729',
+          bgAlt: '#0E1F30',
           blue: '#168BFF',
           gold: '#F5B82E',
           white: '#FFFFFF',

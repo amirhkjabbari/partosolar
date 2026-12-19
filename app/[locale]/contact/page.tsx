@@ -4,6 +4,7 @@ import { SectionTitle } from '@/components/ui/SectionTitle';
 import { ContactForm } from '@/components/contact/ContactForm';
 import { Mail, Phone, MessageCircle, MapPin, Clock } from 'lucide-react';
 import type { Metadata } from 'next';
+import { getContactData } from '@/lib/data/cms';
 
 interface Props {
   params: { locale: string };
@@ -18,6 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ContactPage({ params }: Props) {
+  const cms = getContactData();
   const dict = await getDictionary(params.locale as Locale);
   const locale = params.locale as Locale;
   const lang = locale as 'en' | 'fa';
@@ -141,28 +143,39 @@ export default async function ContactPage({ params }: Props) {
 
       {/* Map / Location visual */}
       <section className="relative py-24 bg-gradient-to-br from-brand-bg-alt to-brand-bg">
-        <div className="max-w-6xl mx-auto px-6 text-center">
-          <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
-            {lang === 'en' ? 'Serving Clients Worldwide' : 'خدمت‌رسانی به مشتریان در سراسر جهان'}
+        <div className="max-w-6xl mx-auto px-6">
+          <h3 className="text-2xl md:text-3xl font-bold text-white mb-4 text-center">
+            {lang === 'en' ? 'Serving Clients Worldwide' : 'ارائه خدمت به مشتریان در سراسر جهان'}
           </h3>
-          <p className="text-brand-gray/70 mb-10 max-w-2xl mx-auto">
+          <p className="text-brand-gray/70 mb-10 max-w-2xl mx-auto text-center">
             {lang === 'en'
               ? 'From the Middle East to Asia Pacific, our engineering teams deliver solar solutions across borders.'
-              : 'تیم‌های مهندسی ما از خاورمیانه تا آسیا و اقیانوسیه، راهکارهای خورشیدی را در مرزها ارائه می‌دهند.'}
+              : 'تیم‌های مهندسی ما از خاورمیانه تا آسیا-اقیانوسیه راه‌حل‌های خورشیدی ارائه می‌دهند.'}
           </p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[
-              { flag: '🇮🇷', city: lang === 'en' ? 'Tehran' : 'تهران', role: lang === 'en' ? 'HQ & Engineering' : 'دفتر مرکزی و مهندسی' },
-              { flag: '🇦🇪', city: lang === 'en' ? 'Dubai' : 'دبی', role: lang === 'en' ? 'Middle East Operations' : 'عملیات خاورمیانه' },
-              { flag: '🇨🇳', city: lang === 'en' ? 'Shanghai' : 'شانگهای', role: lang === 'en' ? 'Procurement & Logistics' : 'تدارکات و لجستیک' },
-            ].map((loc, i) => (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 justify-items-center max-w-6xl mx-auto">
+            {cms.offices.map((office: any, i: number) => (
               <div
                 key={i}
                 className="p-8 rounded-2xl bg-gradient-to-br from-white/5 to-transparent border border-white/5 hover:border-brand-gold/40 transition-all"
               >
-                <div className="text-5xl mb-4">{loc.flag}</div>
-                <h4 className="text-xl font-bold text-white mb-2">{loc.city}</h4>
-                <p className="text-sm text-brand-gray/60">{loc.role}</p>
+                <div className="text-5xl mb-4">{office.flag}</div>
+                <h4 className="text-xl font-bold text-white mb-2">{office.city[lang]}</h4>
+                <p className="text-sm text-brand-gray/60">{office.role[lang]}</p>
+                {office.address && office.address[lang] && (
+                  <p className="text-xs text-brand-gray/50 mb-3">{office.address[lang]}</p>
+                )}
+                {office.phone && (
+                  <a dir="ltr" href={'tel:' + office.phone.replace(/\s/g, '')} className="flex items-center gap-2 text-xs text-brand-gray/60 hover:text-brand-gold transition-colors mb-1"><span>📞</span><span>{office.phone}</span></a>
+                )}
+                {office.whatsapp && (
+                  <a dir="ltr" href={'https://wa.me/' + office.whatsapp.replace(/[^0-9]/g, '')} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-xs text-brand-gray/60 hover:text-green-400 transition-colors mb-1"><span>💬</span><span>{office.whatsapp}</span></a>
+                )}
+                {office.email && (
+                  <a dir="ltr" href={'mailto:' + office.email} className="flex items-center gap-2 text-xs text-brand-gray/60 hover:text-brand-gold transition-colors mb-1"><span>✉️</span><span>{office.email}</span></a>
+                )}
+                {office.working_hours && (
+                  <p className="text-xs text-brand-gray/50 mt-3 pt-3 border-t border-white/5">{office.working_hours}</p>
+                )}
               </div>
             ))}
           </div>
