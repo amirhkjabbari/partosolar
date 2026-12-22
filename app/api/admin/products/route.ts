@@ -1,0 +1,34 @@
+﻿import { NextResponse } from "next/server";
+import fs from "fs";
+import path from "path";
+import matter from "gray-matter";
+
+const PRODUCTS_DIR = path.join(process.cwd(), "lib", "data", "products");
+
+export async function GET() {
+  try {
+    if (!fs.existsSync(PRODUCTS_DIR)) fs.mkdirSync(PRODUCTS_DIR, { recursive: true });
+    const files = fs.readdirSync(PRODUCTS_DIR).filter((f: string) => f.endsWith(".md"));
+    const products = files.map((file: string) => {
+      const { data, content } = matter(fs.readFileSync(path.join(PRODUCTS_DIR, file), "utf-8"));
+      return { id: file.replace(".md", ""), ...data, content };
+    });
+    return NextResponse.json({ products });
+  } catch (e: any) {
+    return NextResponse.json({ error: e.message }, { status: 500 });
+  }
+}
+
+export async function POST(req: Request) {
+  try {
+    const body = await req.json();
+    const { name, slug, description, category, images, specs, featured } = body;
+    if (!name || !slug) return NextResponse.json({ error: "Name and slug required" }, { status: 400 });
+    const file = path.join(PRODUCTS_DIR, slug + ".md");
+    const data = { name, slug, description, category, images: images || [], specs: specs || [], featured: featured || false };
+    fs.writeFileSync(file, matter.stringify("\n", data), "utf-8");
+    return NextResponse.json({ success: true, slug });
+  } catch (e: any) {
+    return NextResponse.json({ error: e.message }, { status: 500 });
+  }
+}

@@ -1,4 +1,4 @@
-﻿@tailwind base;
+@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
@@ -26,12 +26,12 @@ html {
 body {
   background: var(--brand-bg);
   color: var(--brand-white);
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'Vazirmatn', sans-serif;
   overflow-x: hidden;
 }
 
 html[dir='rtl'] body {
-  font-family: 'Vazirmatn', system-ui, sans-serif;
+  font-family: 'Vazirmatn', sans-serif;
 }
 
 /* Scrollbar */
@@ -197,4 +197,46 @@ html[dir='rtl'] body {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+
+/* ===== JB-style cinematic animations ===== */
+.hero-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(48px);
+  filter: blur(8px);
+  animation: heroWordRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes heroWordRise {
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+.hero-anim-sub {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(24px);
+  filter: blur(4px);
+  animation: heroWordRise 1s 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  filter: blur(6px);
+  transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.in { opacity: 1; transform: none; filter: blur(0); }
+.ken {
+  transform-origin: center;
+  animation: kenBurns 22s ease-in-out infinite alternate;
+}
+@keyframes kenBurns {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-word, .hero-anim-sub { opacity: 1; transform: none; filter: none; animation: none; }
+  .reveal { opacity: 1; transform: none; filter: none; }
+  .ken { animation: none; }
 }

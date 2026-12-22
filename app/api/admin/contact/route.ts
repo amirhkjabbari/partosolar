@@ -1,27 +1,65 @@
-﻿import { NextRequest, NextResponse } from 'next/server';
-import fs from 'fs';
-import path from 'path';
-import matter from 'gray-matter';
+﻿import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
+import fs from "fs";
+import path from "path";
+import matter from "gray-matter";
 
-const FILE = path.join(process.cwd(), 'lib', 'data', 'contact', 'contact.md');
+const filePath = path.join(process.cwd(), "lib", "data", "contact", "contact.md");
 
 export async function GET() {
   try {
-    const raw = fs.readFileSync(FILE, 'utf-8');
-    const { data } = matter(raw);
+    if (!fs.existsSync(filePath)) return NextResponse.json({ data: {} });
+    const { data } = matter(fs.readFileSync(filePath, "utf-8"));
     return NextResponse.json({ data });
-  } catch {
-    return NextResponse.json({ data: {} });
+  } catch (e: any) {
+    return NextResponse.json({ error: e.message }, { status: 500 });
   }
 }
 
-export async function POST(req: NextRequest) {
+function esc(s: string): string {
+  return String(s || "").replace(/"/g, '\\"');
+}
+
+export async function POST(request: NextRequest) {
   try {
-    const { data } = await req.json();
-    const out = matter.stringify('', data);
-    fs.writeFileSync(FILE, out, 'utf-8');
+    const body = await request.json();
+    const data = body.data || {};
+    let fm = "---\n";
+    fm += "hero_title_en: \"" + esc(data.hero_title_en) + "\"\n";
+    fm += "hero_title_fa: \"" + esc(data.hero_title_fa) + "\"\n";
+    fm += "hero_subtitle_en: \"" + esc(data.hero_subtitle_en) + "\"\n";
+    fm += "hero_subtitle_fa: \"" + esc(data.hero_subtitle_fa) + "\"\n";
+    fm += "hero_image: \"" + esc(data.hero_image) + "\"\n";
+    fm += "\ncontact_info:\n";
+    (Array.isArray(data.contact_info) ? data.contact_info : []).forEach((i: any) => {
+      fm += "  - icon: " + (i.icon || "Mail") + "\n";
+      fm += "    label_en: \"" + esc(i.label_en) + "\"\n";
+      fm += "    label_fa: \"" + esc(i.label_fa) + "\"\n";
+      fm += "    value_en: \"" + esc(i.value_en) + "\"\n";
+      fm += "    value_fa: \"" + esc(i.value_fa) + "\"\n";
+      fm += "    href: \"" + esc(i.href) + "\"\n";
+    });
+    fm += "\noffices:\n";
+    (Array.isArray(data.offices) ? data.offices : []).forEach((o: any) => {
+      fm += "  - flag: \"" + esc(o.flag) + "\"\n";
+      fm += "    city_en: \"" + esc(o.city_en) + "\"\n";
+      fm += "    city_fa: \"" + esc(o.city_fa) + "\"\n";
+      fm += "    role_en: \"" + esc(o.role_en) + "\"\n";
+      fm += "    role_fa: \"" + esc(o.role_fa) + "\"\n";
+      fm += "    address_en: \"" + esc(o.address_en) + "\"\n";
+      fm += "    address_fa: \"" + esc(o.address_fa) + "\"\n";
+      fm += "    phone: \"" + esc(o.phone) + "\"\n";
+      fm += "    whatsapp: \"" + esc(o.whatsapp) + "\"\n";
+      fm += "    email: \"" + esc(o.email) + "\"\n";
+      fm += "    working_hours: \"" + esc(o.working_hours) + "\"\n";
+    });
+    fm += "---\n";
+    fs.writeFileSync(filePath, fm, "utf-8");
+    revalidatePath("/[locale]/contact");
+    revalidatePath("/fa/contact");
+    revalidatePath("/en/contact");
     return NextResponse.json({ success: true });
-  } catch (e) {
-    return NextResponse.json({ error: String(e) }, { status: 500 });
+  } catch (e: any) {
+    return NextResponse.json({ error: e.message }, { status: 500 });
   }
 }

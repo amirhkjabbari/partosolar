@@ -1,68 +1,64 @@
-﻿---
-hero_title_en: "Let''s Build Something Remarkable"
-hero_title_fa: "بیایید چیزی چشمگیر بسازیم"
-hero_subtitle_en: "Whether you''re planning a utility-scale solar farm or need procurement support, our engineering team is ready to help."
-hero_subtitle_fa: "چه در حال برنامه‌ریزی برای یک نیروگاه خورشیدی بزرگ‌مقیاس باشید یا به پشتیبانی تدارکات نیاز دارید، تیم مهندسی ما آماده کمک است."
-hero_image: ""
-
-contact_info:
-  - icon: MessageCircle
-    label_en: "WhatsApp"
-    label_fa: "واتساپ"
-    value_en: "+98 912 345 6789"
-    value_fa: "+98 912 345 6789"
-    href: "https://wa.me/989123456789"
-  - icon: Mail
-    label_en: "Email"
-    label_fa: "ایمیل"
-    value_en: "contact@partosolar.com"
-    value_fa: "contact@partosolar.com"
-    href: "mailto:contact@partosolar.com"
-  - icon: Phone
-    label_en: "Phone"
-    label_fa: "تلفن"
-    value_en: "+98 21 8800 0000"
-    value_fa: "+98 21 8800 0000"
-    href: "tel:+982188000000"
-  - icon: Clock
-    label_en: "Working Hours"
-    label_fa: "ساعات کاری"
-    value_en: "Sun-Thu, 9:00-18:00"
-    value_fa: "یکشنبه تا پنجشنبه، ۹:۰۰-۱۸:۰۰"
-    href: ""
-
-offices:
-  - flag: "IR"
-    city_en: "Tehran"
-    city_fa: "تهران"
-    role_en: "HQ & Engineering"
-    role_fa: "دفتر مرکزی و مهندسی"
-    address_en: "No. 123, Valiasr Street, Tehran, Iran"
-    address_fa: "ایران، تهران، خیابان ولیعصر، پلاک ۱۲۳"
-    phone: "+98 21 8800 0000"
-    whatsapp: "+98 912 345 6789"
-    email: "tehran@partosolar.com"
-    working_hours: "Sun-Thu, 9:00-18:00"
-  - flag: "AE"
-    city_en: "Dubai"
-    city_fa: "دبی"
-    role_en: "Middle East Operations"
-    role_fa: "عملیات خاورمیانه"
-    address_en: "Office 456, Business Bay, Dubai, UAE"
-    address_fa: "امارات، دبی، بیزینس بی، دفتر ۴۵۶"
-    phone: "+971 4 123 4567"
-    whatsapp: "+971 50 123 4567"
-    email: "dubai@partosolar.com"
-    working_hours: "Mon-Fri, 9:00-18:00"
-  - flag: "CN"
-    city_en: "Shanghai"
-    city_fa: "شانگهای"
-    role_en: "Procurement & Logistics"
-    role_fa: "تدارکات و لجستیک"
-    address_en: "Room 789, Pudong District, Shanghai, China"
-    address_fa: "چین، شانگهای، منطقه پودونگ، اتاق ۷۸۹"
-    phone: "+86 21 1234 5678"
-    whatsapp: "+86 138 1234 5678"
-    email: "shanghai@partosolar.com"
-    working_hours: "Mon-Fri, 9:00-18:00"
 ---
+blocks:
+  - id: h1
+    type: hero
+    attrs:
+      title:
+        en: Contact Us
+        fa: تماس با ما
+      title2:
+        en: Lets Build Something Remarkable
+        fa: بیایید چیزی چشمگیر بسازیم
+      subtitle:
+        en: Our team is ready to help
+        fa: تیم ما آماده کمک است
+  - id: ci1
+    type: contact_info
+    attrs:
+      title:
+        en: Get in Touch
+        fa: ارتباط با ما
+      items:
+        - icon: "\U0001F4E7"
+          label:
+            en: Email
+            fa: ایمیل
+          value: info@partosolar.com
+          href: 'mailto:info@partosolar.com'
+        - icon: "\U0001F4F1"
+          label:
+            en: Phone
+            fa: تلفن
+          value: +98 21 1234 5678
+          href: 'tel:+982112345678'
+        - icon: "\U0001F4AC"
+          label:
+            en: WhatsApp
+            fa: واتساپ
+          value: +98 912 123 4567
+          href: 'https://wa.me/989121234567'
+  - id: of1
+    type: offices
+    attrs:
+      title:
+        en: Our Offices
+        fa: دفاتر ما
+      items:
+        - city:
+            en: Tehran
+            fa: تهران
+          address:
+            en: 'Tehran, Iran'
+            fa: تهران، ایران
+          phone: +98 21 1234 5678
+          email: tehran@partosolar.com
+        - city:
+            en: Shanghai
+            fa: شانگهای
+          address:
+            en: 'Shanghai, China'
+            fa: شانگهای، چین
+          phone: +86 21 1234 5678
+          email: shanghai@partosolar.com
+---
+

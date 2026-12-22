@@ -1,10 +1,18 @@
 ﻿'use client';
+import { useEffect, useState } from "react";
 
 import { useTranslations, useLocale } from 'next-intl';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import Link from 'next/link';
+import HeroWords from "@/components/ui/HeroWords";
 
-export function HeroSection() {
+export function HeroSection({ title, title2, subtitle, bgImages }: { title?: string; title2?: string; subtitle?: string; bgImages?: string[] } = {}) {
+  const [bgIdx, setBgIdx] = useState(0);
+  useEffect(() => {
+    if (!bgImages || bgImages.length < 2) return;
+    const t = setInterval(() => setBgIdx((i: number) => (i + 1) % bgImages.length), 6000);
+    return () => clearInterval(t);
+  }, [bgImages && bgImages.length]);
   const t = useTranslations('hero');
   const locale = useLocale();
 
@@ -12,6 +20,21 @@ export function HeroSection() {
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 bg-gradient-to-br from-[#071426] via-[#0C2038] to-[#071426]" />
+        {bgImages && bgImages.length > 0 && (
+          <div className="absolute inset-0 overflow-hidden">
+            {bgImages.map((src: string, i: number) => (
+              <img
+                key={i}
+                src={src}
+                alt=""
+                className="absolute inset-0 h-full w-full object-cover transition-opacity duration-[2000ms] ken"
+                style={{ opacity: i === bgIdx ? 1 : 0 }}
+              />
+            ))}
+            <div className="absolute inset-0 bg-[#071426]/55" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0a1628] via-transparent to-[#071426]/50" />
+          </div>
+        )}
       <div className="absolute inset-0 bg-grid-pattern opacity-30" />
 
       {/* Animated glow orbs */}
@@ -29,13 +52,13 @@ export function HeroSection() {
 
         {/* Headline */}
         <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black leading-[0.95] tracking-tight mb-8 animate-fade-in-up delay-200">
-          <span className="block text-white">{t('title1')}</span>
-          <span className="block text-gradient-gold mt-2">{t('title2')}</span>
+          <span className="block text-white"><HeroWords text={title || t('title1')} delay={300} /></span>
+          <span className="block text-gradient-gold mt-2"><HeroWords text={title2 || t('title2')} delay={900} /></span>
         </h1>
 
         {/* Subtitle */}
         <p className="max-w-3xl mx-auto text-base md:text-lg lg:text-xl text-[#DCE5EF]/70 leading-relaxed mb-12 animate-fade-in-up delay-400">
-          {t('subtitle')}
+          <span className="hero-anim-sub">{subtitle || t('subtitle')}</span>
         </p>
 
         {/* CTAs */}

@@ -1,3 +1,6 @@
+import path from "path";
+import fs from 'fs';
+import matter from 'gray-matter';
 ﻿import { getDictionary } from '@/lib/i18n/get-dictionary';
 import type { Locale } from '@/lib/i18n/config';
 import { HeroSection } from '@/components/hero/HeroSection';
@@ -22,12 +25,25 @@ export default async function HomePage({ params }: Props) {
   const lang: 'en' | 'fa' = params.locale === 'fa' ? 'fa' : 'en';
   const cmsProducts = getProducts();
   const cmsProjects = getProjects();
+  
+  const homeFile = path.join(process.cwd(), "lib", "data", "home", "home.md");
+  let cmsData: any = {};
+  if (fs.existsSync(homeFile)) {
+    const { data } = matter(fs.readFileSync(homeFile, "utf-8"));
+    cmsData = data;
+  }
+  const heroTitle = cmsData["hero_title_" + lang] || dict.home?.title || "Engineering Energy, Building the Future";
+  const heroTitle2 = cmsData["hero_title2_" + lang] || "";
+  const heroBlock = (cmsData.blocks || []).find((b: any) => b.type === "hero");
+  const heroBg = ((heroBlock && heroBlock.attrs && heroBlock.attrs.bgImages) || []).map((im: any) => (typeof im === "string" ? im : im.src));
+  const heroSubtitle = cmsData["hero_subtitle_" + lang] || dict.home?.subtitle || "";
+
   const dict = await getDictionary(params.locale as Locale);
   const locale = params.locale as Locale;
 
   return (
     <div>
-      <HeroSection />
+      <HeroSection title={heroTitle} title2={heroTitle2} subtitle={heroSubtitle} bgImages={heroBg} />
 
       {/* Products Highlights */}
       <AnimatedSection direction="up">

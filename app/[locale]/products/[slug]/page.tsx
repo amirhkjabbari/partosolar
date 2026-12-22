@@ -1,192 +1,149 @@
-import { getDictionary } from '@/lib/i18n/get-dictionary';
-import type { Locale } from '@/lib/i18n/config';
-import { categoryLabels } from '@/lib/data/products';
-import { getProductBySlug, getProducts } from '@/lib/data/cms';
-import { SectionTitle } from '@/components/ui/SectionTitle';
-import { Button } from '@/components/ui/Button';
-import { ArrowLeft, ArrowRight, Download, Check, Zap, Battery, Cpu, Plug, LayoutGrid } from 'lucide-react';
-import { notFound } from 'next/navigation';
-import type { Metadata } from 'next';
+﻿import fs from "fs";
+import path from "path";
+import matter from "gray-matter";
+import { notFound } from "next/navigation";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+import Link from "next/link";
 
-interface Props {
-  params: { locale: string; slug: string };
-}
+export const dynamic = "force-dynamic";
 
-const categoryIcons = {
-  panels: Zap,
-  inverters: Cpu,
-  storage: Battery,
-  electrical: Plug,
-  systems: LayoutGrid,
-};
-
-export async function generateStaticParams() {
-  return getProducts().map((p) => ({ slug: p.slug }));
-}
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const product = getProductBySlug(params.slug);
-  if (!product) return { title: 'Product not found' };
-  const dict = await getDictionary(params.locale as Locale);
-  return {
-    title: `PARTOSOLAR — ${product.name[params.locale as 'en' | 'fa']}`,
-    description: product.shortDesc[params.locale as 'en' | 'fa'],
-  };
-}
-
-export default async function ProductDetailPage({ params }: Props) {
-  const product = getProductBySlug(params.slug);
-  const relatedProducts = getProducts().filter(p => p.category === product?.category && p.slug !== product.slug).slice(0, 3);
-  if (!product) notFound();
-
-  const dict = await getDictionary(params.locale as Locale);
-  const locale = params.locale as Locale;
-  const lang = locale as 'en' | 'fa';
-  const Icon = categoryIcons[product.category];
+export default async function ProductDetail({ params }: { params: { locale: string; slug: string } }) {
+  const lang = params.locale === "fa" ? "fa" : "en";
+  const file = path.join(process.cwd(), "lib", "data", "products", params.slug + ".md");
+  
+  if (!fs.existsSync(file)) notFound();
+  
+  const { data } = matter(fs.readFileSync(file, "utf-8"));
+  const tx = (v: any) => (v && typeof v === "object" ? (v[lang] || v.en) : v) || "";
 
   return (
-    <div className="pt-20">
-      {/* Hero */}
-      <section className="relative py-24 md:py-32 bg-gradient-to-b from-brand-bg to-brand-bg-alt overflow-hidden">
-        <div className="absolute inset-0 bg-grid-pattern opacity-20" />
-        <div className="relative max-w-6xl mx-auto px-6">
-          {/* Breadcrumb */}
-          <nav className="flex items-center gap-2 text-sm text-brand-gray/60 mb-8">
-            <a href={`/${locale}`} className="hover:text-brand-gold transition-colors">{lang === 'fa' ? 'خانه' : 'Home'}</a>
-            <span>/</span>
-            <a href={`/${locale}/products`} className="hover:text-brand-gold transition-colors">{dict.products.title}</a>
-            <span>/</span>
-            <span className="text-white font-semibold">{product.name[lang]}</span>
-          </nav>
+    <main className="min-h-screen bg-[#0a1628] text-white pt-32 pb-16 px-6">
+      <div className="max-w-6xl mx-auto">
+        {/* Breadcrumb */}
+        <nav className="mb-8 text-sm text-gray-400">
+          <Link href={"/" + params.locale + "/products"} className="hover:text-[#f4a261]">
+            {lang === "fa" ? "محصولات" : "Products"}
+          </Link>
+          <span className="mx-2">/</span>
+          <span className="text-white">{tx(data.name)}</span>
+        </nav>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            {/* Image */}
-            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-gradient-to-br from-brand-blue/10 to-brand-bg-alt border border-white/5">
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="relative">
-                  <div className="absolute inset-0 bg-brand-gold/20 blur-3xl rounded-full" />
-                  <Icon className="relative w-32 h-32 text-brand-gold/80" strokeWidth={1.5} />
-                </div>
-              </div>
-              <div className="absolute top-4 left-4 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-brand-gold bg-brand-bg/80 backdrop-blur-sm rounded-full border border-brand-gold/30">
-                {categoryLabels[product.category][lang]}
-              </div>
-            </div>
-
-            {/* Info */}
-            <div>
-              <h1 className="text-3xl md:text-5xl font-black text-white leading-tight mb-4">
-                {product.name[lang]}
-              </h1>
-              <p className="text-lg text-brand-gray/70 leading-relaxed mb-6">
-                {product.shortDesc[lang]}
-              </p>
-
-              <div className="space-y-3 mb-8">
-                <div className="flex items-center gap-3">
-                  <span className="text-xs uppercase tracking-wider text-brand-gray/50 w-32">
-                    {dict.products.manufacturer}
-                  </span>
-                  <span className="text-sm text-white font-semibold">{product.manufacturer}</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <span className="text-xs uppercase tracking-wider text-brand-gray/50 w-32">
-                    {dict.products.category}
-                  </span>
-                  <span className="text-sm text-white font-semibold">
-                    {categoryLabels[product.category][lang]}
-                  </span>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap gap-3">
-                <Button href={`/${locale}/contact?product=${encodeURIComponent(product.name[lang])}`} size="lg">
-            {dict.products.requestQuote}
-          </Button>
-                {product.datasheet && (
-                  <Button variant="outline" size="lg">
-                    <Download className="w-4 h-4" />
-                    {dict.products.downloadDatasheet}
-                  </Button>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          {/* Gallery */}
+          <div>
+            {data.images && data.images.length > 0 ? (
+              <div className="space-y-4">
+                <img
+                  src={data.images[0].src}
+                  alt={tx(data.name)}
+                  className="w-full h-96 object-cover rounded-xl"
+                />
+                {data.images.length > 1 && (
+                  <div className="grid grid-cols-4 gap-2">
+                    {data.images.slice(1).map((img: any, i: number) => (
+                      <img
+                        key={i}
+                        src={img.src}
+                        alt=""
+                        className="w-full h-24 object-cover rounded cursor-pointer hover:opacity-80"
+                      />
+                    ))}
+                  </div>
                 )}
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Specifications */}
-      <section className="relative py-24 bg-brand-bg">
-        <div className="max-w-4xl mx-auto px-6">
-          <SectionTitle
-            eyebrow={dict.products.specifications}
-            title={dict.products.specifications}
-            align="center"
-          />
-          <div className="rounded-2xl bg-gradient-to-br from-white/5 to-transparent border border-white/5 overflow-hidden">
-            {(product.specs || []).map((spec, i) => (
-              <div
-                key={i}
-                className={`flex items-center justify-between px-6 py-5 ${
-                  i !== (product.specs || []).length - 1 ? 'border-b border-white/5' : ''
-                }`}
-              >
-                <span className="text-sm text-brand-gray/70">{spec.label[lang]}</span>
-                <span className="text-sm font-bold text-white">{spec.value}</span>
+            ) : (
+              <div className="w-full h-96 bg-[#1a2a44] rounded-xl flex items-center justify-center text-gray-500">
+                {lang === "fa" ? "بدون تصویر" : "No Image"}
               </div>
-            ))}
+            )}
+          </div>
+
+          {/* Product Info */}
+          <div>
+            {data.featured && (
+              <span className="inline-block px-4 py-1 bg-[#f4a261] text-black text-sm font-bold rounded-full mb-4">
+                {lang === "fa" ? "ویژه" : "Featured"}
+              </span>
+            )}
+            
+            <h1 className="text-4xl font-bold mb-4">{tx(data.name)}</h1>
+            
+            {data.category && (
+              <p className="text-lg text-gray-400 mb-6">{data.category}</p>
+            )}
+
+            {/* Description */}
+            {data.description && (
+              <div className="prose prose-invert max-w-none mb-8">
+                <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                  {tx(data.description)}
+                </ReactMarkdown>
+              </div>
+            )}
+
+            {/* Specifications */}
+            {data.specs && data.specs.length > 0 && (
+              <div className="bg-[#1a2a44] rounded-xl p-6 mb-8">
+                <h3 className="text-xl font-bold mb-4">
+                  {lang === "fa" ? "مشخصات فنی" : "Technical Specifications"}
+                </h3>
+                <div className="space-y-3">
+                  {data.specs.map((spec: any, i: number) => (
+                    <div key={i} className="flex justify-between border-b border-gray-700 pb-2">
+                      <span className="text-gray-400">{tx(spec.label)}</span>
+                      <span className="font-semibold">{spec.value}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* CTA Buttons */}
+            <div className="flex gap-4">
+              <Link
+                href={"/" + params.locale + "/contact"}
+                className="flex-1 py-3 bg-[#f4a261] text-black font-bold rounded-lg text-center hover:bg-[#e09150]"
+              >
+                {lang === "fa" ? "درخواست قیمت" : "Request Quote"}
+              </Link>
+              <a
+                href="https://wa.me/989121234567"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 py-3 bg-green-600 text-white font-bold rounded-lg text-center hover:bg-green-700"
+              >
+                WhatsApp
+              </a>
+            </div>
           </div>
         </div>
-      </section>
 
-      {/* Related Products */}
-      {relatedProducts.length > 0 && (
-        <section className="relative py-24 bg-brand-bg-alt">
-          <div className="max-w-6xl mx-auto px-6">
-            <div className="flex items-center justify-center gap-3 mb-4">
-              <span className="w-8 h-px bg-brand-gold" />
-              <span className="text-xs font-bold uppercase tracking-[0.3em] text-brand-gold">{lang === 'fa' ? '\u0645\u062D\u0635\u0648\u0644\u0627\u062A \u0645\u0631\u0628\u0648\u0637\u0647' : 'Related Products'}</span>
-              <span className="w-8 h-px bg-brand-gold" />
-            </div>
-            <h2 className="text-3xl md:text-4xl font-black text-white text-center mb-12">{lang === 'fa' ? '\u0645\u062D\u0635\u0648\u0644\u0627\u062A \u0647\u0645\u0633\u0627\u0646' : 'Similar Products'}</h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {relatedProducts.map((rp) => (
-                <a key={rp.slug} href={'/' + locale + '/products/' + rp.slug} className="group block rounded-2xl overflow-hidden bg-gradient-to-br from-white/5 to-transparent border border-white/5 hover:border-brand-gold/30 transition-all duration-300 hover:-translate-y-1">
-                  <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-brand-blue/10 to-brand-bg-alt">
-                    {rp.image ? (
-                      <img src={rp.image} alt={rp.name[lang]} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                    ) : (
-                      <div className="absolute inset-0 flex items-center justify-center"><Zap className="w-16 h-16 text-brand-gold/60" /></div>
-                    )}
-                    <div className="absolute top-3 left-3 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-brand-gold bg-brand-bg/80 backdrop-blur-sm rounded-full border border-brand-gold/30">
-                      {categoryLabels[rp.category]?.[lang] || rp.category}
+        {/* Additional Images Gallery */}
+        {data.images && data.images.length > 1 && (
+          <div className="mt-16">
+            <h2 className="text-2xl font-bold mb-6 text-center">
+              {lang === "fa" ? "گالری تصاویر" : "Image Gallery"}
+            </h2>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+              {data.images.map((img: any, i: number) => (
+                <div key={i} className="relative group">
+                  <img
+                    src={img.src}
+                    alt={img.caption || tx(data.name)}
+                    className="w-full h-64 object-cover rounded-lg"
+                  />
+                  {img.caption && (
+                    <div className="absolute bottom-0 left-0 right-0 bg-black/70 p-2 text-sm">
+                      {img.caption}
                     </div>
-                  </div>
-                  <div className="p-5">
-                    <h3 className="text-lg font-bold text-white mb-2 group-hover:text-brand-gold transition-colors">{rp.name[lang]}</h3>
-                    <p className="text-sm text-brand-gray/70 line-clamp-2">{rp.shortDesc?.[lang] || ''}</p>
-                  </div>
-                </a>
+                  )}
+                </div>
               ))}
             </div>
           </div>
-        </section>
-      )}
-      {/* CTA */}
-      <section className="relative py-24 bg-gradient-to-br from-brand-bg-alt to-brand-bg">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="text-3xl md:text-5xl font-black text-white mb-6">
-            {dict.contact.title}
-          </h2>
-          <p className="text-brand-gray/70 mb-10 max-w-2xl mx-auto">
-            {dict.contact.subtitle}
-          </p>
-          <Button href={`/${locale}/contact`} size="lg">
-            {dict.products.requestQuote}
-            <ArrowRight className="w-4 h-4" />
-          </Button>
-        </div>
-      </section>
-    </div>
+        )}
+      </div>
+    </main>
   );
 }
