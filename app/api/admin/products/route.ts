@@ -1,5 +1,5 @@
 ﻿import { NextResponse } from "next/server";
-import fs from "fs";
+import fs from "@/lib/fs";
 import path from "path";
 import matter from "gray-matter";
 
@@ -13,9 +13,9 @@ export async function GET() {
       const { data, content } = matter(fs.readFileSync(path.join(PRODUCTS_DIR, file), "utf-8"));
       return { id: file.replace(".md", ""), ...data, content };
     });
-    return NextResponse.json({ products });
+    await fs.flush(); await fs.flush(); return NextResponse.json({ products });
   } catch (e: any) {
-    return NextResponse.json({ error: e.message }, { status: 500 });
+    await fs.flush(); await fs.flush(); return NextResponse.json({ error: e.message }, { status: 500 });
   }
 }
 
@@ -23,12 +23,12 @@ export async function POST(req: Request) {
   try {
     const body = await req.json();
     const { name, slug, description, category, images, specs, featured } = body;
-    if (!name || !slug) return NextResponse.json({ error: "Name and slug required" }, { status: 400 });
+    if (!name || !slug) await fs.flush(); await fs.flush(); return NextResponse.json({ error: "Name and slug required" }, { status: 400 });
     const file = path.join(PRODUCTS_DIR, slug + ".md");
     const data = { name, slug, description, category, images: images || [], specs: specs || [], featured: featured || false };
     fs.writeFileSync(file, matter.stringify("\n", data), "utf-8");
-    return NextResponse.json({ success: true, slug });
+    await fs.flush(); await fs.flush(); return NextResponse.json({ success: true, slug });
   } catch (e: any) {
-    return NextResponse.json({ error: e.message }, { status: 500 });
+    await fs.flush(); await fs.flush(); return NextResponse.json({ error: e.message }, { status: 500 });
   }
 }

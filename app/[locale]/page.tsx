@@ -1,5 +1,5 @@
 import path from "path";
-import fs from 'fs';
+import fs from "@/lib/fs";
 import matter from 'gray-matter';
 ﻿import { getDictionary } from '@/lib/i18n/get-dictionary';
 import type { Locale } from '@/lib/i18n/config';

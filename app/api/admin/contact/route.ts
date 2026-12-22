@@ -1,6 +1,6 @@
 ﻿import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
-import fs from "fs";
+import fs from "@/lib/fs";
 import path from "path";
 import matter from "gray-matter";
 
@@ -8,11 +8,11 @@ const filePath = path.join(process.cwd(), "lib", "data", "contact", "contact.md"
 
 export async function GET() {
   try {
-    if (!fs.existsSync(filePath)) return NextResponse.json({ data: {} });
+    if (!fs.existsSync(filePath)) await fs.flush(); await fs.flush(); return NextResponse.json({ data: {} });
     const { data } = matter(fs.readFileSync(filePath, "utf-8"));
-    return NextResponse.json({ data });
+    await fs.flush(); await fs.flush(); return NextResponse.json({ data });
   } catch (e: any) {
-    return NextResponse.json({ error: e.message }, { status: 500 });
+    await fs.flush(); await fs.flush(); return NextResponse.json({ error: e.message }, { status: 500 });
   }
 }
 
@@ -58,8 +58,8 @@ export async function POST(request: NextRequest) {
     revalidatePath("/[locale]/contact");
     revalidatePath("/fa/contact");
     revalidatePath("/en/contact");
-    return NextResponse.json({ success: true });
+    await fs.flush(); await fs.flush(); return NextResponse.json({ success: true });
   } catch (e: any) {
-    return NextResponse.json({ error: e.message }, { status: 500 });
+    await fs.flush(); await fs.flush(); return NextResponse.json({ error: e.message }, { status: 500 });
   }
 }

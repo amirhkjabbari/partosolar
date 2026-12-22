@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import fs from 'fs';
+import fs from "@/lib/fs";
 import path from 'path';
 
 export function GET() {

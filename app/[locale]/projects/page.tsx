@@ -1,4 +1,4 @@
-﻿import fs from "fs";
+﻿import fs from "@/lib/fs";
 import path from "path";
 import matter from "gray-matter";
 import Link from "next/link";
