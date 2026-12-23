@@ -1,5 +1,6 @@
 ﻿import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
+import { saveFile, removeFile, isProd } from '@/lib/gh-store';
 import fs from "@/lib/fs";
 import path from "path";
 import matter from "gray-matter";
@@ -54,7 +55,7 @@ export async function POST(request: NextRequest) {
       fm += "    working_hours: \"" + esc(o.working_hours) + "\"\n";
     });
     fm += "---\n";
-    fs.writeFileSync(filePath, fm, "utf-8");
+    await saveFile(filePath, fm, "utf-8", "cms update");
     revalidatePath("/[locale]/contact");
     revalidatePath("/fa/contact");
     revalidatePath("/en/contact");

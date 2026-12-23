@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { saveFile, removeFile, isProd } from '@/lib/gh-store';
 import { put } from "@vercel/blob";
 
 export async function POST(req: Request) {
@@ -18,8 +19,8 @@ export async function POST(req: Request) {
     const fs = require("fs");
     const path = require("path");
     const dir = path.join(process.cwd(), "public", "uploads");
-    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, name), buf);
+    if (!fs.existsSync(dir)) if (!isProd) fs.mkdirSync(dir, { recursive: true });
+    await saveFile(path.join(dir, name), buf, "cms update");
     return NextResponse.json({ url: "/uploads/" + name });
   } catch (e: any) {
     return NextResponse.json({ error: e.message }, { status: 500 });
