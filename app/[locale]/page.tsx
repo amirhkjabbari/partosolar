@@ -23,8 +23,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function HomePage({ params }: Props) {
   const lang: 'en' | 'fa' = params.locale === 'fa' ? 'fa' : 'en';
-  const cmsProducts = getProducts();
-  const cmsProjects = getProjects();
+  const cmsProducts = await getProducts();
+  const cmsProjects = await getProjects();
   
   const homeFile = path.join(process.cwd(), "lib", "data", "home", "home.md");
   let cmsData: any = {};
