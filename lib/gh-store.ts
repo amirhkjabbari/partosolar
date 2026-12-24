@@ -1,5 +1,5 @@
 import fs from 'fs';
-import nodePath from 'path';
+import nodePath from 'node:path';
 
 const TOKEN = process.env.GITHUB_TOKEN || '';
 const REPO = process.env.GITHUB_REPO || '';
@@ -11,18 +11,48 @@ function rel(p: string): string {
   return p.split(nodePath.sep).join('/').replace(cwd + '/', '');
 }
 
-async function getSha(p: string): Promise<string | null> {
-  const res = await fetch('https://api.github.com/repos/' + REPO + '/contents/' + p + '?ref=' + BRANCH, {
-    headers: { Authorization: 'Bearer ' + TOKEN, 'User-Agent': 'partosolar-cms' },
+async function ghFetch(urlPath: string, opts: RequestInit = {}): Promise<Response> {
+  const res = await fetch('https://api.github.com/repos/' + REPO + '/contents/' + urlPath + '?ref=' + BRANCH, {
+    headers: {
+      Authorization: 'Bearer ' + TOKEN,
+      'User-Agent': 'partosolar-cms',
+      'Accept': 'application/vnd.github.v3+json',
+      ...(opts.headers || {}),
+    },
     cache: 'no-store',
+    ...opts,
   });
+  return res;
+}
+
+async function getSha(p: string): Promise<string | null> {
+  const res = await ghFetch(rel(p));
   if (res.status === 404) return null;
   if (!res.ok) throw new Error('GitHub getSha ' + res.status);
   const j = await res.json();
   return j.sha;
 }
 
-// Accept 3 or 4 args (ignore encoding if provided)
+export async function readFile(p: string): Promise<string> {
+  if (!isProd) {
+    return fs.readFileSync(p, 'utf-8');
+  }
+  const res = await ghFetch(rel(p));
+  if (!res.ok) throw new Error('GitHub readFile ' + res.status + ' for ' + rel(p));
+  const j = await res.json();
+  return Buffer.from(j.content, 'base64').toString('utf-8');
+}
+
+export async function readDir(p: string): Promise<string[]> {
+  if (!isProd) {
+    return fs.readdirSync(p);
+  }
+  const res = await ghFetch(rel(p));
+  if (!res.ok) throw new Error('GitHub readDir ' + res.status + ' for ' + rel(p));
+  const j = await res.json();
+  return Array.isArray(j) ? j.map((x: any) => x.name) : [];
+}
+
 export async function saveFile(p: string, content: string | Buffer, arg3: string, arg4?: string) {
   const message = arg4 || arg3;
   if (!isProd) {

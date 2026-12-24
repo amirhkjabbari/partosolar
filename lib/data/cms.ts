@@ -1,5 +1,5 @@
-﻿import fs from "@/lib/fs";
-import path from 'path';
+import { readFile, readDir, isProd } from '@/lib/gh-store';
+import path from 'node:path';
 import matter from 'gray-matter';
 
 export interface ContactData {
@@ -52,17 +52,8 @@ export interface Project {
   image: string;
 }
 
-export function getContactData(): ContactData {
-  const filePath = path.join(process.cwd(), 'lib', 'data', 'contact', 'contact.md');
-  if (!fs.existsSync(filePath)) {
-    return {
-      heroTitle: { en: 'Get in Touch', fa: 'تماس با ما' },
-      heroSubtitle: { en: '', fa: '' },
-      contactInfo: [],
-      offices: []
-    };
-  }
-  const { data } = matter(fs.readFileSync(filePath, 'utf-8'));
+function parseContact(raw: string): ContactData {
+  const { data } = matter(raw);
   return {
     heroTitle: {
       en: data.hero_title_en || 'Get in Touch',
@@ -95,47 +86,78 @@ export function getContactData(): ContactData {
   };
 }
 
-export function getProducts(): Product[] {
-  const dir = path.join(process.cwd(), 'lib', 'data', 'products');
-  if (!fs.existsSync(dir)) return [];
-  return fs.readdirSync(dir)
-    .filter((f: string) => f.endsWith('.md'))
-    .map((f: string) => {
-      const raw = fs.readFileSync(path.join(dir, f), 'utf-8');
-      const data = matter(raw).data;
-      return {
-        slug: data.slug || f.replace('.md', ''),
-        name: { en: data.name_en || '', fa: data.name_fa || '' },
-        shortDesc: { en: (data.shortDesc_en || '').trim(), fa: (data.shortDesc_fa || '').trim() },
-        category: data.category || '',
-        manufacturer: data.manufacturer || '',
-        featured: data.featured || false,
-        image: data.image || ''
-      };
-    });
+function parseProduct(raw: string, slug: string): Product {
+  const { data } = matter(raw);
+  return {
+    slug: data.slug || slug,
+    name: { en: data.name_en || '', fa: data.name_fa || '' },
+    shortDesc: { en: (data.short_desc_en || '').trim(), fa: (data.short_desc_fa || '').trim() },
+    category: data.category || '',
+    manufacturer: data.manufacturer || '',
+    featured: data.featured || false,
+    image: data.image || ''
+  };
 }
 
-export function getProjects(): Project[] {
+function parseProject(raw: string, slug: string): Project {
+  const { data } = matter(raw);
+  return {
+    slug: data.slug || slug,
+    name: { en: data.name_en || '', fa: data.name_fa || '' },
+    title: { en: data.title_en || '', fa: data.title_fa || '' },
+    location: { en: data.location_en || '', fa: data.location_fa || '' },
+    country: { en: data.country_en || '', fa: data.country_fa || '' },
+    capacity: data.capacity || '',
+    type: { en: data.type_en || '', fa: data.type_fa || '' },
+    technology: { en: data.technology_en || '', fa: data.technology_fa || '' },
+    year: data.year || 0,
+    description: { en: data.desc_en || '', fa: data.desc_fa || '' },
+    status: data.status || '',
+    image: data.image || ''
+  };
+}
+
+export async function getContactData(): Promise<ContactData> {
+  const filePath = path.join(process.cwd(), 'lib', 'data', 'contact', 'contact.md');
+  try {
+    const raw = await readFile(filePath);
+    return parseContact(raw);
+  } catch {
+    return {
+      heroTitle: { en: 'Get in Touch', fa: 'تماس با ما' },
+      heroSubtitle: { en: '', fa: '' },
+      contactInfo: [],
+      offices: []
+    };
+  }
+}
+
+export async function getProducts(): Promise<Product[]> {
+  const dir = path.join(process.cwd(), 'lib', 'data', 'products');
+  try {
+    const files = await readDir(dir);
+    const mdFiles = files.filter((f: string) => f.endsWith('.md'));
+    const results = await Promise.all(mdFiles.map(async (f: string) => {
+      const raw = await readFile(path.join(dir, f));
+      return parseProduct(raw, f.replace('.md', ''));
+    }));
+    return results;
+  } catch {
+    return [];
+  }
+}
+
+export async function getProjects(): Promise<Project[]> {
   const dir = path.join(process.cwd(), 'lib', 'data', 'projects');
-  if (!fs.existsSync(dir)) return [];
-  return fs.readdirSync(dir)
-    .filter((f: string) => f.endsWith('.md'))
-    .map((f: string) => {
-      const raw = fs.readFileSync(path.join(dir, f), 'utf-8');
-      const data = matter(raw).data;
-      return {
-        slug: data.slug || f.replace('.md', ''),
-        name: { en: data.name_en || '', fa: data.name_fa || '' },
-        title: { en: data.title_en || '', fa: data.title_fa || '' },
-        location: { en: data.location_en || '', fa: data.location_fa || '' },
-        country: { en: data.country_en || '', fa: data.country_fa || '' },
-        capacity: data.capacity || '',
-        type: { en: data.type_en || '', fa: data.type_fa || '' },
-        technology: { en: data.technology_en || '', fa: data.technology_fa || '' },
-        year: data.year || 0,
-        description: { en: data.description_en || '', fa: data.description_fa || '' },
-        status: data.status || '',
-        image: data.image || ''
-      };
-    });
+  try {
+    const files = await readDir(dir);
+    const mdFiles = files.filter((f: string) => f.endsWith('.md'));
+    const results = await Promise.all(mdFiles.map(async (f: string) => {
+      const raw = await readFile(path.join(dir, f));
+      return parseProject(raw, f.replace('.md', ''));
+    }));
+    return results;
+  } catch {
+    return [];
+  }
 }
