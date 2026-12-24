@@ -8,9 +8,6 @@ backend:
 media_folder: public/uploads
 public_folder: /uploads
 
-media_library:
-  name: upload
-
 collections:
   - name: products
     label: Products
