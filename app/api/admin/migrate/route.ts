@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import { saveFile, removeFile, isProd } from '@/lib/gh-store';
 import { NextResponse } from "next/server";
 import fs from "fs";
