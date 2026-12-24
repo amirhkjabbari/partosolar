@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 export const dynamic = 'force-dynamic';
-const CLIENT_ID = '0v231iUUDXMWBKb14LnI';
+const CLIENT_ID = 'Iv23liMT3loTSj2wUniH';
 const REDIRECT_URI = 'https://partosolar.vercel.app/admin/';
 export async function GET(req: NextRequest) {
   const url = new URL(req.url);

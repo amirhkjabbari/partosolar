@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 export const dynamic = 'force-dynamic';
-const CLIENT_ID = '0v231iUUDXMWBKb14LnI';
+const CLIENT_ID = 'Iv23liMT3loTSj2wUniH';
 const CLIENT_SECRET = process.env.GITHUB_OAUTH_CLIENT_SECRET || '';
 const REDIRECT_URI = 'https://partosolar.vercel.app/admin/';
 export async function POST(req: NextRequest) {
