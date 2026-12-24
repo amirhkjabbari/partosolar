@@ -1,4 +1,4 @@
-﻿import type { BlockDef } from "./types";
+import type { BlockDef } from "./types";
 
 export const BLOCKS: BlockDef[] = [
   { type: "hero", name: "Hero", icon: "🎯", fields: [
@@ -82,7 +82,7 @@ export const defaultAttrs = (t: string) => {
   (def?.fields || []).forEach((f) => {
     if (f.type === "repeater") a[f.key] = [];
     else if (f.type === "gallery") a[f.key] = [];
-    else if (f.i18n) a[f.key] = { en: "", fa: "" };
+    else if (('i18n' in f)) a[f.key] = { en: "", fa: "" };
     else if (f.type === "select") a[f.key] = f.options[0];
     else a[f.key] = "";
   });

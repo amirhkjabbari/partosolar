@@ -55,7 +55,7 @@ export async function POST(request: NextRequest) {
       fm += "    working_hours: \"" + esc(o.working_hours) + "\"\n";
     });
     fm += "---\n";
-    await saveFile(filePath, fm, "utf-8", "cms update");
+    await saveFile(filePath, fm, "cms update");
     revalidatePath("/[locale]/contact");
     revalidatePath("/fa/contact");
     revalidatePath("/en/contact");

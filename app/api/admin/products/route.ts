@@ -8,7 +8,6 @@ const PRODUCTS_DIR = path.join(process.cwd(), "lib", "data", "products");
 
 export async function GET() {
   try {
-    if (!fs.existsSync(PRODUCTS_DIR)) if (!isProd) fs.mkdirSync(PRODUCTS_DIR, { recursive: true });
     const files = fs.readdirSync(PRODUCTS_DIR).filter((f: string) => f.endsWith(".md"));
     const products = files.map((file: string) => {
       const { data, content } = matter(fs.readFileSync(path.join(PRODUCTS_DIR, file), "utf-8"));

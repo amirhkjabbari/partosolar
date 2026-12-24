@@ -19,7 +19,6 @@ export async function POST(req: Request) {
     const fs = require("fs");
     const path = require("path");
     const dir = path.join(process.cwd(), "public", "uploads");
-    if (!fs.existsSync(dir)) if (!isProd) fs.mkdirSync(dir, { recursive: true });
     await saveFile(path.join(dir, name), buf, "cms update");
     return NextResponse.json({ url: "/uploads/" + name });
   } catch (e: any) {

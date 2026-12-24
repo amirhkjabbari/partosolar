@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -57,7 +57,7 @@ function ImageF({ value, onChange }: any) {
     if (!f) return;
     setUp(true);
     const fd = new FormData();
-    fd.append("file", f);
+    fd.append("file", f as Blob);
     const r = await fetch("/api/admin/upload", { method: "POST", body: fd });
     const j = await r.json();
     setUp(false);
@@ -85,7 +85,7 @@ function GalleryF({ value, onChange }: any) {
     let next = [...arr];
     for (const f of Array.from(files)) {
       const fd = new FormData();
-      fd.append("file", f);
+      fd.append("file", f as Blob);
       const r = await fetch("/api/admin/upload", { method: "POST", body: fd });
       const j = await r.json();
       if (j.url) next = [...next, { src: j.url, alt: "", caption: "" }];

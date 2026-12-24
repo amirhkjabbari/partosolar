@@ -1,3 +1,4 @@
+import fs from 'fs';
 import nodePath from 'path';
 
 const TOKEN = process.env.GITHUB_TOKEN || '';
@@ -21,7 +22,9 @@ async function getSha(p: string): Promise<string | null> {
   return j.sha;
 }
 
-export async function saveFile(p: string, content: string | Buffer, message: string) {
+// Accept 3 or 4 args (ignore encoding if provided)
+export async function saveFile(p: string, content: string | Buffer, arg3: string, arg4?: string) {
+  const message = arg4 || arg3;
   if (!isProd) {
     const d = nodePath.dirname(p);
     if (!fs.existsSync(d)) fs.mkdirSync(d, { recursive: true });
