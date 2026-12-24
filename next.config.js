@@ -1,6 +1,2 @@
-const nextConfig = {
-  outputFileTracingIncludes: {
-    '/**': ['./lib/data/**/*'],
-  },
-};
+const nextConfig = { experimental: { outputFileTracingIncludes: { '/**': ['./lib/data/**/*'] } } };
 module.exports = nextConfig;

@@ -32,13 +32,13 @@ export default async function HomePage({ params }: Props) {
     const { data } = matter(fs.readFileSync(homeFile, "utf-8"));
     cmsData = data;
   }
+  const dict = await getDictionary(params.locale as Locale);
   const heroTitle = cmsData["hero_title_" + lang] || dict.home?.title || "Engineering Energy, Building the Future";
   const heroTitle2 = cmsData["hero_title2_" + lang] || "";
   const heroBlock = (cmsData.blocks || []).find((b: any) => b.type === "hero");
   const heroBg = ((heroBlock && heroBlock.attrs && heroBlock.attrs.bgImages) || []).map((im: any) => (typeof im === "string" ? im : im.src));
   const heroSubtitle = cmsData["hero_subtitle_" + lang] || dict.home?.subtitle || "";
 
-  const dict = await getDictionary(params.locale as Locale);
   const locale = params.locale as Locale;
 
   return (

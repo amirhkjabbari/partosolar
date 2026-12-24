@@ -1,4 +1,3 @@
-import fs from 'fs';
 import nodePath from 'path';
 
 const TOKEN = process.env.GITHUB_TOKEN || '';
