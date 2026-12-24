@@ -2,8 +2,7 @@ backend:
   name: github
   repo: amirhkjabbari/partosolar
   branch: main
-  auth_type: implicit
-  app_id: 0v231iUUDXMWBKb14LnI
+  proxy_url: /api/admin/proxy
 
 media_folder: public/uploads
 public_folder: /uploads
@@ -32,7 +31,6 @@ collections:
           - { label: Label (English), name: label_en, widget: string }
           - { label: Label (Farsi), name: label_fa, widget: string }
           - { label: Value, name: value, widget: string }
-
   - name: projects
     label: Projects
     folder: lib/data/projects
@@ -57,7 +55,6 @@ collections:
       - { label: Description (English), name: desc_en, widget: text, required: false }
       - { label: Description (Farsi), name: desc_fa, widget: text, required: false }
       - { label: Image, name: image, widget: image, required: false }
-
   - name: contact
     label: Contact Page
     files:
