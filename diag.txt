@@ -1,0 +1,3 @@
+﻿
+===== LIVE proxy/auth from vercel =====
+Status 307
