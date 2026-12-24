@@ -3,7 +3,7 @@ backend:
   repo: amirhkjabbari/partosolar
   branch: main
   auth_type: implicit
-  app_id: 0v231ilxelaitya4K9tk
+  app_id: 0v231iUUDXMWBKb14LnI
 
 media_folder: public/uploads
 public_folder: /uploads
