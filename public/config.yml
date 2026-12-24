@@ -4,3 +4,97 @@ backend:
   branch: main
   auth_type: implicit
   app_id: 0v231iUUDXMWBKb14LnI
+
+media_folder: public/uploads
+public_folder: /uploads
+
+media_library:
+  name: upload
+
+collections:
+  - name: products
+    label: Products
+    folder: lib/data/products
+    create: true
+    fields:
+      - { label: Slug, name: slug, widget: string }
+      - { label: Name (English), name: name_en, widget: string }
+      - { label: Name (Farsi), name: name_fa, widget: string }
+      - { label: Short Description (English), name: short_desc_en, widget: text, required: false }
+      - { label: Short Description (Farsi), name: short_desc_fa, widget: text, required: false }
+      - { label: Category, name: category, widget: select, options: [panels, inverters, storage, electrical, systems] }
+      - { label: Manufacturer, name: manufacturer, widget: string }
+      - { label: Featured, name: featured, widget: boolean, default: false }
+      - { label: Datasheet Path, name: datasheet, widget: string, required: false }
+      - { label: Image, name: image, widget: image, required: false }
+      - label: Specifications
+        name: specs
+        widget: list
+        required: false
+        fields:
+          - { label: Label (English), name: label_en, widget: string }
+          - { label: Label (Farsi), name: label_fa, widget: string }
+          - { label: Value, name: value, widget: string }
+
+  - name: projects
+    label: Projects
+    folder: lib/data/projects
+    create: true
+    fields:
+      - { label: Slug, name: slug, widget: string }
+      - { label: Name (English), name: name_en, widget: string }
+      - { label: Name (Farsi), name: name_fa, widget: string }
+      - { label: Title (English), name: title_en, widget: string, required: false }
+      - { label: Title (Farsi), name: title_fa, widget: string, required: false }
+      - { label: Location (English), name: location_en, widget: string }
+      - { label: Location (Farsi), name: location_fa, widget: string }
+      - { label: Country (English), name: country_en, widget: string }
+      - { label: Country (Farsi), name: country_fa, widget: string }
+      - { label: Capacity, name: capacity, widget: string }
+      - { label: Type (English), name: type_en, widget: string }
+      - { label: Type (Farsi), name: type_fa, widget: string }
+      - { label: Technology (English), name: technology_en, widget: string }
+      - { label: Technology (Farsi), name: technology_fa, widget: string }
+      - { label: Year, name: year, widget: number }
+      - { label: Status, name: status, widget: select, options: [completed, in-progress, planned] }
+      - { label: Description (English), name: desc_en, widget: text, required: false }
+      - { label: Description (Farsi), name: desc_fa, widget: text, required: false }
+      - { label: Image, name: image, widget: image, required: false }
+
+  - name: contact
+    label: Contact Page
+    files:
+      - name: contact
+        label: Contact Page Content
+        file: lib/data/contact/contact.md
+        fields:
+          - { label: Hero Title (English), name: hero_title_en, widget: string }
+          - { label: Hero Title (Farsi), name: hero_title_fa, widget: string }
+          - { label: Hero Subtitle (English), name: hero_subtitle_en, widget: text, required: false }
+          - { label: Hero Subtitle (Farsi), name: hero_subtitle_fa, widget: text, required: false }
+          - { label: Hero Image, name: hero_image, widget: image, required: false }
+          - label: Contact Info Items
+            name: contact_info
+            widget: list
+            fields:
+              - { label: Icon Type, name: icon, widget: select, options: [MessageCircle, MapPin, Clock, Mail, Phone] }
+              - { label: Label (English), name: label_en, widget: string }
+              - { label: Label (Farsi), name: label_fa, widget: string }
+              - { label: Value (English), name: value_en, widget: string }
+              - { label: Value (Farsi), name: value_fa, widget: string }
+              - { label: Link URL, name: href, widget: string, required: false }
+          - label: Offices
+            name: offices
+            widget: list
+            fields:
+              - { label: Country Flag Code, name: flag, widget: string }
+              - { label: City (English), name: city_en, widget: string }
+              - { label: City (Farsi), name: city_fa, widget: string }
+              - { label: Role (English), name: role_en, widget: string }
+              - { label: Role (Farsi), name: role_fa, widget: string }
+              - { label: Address (English), name: address_en, widget: text, required: false }
+              - { label: Address (Farsi), name: address_fa, widget: text, required: false }
+              - { label: Phone, name: phone, widget: string, required: false }
+              - { label: WhatsApp, name: whatsapp, widget: string, required: false }
+              - { label: Email, name: email, widget: string, required: false }
+              - { label: Working Hours, name: working_hours, widget: string, required: false }
