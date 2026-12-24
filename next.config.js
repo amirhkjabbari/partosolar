@@ -1,2 +1,6 @@
-const nextConfig = { experimental: { outputFileTracingIncludes: { '/**': ['./lib/data/**/*'] } } };
-module.exports = nextConfig;
+const createNextIntlPlugin = require('next-intl/plugin');
+const withNextIntl = createNextIntlPlugin('./i18n/request.ts');
+
+const nextConfig = {};
+
+module.exports = withNextIntl(nextConfig);
