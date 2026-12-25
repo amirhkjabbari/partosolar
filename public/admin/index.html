@@ -4,65 +4,37 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Partosolar Admin</title>
-  <script>
-    window.CMS_MANUAL_INIT = true;
-  </script>
-  <script src="https://unpkg.com/decap-cms@3.0.0/dist/decap-cms.js"></script>
+  <script>window.CMS_MANUAL_INIT = true;</script>
+  <script src="https://unpkg.com/decap-cms@3.3.3/dist/decap-cms.js"></script>
   <script>
     CMS.init({
       loadConfigFile: false,
       config: {
-        backend: {
-          name: "github",
-          repo: "amirhkjabbari/partosolar",
-          branch: "main",
-          proxy_url: "/api/admin/proxy"
-        },
+        backend: { name: "github", repo: "amirhkjabbari/partosolar", branch: "main", proxy_url: "/api/admin/proxy" },
         media_folder: "public/uploads",
         public_folder: "/uploads",
         collections: [
-          {
-            name: "products",
-            label: "Products",
-            folder: "lib/data/products",
-            create: true,
-            fields: [
-              { label: "Slug", name: "slug", widget: "string" },
-              { label: "Name (English)", name: "name_en", widget: "string" },
-              { label: "Name (Farsi)", name: "name_fa", widget: "string" },
-              { label: "Category", name: "category", widget: "select", options: ["panels","inverters","storage","electrical","systems"] },
-              { label: "Featured", name: "featured", widget: "boolean", default: false },
-              { label: "Image", name: "image", widget: "image", required: false }
-            ]
-          },
-          {
-            name: "projects",
-            label: "Projects",
-            folder: "lib/data/projects",
-            create: true,
-            fields: [
-              { label: "Slug", name: "slug", widget: "string" },
-              { label: "Name (English)", name: "name_en", widget: "string" },
-              { label: "Name (Farsi)", name: "name_fa", widget: "string" },
-              { label: "Year", name: "year", widget: "number" },
-              { label: "Image", name: "image", widget: "image", required: false }
-            ]
-          },
-          {
-            name: "contact",
-            label: "Contact Page",
-            files: [
-              {
-                name: "contact",
-                label: "Contact Page Content",
-                file: "lib/data/contact/contact.md",
-                fields: [
-                  { label: "Hero Title (English)", name: "hero_title_en", widget: "string" },
-                  { label: "Hero Title (Farsi)", name: "hero_title_fa", widget: "string" }
-                ]
-              }
-            ]
-          }
+          { name: "products", label: "Products", folder: "lib/data/products", create: true, fields: [
+            { label: "Slug", name: "slug", widget: "string" },
+            { label: "Name (English)", name: "name_en", widget: "string" },
+            { label: "Name (Farsi)", name: "name_fa", widget: "string" },
+            { label: "Category", name: "category", widget: "select", options: ["panels","inverters","storage","electrical","systems"] },
+            { label: "Featured", name: "featured", widget: "boolean", default: false },
+            { label: "Image", name: "image", widget: "image", required: false }
+          ]},
+          { name: "projects", label: "Projects", folder: "lib/data/projects", create: true, fields: [
+            { label: "Slug", name: "slug", widget: "string" },
+            { label: "Name (English)", name: "name_en", widget: "string" },
+            { label: "Name (Farsi)", name: "name_fa", widget: "string" },
+            { label: "Year", name: "year", widget: "number" },
+            { label: "Image", name: "image", widget: "image", required: false }
+          ]},
+          { name: "contact", label: "Contact Page", files: [
+            { name: "contact", label: "Contact Page Content", file: "lib/data/contact/contact.md", fields: [
+              { label: "Hero Title (English)", name: "hero_title_en", widget: "string" },
+              { label: "Hero Title (Farsi)", name: "hero_title_fa", widget: "string" }
+            ]}
+          ]}
         ]
       }
     });
