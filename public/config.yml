@@ -2,7 +2,6 @@ backend:
   name: github
   repo: amirhkjabbari/partosolar
   branch: main
-  auth_type: implicit
   proxy_url: /api/admin/proxy
 
 media_folder: public/uploads
