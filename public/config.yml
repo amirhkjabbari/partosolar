@@ -3,7 +3,7 @@ backend:
   repo: amirhkjabbari/partosolar
   branch: main
   auth_type: implicit
-  base_url: https://partosolar.vercel.app/api/admin/proxy
+  app_id: Iv23liMT3loTSj2wUniH
 
 media_folder: public/uploads
 public_folder: /uploads
