@@ -2,8 +2,7 @@ backend:
   name: github
   repo: amirhkjabbari/partosolar
   branch: main
-  auth_type: implicit
-  app_id: Iv23liMT3loTSj2wUniH
+  base_url: https://partosolar.vercel.app/api/admin/proxy
 
 media_folder: public/uploads
 public_folder: /uploads
