@@ -1,5 +1,8 @@
 backend:
-  name: test-repo
+  name: github
+  repo: amirhkjabbari/partosolar
+  branch: main
+  proxy_url: /api/admin/proxy
 
 media_folder: public/uploads
 public_folder: /uploads
