@@ -28,6 +28,10 @@ export const project = defineType({
     defineField({ name: "name_en", title: "Name (English)", type: "string" }),
     defineField({ name: "name_fa", title: "Name (Farsi)", type: "string" }),
     defineField({ name: "year", title: "Year", type: "number" }),
+    defineField({ name: "capacity", title: "Capacity", type: "string" }),
+    defineField({ name: "location", title: "Location", type: "string" }),
+    defineField({ name: "type", title: "Type", type: "string" }),
+    defineField({ name: "featured", title: "Featured", type: "boolean" }),
     defineField({ name: "image", title: "Image", type: "image" }),
   ],
 });
