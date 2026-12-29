@@ -8,48 +8,17 @@ export const product = defineType({
     defineField({ name: "slug", title: "Slug", type: "slug", options: { source: "name_en" } }),
     defineField({ name: "name_en", title: "Name (English)", type: "string" }),
     defineField({ name: "name_fa", title: "Name (Farsi)", type: "string" }),
-    defineField({
-      name: "category",
-      title: "Category",
-      type: "string",
-      options: { list: ["panels", "inverters", "storage", "electrical", "systems"] },
-    }),
+    defineField({ name: "category", title: "Category", type: "string", options: { list: ["panels", "inverters", "storage", "electrical", "systems"] } }),
     defineField({ name: "featured", title: "Featured", type: "boolean" }),
     defineField({ name: "image", title: "Main Image", type: "image" }),
-    defineField({
-      name: "gallery",
-      title: "Gallery",
-      type: "array",
-      of: [{ type: "image" }],
-      options: { layout: "grid" },
-    }),
-    defineField({
-      name: "description_en",
-      title: "Description (English)",
-      type: "text",
-      rows: 4,
-    }),
-    defineField({
-      name: "description_fa",
-      title: "Description (Farsi)",
-      type: "text",
-      rows: 4,
-    }),
-    defineField({
-      name: "specs",
-      title: "Specifications",
-      type: "array",
-      of: [
-        {
-          type: "object",
-          fields: [
-            defineField({ name: "label_en", title: "Label (English)", type: "string" }),
-            defineField({ name: "label_fa", title: "Label (Farsi)", type: "string" }),
-            defineField({ name: "value", title: "Value", type: "string" }),
-          ],
-        },
-      ],
-    }),
+    defineField({ name: "gallery", title: "Gallery", type: "array", of: [{ type: "image" }] }),
+    defineField({ name: "description_en", title: "Description (English)", type: "text" }),
+    defineField({ name: "description_fa", title: "Description (Farsi)", type: "text" }),
+    defineField({ name: "specs", title: "Specifications", type: "array", of: [{ type: "object", fields: [
+      defineField({ name: "label_en", title: "Label (English)", type: "string" }),
+      defineField({ name: "label_fa", title: "Label (Farsi)", type: "string" }),
+      defineField({ name: "value", title: "Value", type: "string" }),
+    ]}] }),
   ],
 });
 
@@ -72,7 +41,7 @@ export const project = defineType({
 
 export const contact = defineType({
   name: "contact",
-  title: "Contact Page",
+  title: "Contact & Footer",
   type: "document",
   fields: [
     defineField({ name: "hero_title_en", title: "Hero Title (English)", type: "string" }),
@@ -100,5 +69,14 @@ export const contact = defineType({
     defineField({ name: "office2_address_fa", title: "Office 2 Address (Farsi)", type: "string" }),
     defineField({ name: "office2_phone", title: "Office 2 Phone", type: "string" }),
     defineField({ name: "office2_email", title: "Office 2 Email", type: "string" }),
+    defineField({ name: "footer_tagline_en", title: "Footer Tagline (English)", type: "string" }),
+    defineField({ name: "footer_tagline_fa", title: "Footer Tagline (Farsi)", type: "string" }),
+    defineField({ name: "footer_email", title: "Footer Email", type: "string" }),
+    defineField({ name: "footer_phone", title: "Footer Phone", type: "string" }),
+    defineField({ name: "footer_address", title: "Footer Address", type: "string" }),
+    defineField({ name: "footer_copyright_en", title: "Footer Copyright (English)", type: "string" }),
+    defineField({ name: "footer_copyright_fa", title: "Footer Copyright (Farsi)", type: "string" }),
+    defineField({ name: "footer_slogan_en", title: "Footer Slogan (English)", type: "string" }),
+    defineField({ name: "footer_slogan_fa", title: "Footer Slogan (Farsi)", type: "string" }),
   ],
 });
