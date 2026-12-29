@@ -15,7 +15,41 @@ export const product = defineType({
       options: { list: ["panels", "inverters", "storage", "electrical", "systems"] },
     }),
     defineField({ name: "featured", title: "Featured", type: "boolean" }),
-    defineField({ name: "image", title: "Image", type: "image" }),
+    defineField({ name: "image", title: "Main Image", type: "image" }),
+    defineField({
+      name: "gallery",
+      title: "Gallery",
+      type: "array",
+      of: [{ type: "image" }],
+      options: { layout: "grid" },
+    }),
+    defineField({
+      name: "description_en",
+      title: "Description (English)",
+      type: "text",
+      rows: 4,
+    }),
+    defineField({
+      name: "description_fa",
+      title: "Description (Farsi)",
+      type: "text",
+      rows: 4,
+    }),
+    defineField({
+      name: "specs",
+      title: "Specifications",
+      type: "array",
+      of: [
+        {
+          type: "object",
+          fields: [
+            defineField({ name: "label_en", title: "Label (English)", type: "string" }),
+            defineField({ name: "label_fa", title: "Label (Farsi)", type: "string" }),
+            defineField({ name: "value", title: "Value", type: "string" }),
+          ],
+        },
+      ],
+    }),
   ],
 });
 
