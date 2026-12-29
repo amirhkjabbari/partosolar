@@ -1,17 +1,20 @@
 ﻿import Link from 'next/link';
+import { useParams } from 'next/navigation';
 import { Mail, Phone, MapPin } from 'lucide-react';
 
-async function getFooterData(locale: string) {
+async function getFooterData() {
   const q = encodeURIComponent('*[_type == "contact"][0]');
   const res = await fetch('https://kokl0hfk.api.sanity.io/v2024-01-01/data/query/production?query=' + q, {
-    next: { revalidate: 60 }
+    cache: 'no-store',
   });
   const json = await res.json();
   return json.result;
 }
 
-export async function Footer({ locale }: { locale: string }) {
-  const f = await getFooterData(locale);
+export async function Footer() {
+  const params = useParams();
+  const locale = (params?.locale as string) || 'en';
+  const f = await getFooterData();
   const rtl = locale === 'fa';
   const lang = locale === 'fa' ? 'fa' : 'en';
 
