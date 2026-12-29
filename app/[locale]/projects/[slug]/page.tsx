@@ -1,20 +1,43 @@
-﻿import fs from "@/lib/fs";
+﻿import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import Link from "next/link";
+import { client } from "@/lib/sanity";
 
 export const dynamic = "force-dynamic";
 
+function mapSanity(p: any) {
+  return {
+    slug: p.slug?.current || p.slug,
+    name: { en: p.name_en, fa: p.name_fa },
+    year: p.year,
+    capacity: p.capacity,
+    location: p.location,
+    type: p.type,
+    featured: p.featured,
+    status: "completed",
+    images: p.image ? [{ src: p.image }] : [],
+  };
+}
+
 export default async function ProjectDetail({ params }: { params: { locale: string; slug: string } }) {
   const lang = params.locale === "fa" ? "fa" : "en";
-  const file = path.join(process.cwd(), "lib", "data", "projects", params.slug + ".md");
-  
-  if (!fs.existsSync(file)) notFound();
-  
-  const { data } = matter(fs.readFileSync(file, "utf-8"));
+  let data: any = null;
+  try {
+    const sp = await client.fetch(
+      `*[_type == "project" && slug.current == "${params.slug}"][0] { ..., "image": image.asset->url }`
+    );
+    if (sp) data = mapSanity(sp);
+  } catch (e) {}
+  if (!data) {
+    const file = path.join(process.cwd(), "lib", "data", "projects", params.slug + ".md");
+    if (!fs.existsSync(file)) notFound();
+    data = matter(fs.readFileSync(file, "utf-8")).data;
+  }
+
   const tx = (v: any) => (v && typeof v === "object" ? (v[lang] || v.en) : v) || "";
 
   const statusColors: any = {
@@ -23,15 +46,14 @@ export default async function ProjectDetail({ params }: { params: { locale: stri
     "planned": "bg-blue-600",
   };
   const statusLabels: any = {
-    "completed": { en: "Completed", fa: "تکمیل شده" },
-    "in-progress": { en: "In Progress", fa: "در حال اجرا" },
-    "planned": { en: "Planned", fa: "برنامه‌ریزی شده" },
+    "completed": { en: "Completed", fa: "انجام شده" },
+    "in-progress": { en: "In Progress", fa: "در حال انجام" },
+    "planned": { en: "Planned", fa: "برنامه ریزی شده" },
   };
 
   return (
     <main className="min-h-screen bg-[#0a1628] text-white pt-32 pb-16 px-6">
       <div className="max-w-6xl mx-auto">
-        {/* Breadcrumb */}
         <nav className="mb-8 text-sm text-gray-400">
           <Link href={"/" + params.locale + "/projects"} className="hover:text-[#f4a261]">
             {lang === "fa" ? "پروژه‌ها" : "Projects"}
@@ -41,7 +63,6 @@ export default async function ProjectDetail({ params }: { params: { locale: stri
         </nav>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          {/* Gallery */}
           <div>
             {data.images && data.images.length > 0 ? (
               <div className="space-y-4">
@@ -53,12 +74,7 @@ export default async function ProjectDetail({ params }: { params: { locale: stri
                 {data.images.length > 1 && (
                   <div className="grid grid-cols-4 gap-2">
                     {data.images.slice(1).map((img: any, i: number) => (
-                      <img
-                        key={i}
-                        src={img.src}
-                        alt=""
-                        className="w-full h-24 object-cover rounded cursor-pointer hover:opacity-80"
-                      />
+                      <img key={i} src={img.src} alt="" className="w-full h-24 object-cover rounded cursor-pointer hover:opacity-80" />
                     ))}
                   </div>
                 )}
@@ -70,7 +86,6 @@ export default async function ProjectDetail({ params }: { params: { locale: stri
             )}
           </div>
 
-          {/* Project Info */}
           <div>
             <div className="flex items-center gap-3 mb-4">
               {data.featured && (
@@ -78,18 +93,19 @@ export default async function ProjectDetail({ params }: { params: { locale: stri
                   {lang === "fa" ? "ویژه" : "Featured"}
                 </span>
               )}
-              <span className={"px-4 py-1 text-white text-sm font-bold rounded-full " + (statusColors[data.status] || "bg-gray-600")}>
-                {statusLabels[data.status]?.[lang] || data.status}
-              </span>
+              {data.status && (
+                <span className={"px-4 py-1 text-white text-sm font-bold rounded-full " + (statusColors[data.status] || "bg-gray-600")}>
+                  {statusLabels[data.status]?.[lang] || data.status}
+                </span>
+              )}
             </div>
-            
+
             <h1 className="text-4xl font-bold mb-4">{tx(data.name)}</h1>
-            
+
             {data.location && (
               <p className="text-lg text-gray-400 mb-6">📍 {tx(data.location)}</p>
             )}
 
-            {/* Key Stats */}
             <div className="grid grid-cols-3 gap-4 mb-8">
               <div className="bg-[#1a2a44] rounded-lg p-4 text-center">
                 <div className="text-2xl font-bold text-[#f4a261]">{data.year}</div>
@@ -105,59 +121,28 @@ export default async function ProjectDetail({ params }: { params: { locale: stri
               </div>
             </div>
 
-            {/* Description */}
             {data.description && (
               <div className="prose prose-invert max-w-none mb-8">
-                <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                  {tx(data.description)}
-                </ReactMarkdown>
+                <ReactMarkdown remarkPlugins={[remarkGfm]}>{tx(data.description)}</ReactMarkdown>
               </div>
             )}
 
-            {/* CTA Buttons */}
             <div className="flex gap-4">
               <Link
                 href={"/" + params.locale + "/contact"}
-                className="flex-1 py-3 bg-[#f4a261] text-black font-bold rounded-lg text-center hover:bg-[#e09150]"
+                className="inline-block px-6 py-3 bg-[#f4a261] text-black rounded font-bold hover:bg-[#e09150]"
               >
-                {lang === "fa" ? "تماس با ما" : "Contact Us"}
+                {lang === "fa" ? "درخواست قیمت" : "Request a Quote"}
               </Link>
-              <a
-                href="https://wa.me/989121234567"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 py-3 bg-green-600 text-white font-bold rounded-lg text-center hover:bg-green-700"
+              <Link
+                href={"/" + params.locale + "/projects"}
+                className="inline-block px-6 py-3 border border-gray-600 rounded font-bold hover:bg-[#1a2a44]"
               >
-                WhatsApp
-              </a>
+                {lang === "fa" ? "بازگشت به پروژه‌ها" : "Back to Projects"}
+              </Link>
             </div>
           </div>
         </div>
-
-        {/* Full Gallery */}
-        {data.images && data.images.length > 1 && (
-          <div className="mt-16">
-            <h2 className="text-2xl font-bold mb-6 text-center">
-              {lang === "fa" ? "گالری تصاویر" : "Image Gallery"}
-            </h2>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-              {data.images.map((img: any, i: number) => (
-                <div key={i} className="relative group">
-                  <img
-                    src={img.src}
-                    alt={img.caption || tx(data.name)}
-                    className="w-full h-64 object-cover rounded-lg"
-                  />
-                  {img.caption && (
-                    <div className="absolute bottom-0 left-0 right-0 bg-black/70 p-2 text-sm">
-                      {img.caption}
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
       </div>
     </main>
   );
