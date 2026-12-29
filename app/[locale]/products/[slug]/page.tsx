@@ -25,8 +25,7 @@ export default async function ProductDetailPage({ params }: { params: { locale: 
   let product: any = null;
   try {
     const sp = await client.fetch(
-      `*[_type == "product" && slug.current == $slug][0] { ..., "image": image.asset->url }`,
-      { slug: params.slug }
+      `*[_type == "product" && slug.current == "${params.slug}"][0] { ..., "image": image.asset->url }`
     );
     if (sp) product = mapSanity(sp);
   } catch (e) {}
