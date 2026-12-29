@@ -1,4 +1,4 @@
-const PROJECT_ID = "kokl0hfk";
+﻿const PROJECT_ID = "kokl0hfk";
 const DATASET = "production";
 const API_VERSION = "2024-01-01";
 
@@ -10,10 +10,10 @@ export const client = {
     url.searchParams.set("query", query);
     if (params) {
       for (const [k, v] of Object.entries(params)) {
-        url.searchParams.set(k, typeof v === "object" ? JSON.stringify(v) : String(v));
+        url.searchParams.set("$" + k, typeof v === "object" ? JSON.stringify(v) : String(v));
       }
     }
-    const res = await fetch(url.toString(), { next: { revalidate: 0 } });
+    const res = await fetch(url.toString(), { cache: "no-store" });
     if (!res.ok) throw new Error("Sanity fetch failed: " + res.status);
     const json = await res.json();
     return json.result;
