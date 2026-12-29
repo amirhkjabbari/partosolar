@@ -1,18 +1,21 @@
-﻿import Link from 'next/link';
+﻿'use client';
+
+import Link from 'next/link';
 import { useLocale } from 'next-intl';
-import { Sun, Mail, Phone, MapPin } from 'lucide-react';
+import { Mail, Phone, MapPin } from 'lucide-react';
 import { isRTL } from '@/lib/i18n/config';
 import { client } from '@/lib/sanity';
+import { useEffect, useState } from 'react';
 
-export async function Footer() {
+export function Footer() {
   const locale = useLocale();
   const rtl = isRTL(locale as any);
   const lang = locale === 'fa' ? 'fa' : 'en';
+  const [f, setF] = useState<any>(null);
 
-  let f: any = null;
-  try {
-    f = await client.fetch(`*[_type == "contact"][0]`);
-  } catch (e) {}
+  useEffect(() => {
+    client.fetch(`*[_type == "contact"][0]`).then(setF).catch(() => {});
+  }, []);
 
   const tagline = (lang === 'fa' ? f?.footer_tagline_fa : f?.footer_tagline_en)
     || (lang === 'fa' ? 'پارتوسولار - مهندسی انرژی، ساختن آینده' : 'PartoSolar - Engineering Energy, Building the Future');
@@ -28,7 +31,6 @@ export async function Footer() {
     <footer className="relative z-10 border-t border-white/5 bg-brand-bg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className={`grid grid-cols-1 md:grid-cols-4 gap-10 ${rtl ? 'md:grid-flow-dense' : ''}`}>
-          {/* Brand */}
           <div className="md:col-span-1">
             <div className={`flex items-center gap-2 mb-4 ${rtl ? 'flex-row-reverse' : ''}`}>
               <img src="/logo.png" alt="PartoSolar" className="h-16 w-auto object-contain" />
@@ -38,7 +40,6 @@ export async function Footer() {
             </p>
           </div>
 
-          {/* Company */}
           <div className={rtl ? 'text-right' : ''}>
             <h4 className="text-xs font-bold uppercase tracking-widest text-brand-gold mb-4">
               {lang === 'fa' ? 'شرکت' : 'Company'}
@@ -50,7 +51,6 @@ export async function Footer() {
             </ul>
           </div>
 
-          {/* Solutions */}
           <div className={rtl ? 'text-right' : ''}>
             <h4 className="text-xs font-bold uppercase tracking-widest text-brand-gold mb-4">
               {lang === 'fa' ? 'راهکارها' : 'Solutions'}
@@ -63,7 +63,6 @@ export async function Footer() {
             </ul>
           </div>
 
-          {/* Contact */}
           <div className={rtl ? 'text-right' : ''}>
             <h4 className="text-xs font-bold uppercase tracking-widest text-brand-gold mb-4">
               {lang === 'fa' ? 'تماس' : 'Contact'}
