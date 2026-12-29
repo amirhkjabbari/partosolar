@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { useLocale } from 'next-intl';
 import { Mail, Phone, MapPin } from 'lucide-react';
 import { isRTL } from '@/lib/i18n/config';
-import { client } from '@/lib/sanity';
 import { useEffect, useState } from 'react';
 
 export function Footer() {
@@ -14,7 +13,11 @@ export function Footer() {
   const [f, setF] = useState<any>(null);
 
   useEffect(() => {
-    client.fetch(`*[_type == "contact"][0]`).then(setF).catch(() => {});
+    const q = encodeURIComponent('*[_type == "contact"][0]');
+    fetch('https://kokl0hfk.api.sanity.io/v2024-01-01/data/query/production?query=' + q)
+      .then((r) => r.json())
+      .then((j) => setF(j.result))
+      .catch(() => {});
   }, []);
 
   const tagline = (lang === 'fa' ? f?.footer_tagline_fa : f?.footer_tagline_en)
