@@ -1,4 +1,4 @@
-import { NextIntlClientProvider } from 'next-intl';
+﻿import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import Navbar from '@/components/layout/Navbar';
@@ -24,8 +24,9 @@ export default async function LocaleLayout({
     <NextIntlClientProvider locale={locale} messages={messages}>
       <Navbar />
       <main className="relative z-10">{children}</main>
-      <Footer />
+      <Footer locale={locale} />
       <ScrollFx />
     </NextIntlClientProvider>
   );
 }
+

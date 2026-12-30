@@ -1,24 +1,19 @@
-﻿'use client';
-
-import Link from 'next/link';
-import { useParams } from 'next/navigation';
+﻿import Link from 'next/link';
 import { Mail, Phone, MapPin } from 'lucide-react';
-import { useEffect, useState } from 'react';
 
-export function Footer() {
-  const params = useParams();
-  const locale = (params?.locale as string) || 'en';
-  const [f, setF] = useState<any>(null);
+async function getFooterData() {
+  try {
+    const q = encodeURIComponent('*[_type == "contact"][0]');
+    const res = await fetch('https://kokl0hfk.api.sanity.io/v2024-01-01/data/query/production?query=' + q, { cache: 'no-store' });
+    const json = await res.json();
+    return json.result;
+  } catch (e) { return null; }
+}
+
+export async function Footer({ locale }: { locale: string }) {
+  const f = await getFooterData();
   const rtl = locale === 'fa';
   const lang = locale === 'fa' ? 'fa' : 'en';
-
-  useEffect(() => {
-    const q = encodeURIComponent('*[_type == "contact"][0]');
-    fetch('https://kokl0hfk.api.sanity.io/v2024-01-01/data/query/production?query=' + q, { cache: 'no-store' })
-      .then((r) => r.json())
-      .then((j) => setF(j.result))
-      .catch(() => {});
-  }, []);
 
   const tagline = (lang === 'fa' ? f?.footer_tagline_fa : f?.footer_tagline_en)
     || (lang === 'fa' ? 'پارتوسولار - مهندسی انرژی، ساختن آینده' : 'PartoSolar - Engineering Energy, Building the Future');
