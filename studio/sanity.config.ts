@@ -1,6 +1,6 @@
 import { defineConfig } from "sanity";
 import { deskTool } from "sanity/desk";
-import { product, project, contact } from "./schema";
+import { product, project, contact, about } from "./schema";
 
 export default defineConfig({
   name: "partosolar",
@@ -9,6 +9,6 @@ export default defineConfig({
   dataset: "production",
   plugins: [deskTool()],
   schema: {
-    types: [product, project, contact],
+    types: [product, project, contact, about],
   },
 });
