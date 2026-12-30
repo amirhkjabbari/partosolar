@@ -1,4 +1,4 @@
-import { defineConfig } from "sanity";
+﻿import { defineConfig } from "sanity";
 import { deskTool } from "sanity/desk";
 import { product, project, contact, about } from "./schema";
 
@@ -12,3 +12,4 @@ export default defineConfig({
     types: [product, project, contact, about],
   },
 });
+

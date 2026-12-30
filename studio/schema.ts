@@ -1,5 +1,34 @@
 ﻿import { defineField, defineType } from "sanity";
 
+export const siteSettings = defineType({
+  name: "siteSettings",
+  title: "Site Settings",
+  type: "document",
+  fields: [
+    defineField({
+      name: "force_default_home",
+      title: "Use Hardcoded Home Page",
+      type: "boolean",
+      description: "ON = Use old hardcoded hero. OFF = Read from CMS.",
+      initialValue: true,
+    }),
+    defineField({
+      name: "force_default_about",
+      title: "Use Hardcoded About Page",
+      type: "boolean",
+      description: "ON = Use old hardcoded about. OFF = Read from CMS.",
+      initialValue: false,
+    }),
+    defineField({
+      name: "force_default_products",
+      title: "Use Hardcoded Products",
+      type: "boolean",
+      description: "ON = Use old hardcoded products. OFF = Read from CMS.",
+      initialValue: false,
+    }),
+  ],
+});
+
 export const product = defineType({
   name: "product",
   title: "Product",
@@ -116,5 +145,43 @@ export const about = defineType({
       ]}],
     }),
     defineField({ name: "image", title: "Hero Image", type: "image" }),
+  ],
+});
+
+export const hero = defineType({
+  name: "hero",
+  title: "Story Hero",
+  type: "document",
+  fields: [
+    defineField({ name: "enabled", title: "Enabled", type: "boolean", initialValue: true }),
+    defineField({ name: "headline_en", title: "Headline (English)", type: "string" }),
+    defineField({ name: "headline_fa", title: "Headline (Farsi)", type: "string" }),
+    defineField({ name: "subheadline_en", title: "Subheadline (English)", type: "string" }),
+    defineField({ name: "subheadline_fa", title: "Subheadline (Farsi)", type: "string" }),
+    defineField({ name: "cta_text_en", title: "CTA Text (English)", type: "string" }),
+    defineField({ name: "cta_text_fa", title: "CTA Text (Farsi)", type: "string" }),
+    defineField({ name: "skip_text_en", title: "Skip Text (English)", type: "string" }),
+    defineField({ name: "skip_text_fa", title: "Skip Text (Farsi)", type: "string" }),
+    defineField({ name: "bg_image", title: "Background Image", type: "image" }),
+    defineField({ name: "transport_route", title: "Transport Route", type: "string", options: { list: ["sea", "land"] } }),
+    defineField({
+      name: "stages",
+      title: "Stages",
+      type: "array",
+      of: [{ type: "object", fields: [
+        defineField({ name: "key", title: "Key", type: "string", options: { list: ["design", "procurement", "transport", "arrival", "installation", "operation"] } }),
+        defineField({ name: "order", title: "Order", type: "number" }),
+        defineField({ name: "title_en", title: "Title (English)", type: "string" }),
+        defineField({ name: "title_fa", title: "Title (Farsi)", type: "string" }),
+        defineField({ name: "text_en", title: "Text (English)", type: "string" }),
+        defineField({ name: "text_fa", title: "Text (Farsi)", type: "string" }),
+        defineField({ name: "datapoint_value", title: "Datapoint Value", type: "string" }),
+        defineField({ name: "datapoint_label_en", title: "Datapoint Label (English)", type: "string" }),
+        defineField({ name: "datapoint_label_fa", title: "Datapoint Label (Farsi)", type: "string" }),
+        defineField({ name: "image", title: "Image", type: "image" }),
+      ]}],
+    }),
+    defineField({ name: "sea_steps", title: "Sea Steps", type: "array", of: [{ type: "string" }] }),
+    defineField({ name: "land_steps", title: "Land Steps", type: "array", of: [{ type: "string" }] }),
   ],
 });
