@@ -80,3 +80,41 @@ export const contact = defineType({
     defineField({ name: "footer_slogan_fa", title: "Footer Slogan (Farsi)", type: "string" }),
   ],
 });
+
+export const about = defineType({
+  name: "about",
+  title: "About Page",
+  type: "document",
+  fields: [
+    defineField({ name: "hero_title_en", title: "Hero Title (English)", type: "string" }),
+    defineField({ name: "hero_title_fa", title: "Hero Title (Farsi)", type: "string" }),
+    defineField({ name: "hero_subtitle_en", title: "Hero Subtitle (English)", type: "string" }),
+    defineField({ name: "hero_subtitle_fa", title: "Hero Subtitle (Farsi)", type: "string" }),
+    defineField({ name: "story_title_en", title: "Story Title (English)", type: "string" }),
+    defineField({ name: "story_title_fa", title: "Story Title (Farsi)", type: "string" }),
+    defineField({ name: "story_en", title: "Story (English)", type: "text", rows: 6 }),
+    defineField({ name: "story_fa", title: "Story (Farsi)", type: "text", rows: 6 }),
+    defineField({ name: "mission_title_en", title: "Mission Title (English)", type: "string" }),
+    defineField({ name: "mission_title_fa", title: "Mission Title (Farsi)", type: "string" }),
+    defineField({ name: "mission_en", title: "Mission (English)", type: "text", rows: 4 }),
+    defineField({ name: "mission_fa", title: "Mission (Farsi)", type: "text", rows: 4 }),
+    defineField({ name: "vision_title_en", title: "Vision Title (English)", type: "string" }),
+    defineField({ name: "vision_title_fa", title: "Vision Title (Farsi)", type: "string" }),
+    defineField({ name: "vision_en", title: "Vision (English)", type: "text", rows: 4 }),
+    defineField({ name: "vision_fa", title: "Vision (Farsi)", type: "text", rows: 4 }),
+    defineField({ name: "values_title_en", title: "Values Title (English)", type: "string" }),
+    defineField({ name: "values_title_fa", title: "Values Title (Farsi)", type: "string" }),
+    defineField({
+      name: "values",
+      title: "Values",
+      type: "array",
+      of: [{ type: "object", fields: [
+        defineField({ name: "title_en", title: "Title (English)", type: "string" }),
+        defineField({ name: "title_fa", title: "Title (Farsi)", type: "string" }),
+        defineField({ name: "description_en", title: "Description (English)", type: "string" }),
+        defineField({ name: "description_fa", title: "Description (Farsi)", type: "string" }),
+      ]}],
+    }),
+    defineField({ name: "image", title: "Hero Image", type: "image" }),
+  ],
+});
