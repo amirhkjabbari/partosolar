@@ -103,3 +103,4 @@ export function HeroSection({ title, title2, subtitle, bgImages }: { title?: str
     </section>
   );
 }
+
