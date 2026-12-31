@@ -50,7 +50,7 @@ export default async function HomePage({ params }: Props) {
       <HeroSection title={heroTitle} title2={heroTitle2} subtitle={heroSubtitle} bgImages={heroBg} />
 
       {/* SOLUTIONS — ۴ کارت */}
-      <AnimatedSection direction="up">
+      <div>
         <section className="py-24 px-6 bg-[#071426]">
           <div className="max-w-[1280px] mx-auto">
             <div className="text-center mb-16">
@@ -93,10 +93,10 @@ export default async function HomePage({ params }: Props) {
             </div>
           </div>
         </section>
-      </AnimatedSection>
+      </div>
 
       {/* STATS — آمار فقط اینجا */}
-      <AnimatedSection direction="up">
+      <div>
         <section className="py-20 px-6 bg-gradient-to-b from-[#071426] to-[#0a1628] border-y border-white/5">
           <div className="max-w-[1280px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
             {[
@@ -116,11 +116,11 @@ export default async function HomePage({ params }: Props) {
             ))}
           </div>
         </section>
-      </AnimatedSection>
+      </div>
 
       {/* FEATURED PROJECTS — جدید (از CMS) */}
       {featuredProjects.length > 0 && (
-        <AnimatedSection direction="up">
+        <div>
           <section className="py-24 px-6 bg-[#0a1628]">
             <div className="max-w-[1280px] mx-auto">
               <div className="text-center mb-16">
@@ -189,11 +189,11 @@ export default async function HomePage({ params }: Props) {
               </div>
             </div>
           </section>
-        </AnimatedSection>
+        </div>
       )}
 
       {/* WHY US */}
-      <AnimatedSection direction="up">
+      <div>
         <section className="py-24 px-6 bg-[#071426]">
           <div className="max-w-[1280px] mx-auto">
             <div className="text-center mb-16">
@@ -230,10 +230,10 @@ export default async function HomePage({ params }: Props) {
             </div>
           </div>
         </section>
-      </AnimatedSection>
+      </div>
 
       {/* CTA — با تصویر پس‌زمینه */}
-      <AnimatedSection direction="up">
+      <div>
         <section className="py-24 px-6 relative overflow-hidden">
           {/* تصویر پس‌زمینه */}
           <div className="absolute inset-0">
@@ -271,8 +271,9 @@ export default async function HomePage({ params }: Props) {
             </div>
           </div>
         </section>
-      </AnimatedSection>
+      </div>
     </main>
   );
 }
+
 
