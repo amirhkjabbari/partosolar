@@ -240,3 +240,5 @@ html[dir='rtl'] body {
   .reveal { opacity: 1; transform: none; filter: none; }
   .ken { animation: none; }
 }
+/* Override reveal animation on homepage */
+main .reveal { opacity: 1 !important; transform: none !important; filter: none !important; }
