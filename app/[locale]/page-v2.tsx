@@ -47,7 +47,7 @@ export default async function HomePage({ params }: Props) {
   return (
     <main className="min-h-screen bg-[#0a1628] text-white">
       {/* HERO — بدون آمار (آمار فقط در بخش Stats) */}
-      <HeroSection title={heroTitle} title2={heroTitle2} subtitle={heroSubtitle} bgImages={heroBg} showStats={false} />
+      <HeroSection title={heroTitle} title2={heroTitle2} subtitle={heroSubtitle} bgImages={heroBg} />
 
       {/* SOLUTIONS — ۴ کارت */}
       <AnimatedSection direction="up">
@@ -275,3 +275,4 @@ export default async function HomePage({ params }: Props) {
     </main>
   );
 }
+
