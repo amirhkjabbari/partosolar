@@ -107,7 +107,7 @@ export default async function ContactPage({ params }: Props) {
               {offices.map((office, idx) => (
                 <div key={idx} className="group bg-[#0a1628] rounded-[16px] p-8 border border-white/5 hover:border-[#F4a261]/20 hover:shadow-[0_8px_24px_rgba(0,0,0,.32),0_16px_48px_rgba(0,0,0,.20)] hover:-translate-y-1 transition-all duration-[250ms]">
                   <div className="flex items-center gap-3 mb-6">
-                    <img src={`https://flagcdn.com/w40/${office.flagCode}.png`} alt="" className="w-7 h-5 rounded-sm object-cover" />
+                    <img src={`https://flagcdn.com/w40/${office.flagCode?.toLowerCase() || "ir"}.png`} alt="" className="w-7 h-5 rounded-sm object-cover" />
                     <div>
                       <h3 className="text-[20px] leading-[28px] font-bold">{office.city}</h3>
                       {office.role && <p className="text-[14px] text-[#64748b]">{office.role}</p>}
@@ -178,3 +178,4 @@ export default async function ContactPage({ params }: Props) {
     </main>
   );
 }
+
