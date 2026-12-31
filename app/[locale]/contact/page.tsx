@@ -32,10 +32,8 @@ export default async function ContactPage({ params }: Props) {
   const phone = c?.phone || "+98 912 736 8463";
   const whatsapp = c?.whatsapp || "+98 912 736 8463";
 
-  // ترکیب آرایهٔ جدید + فیلدهای قدیمی
   let offices: any[] = [];
-  
-  // ۱. از آرایهٔ جدید offices
+
   if (c?.offices && Array.isArray(c.offices) && c.offices.length > 0) {
     offices = c.offices.map((o: any) => ({
       city: t(o.city_en, o.city_fa),
@@ -48,15 +46,14 @@ export default async function ContactPage({ params }: Props) {
       lng: o.lng,
     }));
   }
-  
-  // ۲. اضافه کردن office1 و office2 قدیمی (اگر در آرایه نباشند)
+
   const o1City = t(c?.office1_city_en, c?.office1_city_fa);
   const o2City = t(c?.office2_city_en, c?.office2_city_fa);
-  
-  if (o1City && !offices.find(o => o.city === o1City)) {
+
+  if (o1City && !offices.find((o) => o.city === o1City)) {
     offices.push({ city: o1City, role: rtl ? "دفتر مرکزی" : "Head Office", address: t(c?.office1_address_en, c?.office1_address_fa), phone: c?.office1_phone || "", email: c?.office1_email || "", flagCode: "ir" });
   }
-  if (o2City && !offices.find(o => o.city === o2City)) {
+  if (o2City && !offices.find((o) => o.city === o2City)) {
     offices.push({ city: o2City, role: rtl ? "دفتر چین" : "China Office", address: t(c?.office2_address_en, c?.office2_address_fa), phone: c?.office2_phone || "", email: c?.office2_email || "", flagCode: "cn" });
   }
 
@@ -95,7 +92,7 @@ export default async function ContactPage({ params }: Props) {
         </div>
       </section>
 
-      {/* ═══ OFFICES (Combined) ═══ */}
+      {/* ═══ OFFICES (each with its own map) ═══ */}
       {offices.length > 0 && (
         <section className="px-6 pb-24">
           <div className="max-w-[1280px] mx-auto">
@@ -103,7 +100,7 @@ export default async function ContactPage({ params }: Props) {
               <h2 className="text-[28px] leading-[36px] font-bold mb-2">{rtl ? "دفاتر ما" : "Our Offices"}</h2>
               <p className="text-[#64748b] text-[14px]">{rtl ? "حضور فیزیکی در سراسر جهان" : "Physical presence worldwide"}</p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
               {offices.map((office, idx) => (
                 <div key={idx} className="group bg-[#0a1628] rounded-[16px] p-8 border border-white/5 hover:border-[#F4a261]/20 hover:shadow-[0_8px_24px_rgba(0,0,0,.32),0_16px_48px_rgba(0,0,0,.20)] hover:-translate-y-1 transition-all duration-[250ms]">
                   <div className="flex items-center gap-3 mb-6">
@@ -131,32 +128,24 @@ export default async function ContactPage({ params }: Props) {
                       </a>
                     )}
                   </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
-      {/* ═══ MAPS ═══ */}
-      {offices.filter(o => o.lat && o.lng).length > 0 && (
-        <section className="px-6 pb-24">
-          <div className="max-w-[1280px] mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {offices.filter(o => o.lat && o.lng).map((office, idx) => (
-                <div key={idx} className="rounded-[16px] overflow-hidden border border-white/5 shadow-[0_4px_12px_rgba(0,0,0,.28)]">
-                  <div className="bg-[#0a1628] px-5 py-3 border-b border-white/5 text-[14px] font-semibold flex items-center gap-2">
-                    <MapPin className="w-4 h-4 text-[#F4a261]" strokeWidth={1.5} />
-                    {office.city}
-                  </div>
-                  <iframe
-                    src={`https://www.openstreetmap.org/export/embed.html?bbox=${office.lng - 0.05}%2C${office.lat - 0.04}%2C${office.lng + 0.05}%2C${office.lat + 0.04}&layer=mapnik&marker=${office.lat}%2C${office.lng}`}
-                    width="100%"
-                    height="320"
-                    style={{ border: 0 }}
-                    loading="lazy"
-                    title={`Map: ${office.city}`}
-                  />
+                  {/* نقشه داخل کارت */}
+                  {office.lat && office.lng && (
+                    <div className="mt-6 rounded-[12px] overflow-hidden border border-white/5">
+                      <div className="bg-[#071426] px-4 py-2.5 text-[12px] text-[#64748b] flex items-center gap-2 border-b border-white/5">
+                        <MapPin className="w-3.5 h-3.5 text-[#F4a261]" strokeWidth={1.5} />
+                        {rtl ? "نقشه موقعیت دفتر" : "Office Location"}
+                      </div>
+                      <iframe
+                        src={`https://www.openstreetmap.org/export/embed.html?bbox=${(office.lng - 0.05).toFixed(4)}%2C${(office.lat - 0.04).toFixed(4)}%2C${(office.lng + 0.05).toFixed(4)}%2C${(office.lat + 0.04).toFixed(4)}&layer=mapnik&marker=${office.lat}%2C${office.lng}`}
+                        width="100%"
+                        height="240"
+                        style={{ border: 0, display: "block" }}
+                        loading="lazy"
+                        title={`Map: ${office.city}`}
+                      />
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
@@ -178,4 +167,3 @@ export default async function ContactPage({ params }: Props) {
     </main>
   );
 }
-
