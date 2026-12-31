@@ -14,6 +14,30 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+// نقشهٔ خودکار مختصات شهرها (اگر کاربر lat/lng وارد نکرد)
+const CITY_COORDS: Record<string, { lat: number; lng: number }> = {
+  "تهران": { lat: 35.6892, lng: 51.389 }, "tehran": { lat: 35.6892, lng: 51.389 },
+  "قزوین": { lat: 36.2688, lng: 50.0041 }, "qazvin": { lat: 36.2688, lng: 50.0041 },
+  "یی‌وو": { lat: 29.3069, lng: 120.0731 }, "yi wu": { lat: 29.3069, lng: 120.0731 }, "yiwu": { lat: 29.3069, lng: 120.0731 },
+  "شانگهای": { lat: 31.2304, lng: 121.4737 }, "shanghai": { lat: 31.2304, lng: 121.4737 },
+  "مشهد": { lat: 36.2605, lng: 59.6168 }, "mashhad": { lat: 36.2605, lng: 59.6168 },
+  "اصفهان": { lat: 32.6546, lng: 51.668 }, "isfahan": { lat: 32.6546, lng: 51.668 },
+  "تبریز": { lat: 38.0962, lng: 46.2738 }, "tabriz": { lat: 38.0962, lng: 46.2738 },
+  "کرج": { lat: 35.8327, lng: 50.9915 }, "karaj": { lat: 35.8327, lng: 50.9915 },
+  "شیراز": { lat: 29.5918, lng: 52.5837 }, "shiraz": { lat: 29.5918, lng: 52.5837 },
+  "دبی": { lat: 25.2048, lng: 55.2708 }, "dubai": { lat: 25.2048, lng: 55.2708 },
+  "استانبول": { lat: 41.0082, lng: 28.9784 }, "istanbul": { lat: 41.0082, lng: 28.9784 },
+  "پکن": { lat: 39.9042, lng: 116.4074 }, "beijing": { lat: 39.9042, lng: 116.4074 },
+  "گوانگجو": { lat: 23.1291, lng: 113.2644 }, "guangzhou": { lat: 23.1291, lng: 113.2644 },
+  "شنژن": { lat: 22.5431, lng: 114.0579 }, "shenzhen": { lat: 22.5431, lng: 114.0579 },
+};
+
+function resolveCoords(city: string, lat?: number, lng?: number) {
+  if (lat && lng) return { lat, lng };
+  const key = (city || "").trim().toLowerCase();
+  return CITY_COORDS[key] || CITY_COORDS[city] || null;
+}
+
 export default async function ContactPage({ params }: Props) {
   const lang = params.locale === "fa" ? "fa" : "en";
   const rtl = lang === "fa";
@@ -35,26 +59,32 @@ export default async function ContactPage({ params }: Props) {
   let offices: any[] = [];
 
   if (c?.offices && Array.isArray(c.offices) && c.offices.length > 0) {
-    offices = c.offices.map((o: any) => ({
-      city: t(o.city_en, o.city_fa),
-      role: t(o.role_en, o.role_fa),
-      address: t(o.address_en, o.address_fa),
-      phone: o.phone || "",
-      email: o.email || "",
-      flagCode: o.flag_code || "ir",
-      lat: o.lat,
-      lng: o.lng,
-    }));
+    offices = c.offices.map((o: any) => {
+      const city = t(o.city_en, o.city_fa);
+      const coords = resolveCoords(city, o.lat, o.lng);
+      return {
+        city,
+        role: t(o.role_en, o.role_fa),
+        address: t(o.address_en, o.address_fa),
+        phone: o.phone || "",
+        email: o.email || "",
+        flagCode: o.flag_code || "ir",
+        lat: coords?.lat,
+        lng: coords?.lng,
+      };
+    });
   }
 
   const o1City = t(c?.office1_city_en, c?.office1_city_fa);
   const o2City = t(c?.office2_city_en, c?.office2_city_fa);
 
   if (o1City && !offices.find((o) => o.city === o1City)) {
-    offices.push({ city: o1City, role: rtl ? "دفتر مرکزی" : "Head Office", address: t(c?.office1_address_en, c?.office1_address_fa), phone: c?.office1_phone || "", email: c?.office1_email || "", flagCode: "ir" });
+    const coords = resolveCoords(o1City);
+    offices.push({ city: o1City, role: rtl ? "دفتر مرکزی" : "Head Office", address: t(c?.office1_address_en, c?.office1_address_fa), phone: c?.office1_phone || "", email: c?.office1_email || "", flagCode: "ir", lat: coords?.lat, lng: coords?.lng });
   }
   if (o2City && !offices.find((o) => o.city === o2City)) {
-    offices.push({ city: o2City, role: rtl ? "دفتر چین" : "China Office", address: t(c?.office2_address_en, c?.office2_address_fa), phone: c?.office2_phone || "", email: c?.office2_email || "", flagCode: "cn" });
+    const coords = resolveCoords(o2City);
+    offices.push({ city: o2City, role: rtl ? "دفتر چین" : "China Office", address: t(c?.office2_address_en, c?.office2_address_fa), phone: c?.office2_phone || "", email: c?.office2_email || "", flagCode: "cn", lat: coords?.lat, lng: coords?.lng });
   }
 
   return (
