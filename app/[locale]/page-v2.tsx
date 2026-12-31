@@ -6,7 +6,7 @@ import type { Locale } from '@/lib/i18n/config';
 import { HeroSection } from '@/components/hero/HeroSection';
 import { AnimatedSection } from '@/components/ui/AnimatedSection';
 import Link from 'next/link';
-import { ArrowRight, Zap, Cpu, Battery, Shield, Globe, Award } from 'lucide-react';
+import { ArrowRight, Zap, Cpu, Battery, Shield, Globe, Award, Sun, Wind, Leaf } from 'lucide-react';
 import { getProducts, getProjects } from '@/lib/data/cms';
 import type { Metadata } from 'next';
 
@@ -17,7 +17,7 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: 'PARTOSOLAR — POWERING TOMORROW',
-    description: 'International solar energy technology and EPC company.',
+    description: 'International renewable energy technology and EPC company.',
   };
 }
 
@@ -42,159 +42,147 @@ export default async function HomePage({ params }: Props) {
   const locale = params.locale as Locale;
 
   return (
-    <div>
+    <main className="min-h-screen bg-[#0a1628] text-white">
+      {/* HERO — Tier 1: Highest visual weight */}
       <HeroSection title={heroTitle} title2={heroTitle2} subtitle={heroSubtitle} bgImages={heroBg} />
 
-      {/* Products Highlights */}
+      {/* SOLUTIONS — Tier 2 */}
       <AnimatedSection direction="up">
-        <section style={{ background: '#071426', padding: '100px 24px' }}>
-          <div className="max-w-7xl mx-auto">
+        <section className="py-24 px-6 bg-[#071426]">
+          <div className="max-w-[1280px] mx-auto">
             <div className="text-center mb-16">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                {lang === 'fa' ? 'راهکارهای ما' : 'Our Solutions'}
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#F4a261]/30 text-[#F4a261] text-sm mb-6">
+                <Leaf className="w-4 h-4" />
+                {lang === 'fa' ? 'راهکارهای انرژی پاک' : 'Clean Energy Solutions'}
+              </div>
+              <h2 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight">
+                {lang === 'fa' ? 'تجهیزات Tier-1 برای هر مقیاس' : 'Tier-1 Equipment for Every Scale'}
               </h2>
-              <p className="text-gray-400 max-w-2xl mx-auto">
+              <p className="text-gray-400 text-lg max-w-2xl mx-auto leading-relaxed">
                 {lang === 'fa' 
-                  ? 'تجهیزات خورشیدی Tier-1 و سیستم‌های انرژی یکپارچه برای کاربردهای مقیاس بزرگ، تجاری و صنعتی.'
-                  : 'Tier-1 solar equipment and integrated energy systems for large-scale, commercial, and industrial applications.'}
+                  ? 'از پنل خورشیدی تا توربین بادی و سیستم‌های ذخیره‌سازی — همه از کارخانه‌های معتبر جهانی.'
+                  : 'From solar panels to wind turbines and storage systems — all from certified global manufacturers.'}
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div className="bg-[#0a1628] rounded-xl p-8 border border-white/5 hover:border-[#F4a261]/30 transition">
-                <div className="w-12 h-12 bg-[#F4a261]/10 rounded-lg flex items-center justify-center mb-6">
-                  <Zap className="w-6 h-6 text-[#F4a261]" />
-                </div>
-                <h3 className="text-xl font-bold text-white mb-3">
-                  {lang === 'fa' ? 'پنل خورشیدی' : 'Solar Panels'}
-                </h3>
-                <p className="text-gray-400 text-sm">
-                  {lang === 'fa' 
-                    ? 'ماژول‌های Tier-1 monocristalline، TOPCon و دوطرفه.'
-                    : 'Tier-1 monocrystalline, TOPCon, and bifacial modules.'}
-                </p>
-              </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[
+                { icon: Sun, titleFa: 'انرژی خورشیدی', titleEn: 'Solar Energy', descFa: 'پنل‌های Monocrystalline، TOPCon و Bifacial با گارانتی ۲۵ ساله.', descEn: 'Monocrystalline, TOPCon and Bifacial panels with 25-year warranty.' },
+                { icon: Wind, titleFa: 'انرژی بادی', titleEn: 'Wind Energy', descFa: 'توربین‌های افقی و عمودی از ۱۰ کیلووات تا چند مگاوات.', descEn: 'Horizontal and vertical turbines from 10kW to multi-MW.' },
+                { icon: Battery, titleFa: 'ذخیره‌سازی', titleEn: 'Energy Storage', descFa: 'سیستم‌های BESS کانتینری با باتری LiFePO4.', descEn: 'Containerized BESS with LiFePO4 batteries.' },
+              ].map((item, idx) => {
+                const Icon = item.icon;
+                return (
+                  <div key={idx} className="group bg-[#0a1628] rounded-2xl p-8 border border-white/5 hover:border-[#F4a261]/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-15px_rgba(244,162,97,0.3)]">
+                    <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-[#F4a261]/20 to-[#F4a261]/5 flex items-center justify-center mb-6 group-hover:from-[#F4a261]/30 group-hover:to-[#F4a261]/10 transition-all duration-300">
+                      <Icon className="w-7 h-7 text-[#F4a261]" strokeWidth={1.5} />
+                    </div>
+                    <h3 className="text-xl font-bold mb-3 group-hover:text-[#F4a261] transition-colors duration-300">
+                      {lang === 'fa' ? item.titleFa : item.titleEn}
+                    </h3>
+                    <p className="text-gray-400 leading-relaxed text-sm">
+                      {lang === 'fa' ? item.descFa : item.descEn}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      </AnimatedSection>
 
-              <div className="bg-[#0a1628] rounded-xl p-8 border border-white/5 hover:border-[#F4a261]/30 transition">
-                <div className="w-12 h-12 bg-[#F4a261]/10 rounded-lg flex items-center justify-center mb-6">
-                  <Cpu className="w-6 h-6 text-[#F4a261]" />
+      {/* STATS — Tier 2 */}
+      <AnimatedSection direction="up">
+        <section className="py-20 px-6 bg-gradient-to-b from-[#071426] to-[#0a1628] border-y border-white/5">
+          <div className="max-w-[1280px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
+            {[
+              { value: '+20', labelFa: 'سال تجربه', labelEn: 'Years Experience' },
+              { value: '+15', labelFa: 'کشور', labelEn: 'Countries' },
+              { value: '+40', labelFa: 'پروژه', labelEn: 'Projects' },
+              { value: '+500', labelFa: 'مگاوات', labelEn: 'MW Delivered' },
+            ].map((stat, idx) => (
+              <div key={idx} className="text-center group">
+                <div className="text-5xl md:text-6xl font-bold text-[#F4a261] mb-2 group-hover:scale-110 transition-transform duration-300">
+                  {stat.value}
                 </div>
-                <h3 className="text-xl font-bold text-white mb-3">
-                  {lang === 'fa' ? 'اینورتر' : 'Inverters'}
-                </h3>
-                <p className="text-gray-400 text-sm">
-                  {lang === 'fa' 
-                    ? 'راهکارهای String، مرکزی و هیبریدی.'
-                    : 'String, central, and hybrid inverter solutions.'}
-                </p>
+                <div className="text-gray-400 text-sm uppercase tracking-wider">
+                  {lang === 'fa' ? stat.labelFa : stat.labelEn}
+                </div>
               </div>
+            ))}
+          </div>
+        </section>
+      </AnimatedSection>
 
-              <div className="bg-[#0a1628] rounded-xl p-8 border border-white/5 hover:border-[#F4a261]/30 transition">
-                <div className="w-12 h-12 bg-[#F4a261]/10 rounded-lg flex items-center justify-center mb-6">
-                  <Battery className="w-6 h-6 text-[#F4a261]" />
-                </div>
-                <h3 className="text-xl font-bold text-white mb-3">
-                  {lang === 'fa' ? 'ذخیره‌سازی باتری' : 'Battery Storage'}
-                </h3>
-                <p className="text-gray-400 text-sm">
-                  {lang === 'fa' 
-                    ? 'رک‌های LiFePO4 و BESS کانتینری.'
-                    : 'LiFePO4 racks and containerized BESS.'}
-                </p>
-              </div>
+      {/* WHY US — Tier 3 */}
+      <AnimatedSection direction="up">
+        <section className="py-24 px-6 bg-[#0a1628]">
+          <div className="max-w-[1280px] mx-auto">
+            <div className="text-center mb-16">
+              <h2 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight">
+                {lang === 'fa' ? 'چرا پارتوسولار؟' : 'Why PartoSolar?'}
+              </h2>
+              <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+                {lang === 'fa' 
+                  ? 'پنج دلیل که توسعه‌دهندگان ما را انتخاب می‌کنند.'
+                  : 'Five reasons developers choose us.'}
+              </p>
             </div>
 
-            <div className="text-center mt-12">
-              <Link href={`/${locale}/products`} className="inline-flex items-center gap-2 px-8 py-4 bg-[#F4a261] text-[#0a1628] rounded-lg font-bold hover:bg-[#e09150] transition">
-                {lang === 'fa' ? 'مشاهده جزئیات' : 'View Details'}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[
+                { icon: Award, titleFa: '۵۰۰+ مگاوات تحویل‌شده', titleEn: '500+ MW Delivered', descFa: 'در ۱۵+ کشور — تجربهٔ واقعی، نه فقط روی کاغذ.', descEn: 'Across 15+ countries — real experience, not just on paper.' },
+                { icon: Globe, titleFa: 'دفتر در ایران و چین', titleEn: 'Offices in Iran & China', descFa: 'حضور فیزیکی، نه مجازی. تیم‌هایی که می‌توانید ببینید.', descEn: 'Physical presence, not virtual. Teams you can meet.' },
+                { icon: Shield, titleFa: 'گارانتی بین‌المللی', titleEn: 'International Warranty', descFa: 'فقط برندهای Tier-1 با گارانتی معتبر جهانی.', descEn: 'Only Tier-1 brands with valid global warranties.' },
+                { icon: Zap, titleFa: 'تحویل به‌موقع', titleEn: 'On-Time Delivery', descFa: 'زنجیرهٔ تأمین کنترل‌شده، بدون تأخیر.', descEn: 'Controlled supply chain, no delays.' },
+                { icon: Cpu, titleFa: 'پشتیبانی فنی ۲۴/۷', titleEn: '24/7 Technical Support', descFa: 'تیم مهندسی همیشه در دسترس.', descEn: 'Engineering team always available.' },
+                { icon: ArrowRight, titleFa: 'قیمت رقابتی', titleEn: 'Competitive Pricing', descFa: 'حذف واسطه = قیمت بهتر برای شما.', descEn: 'No middlemen = better pricing for you.' },
+              ].map((item, idx) => {
+                const Icon = item.icon;
+                return (
+                  <div key={idx} className="bg-[#071426] rounded-2xl p-8 border border-white/5 hover:border-[#F4a261]/30 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_32px_-8px_rgba(0,0,0,0.4)]">
+                    <Icon className="w-8 h-8 text-[#F4a261] mb-4" strokeWidth={1.5} />
+                    <h3 className="text-lg font-bold mb-2">{lang === 'fa' ? item.titleFa : item.titleEn}</h3>
+                    <p className="text-gray-400 text-sm leading-relaxed">{lang === 'fa' ? item.descFa : item.descEn}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      </AnimatedSection>
+
+      {/* CTA — Tier 1: Highest conversion weight */}
+      <AnimatedSection direction="up">
+        <section className="py-24 px-6 bg-gradient-to-br from-[#0a1628] via-[#0a2e5a]/20 to-[#0a1628] relative overflow-hidden">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(244,162,97,0.08),transparent_70%)]" />
+          <div className="relative max-w-4xl mx-auto text-center">
+            <h2 className="text-4xl md:text-6xl font-bold mb-6 tracking-tight">
+              {lang === 'fa' ? 'پروژهٔ بعدی شما، با اطمینان' : 'Your Next Project, With Confidence'}
+            </h2>
+            <p className="text-gray-300 text-lg md:text-xl mb-10 max-w-2xl mx-auto leading-relaxed">
+              {lang === 'fa' 
+                ? 'یک جلسهٔ فنی با تیم مهندسی ما ترتیب دهید — بدون تعهد، فقط برای ارزیابی.'
+                : 'Schedule a technical meeting with our engineering team — no commitment, just evaluation.'}
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link
+                href={`/${locale}/contact`}
+                className="inline-flex items-center justify-center gap-2 px-10 py-5 bg-[#F4a261] text-[#0a1628] rounded-xl font-bold text-lg hover:bg-[#e09150] hover:shadow-[0_20px_40px_-10px_rgba(244,162,97,0.5)] hover:-translate-y-0.5 transition-all duration-300"
+              >
+                {lang === 'fa' ? 'درخواست جلسهٔ فنی' : 'Request Technical Meeting'}
                 <ArrowRight className="w-5 h-5" />
+              </Link>
+              <Link
+                href={`/${locale}/products`}
+                className="inline-flex items-center justify-center gap-2 px-10 py-5 bg-white/5 text-white rounded-xl font-bold text-lg border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all duration-300"
+              >
+                {lang === 'fa' ? 'مشاهده محصولات' : 'View Products'}
               </Link>
             </div>
           </div>
         </section>
       </AnimatedSection>
-
-      {/* Stats */}
-      <AnimatedSection direction="up">
-        <section className="py-20 px-6 bg-gradient-to-b from-[#071426] to-[#0a1628]">
-          <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
-            <div className="text-center">
-              <div className="text-4xl md:text-5xl font-bold text-[#F4a261] mb-2">+20</div>
-              <div className="text-gray-400 text-sm">{lang === 'fa' ? 'سال تجربه' : 'Years Experience'}</div>
-            </div>
-            <div className="text-center">
-              <div className="text-4xl md:text-5xl font-bold text-[#F4a261] mb-2">+15</div>
-              <div className="text-gray-400 text-sm">{lang === 'fa' ? 'کشور تحت پوشش' : 'Countries'}</div>
-            </div>
-            <div className="text-center">
-              <div className="text-4xl md:text-5xl font-bold text-[#F4a261] mb-2">+40</div>
-              <div className="text-gray-400 text-sm">{lang === 'fa' ? 'پروژه تکمیل‌شده' : 'Projects Completed'}</div>
-            </div>
-            <div className="text-center">
-              <div className="text-4xl md:text-5xl font-bold text-[#F4a261] mb-2">+500</div>
-              <div className="text-gray-400 text-sm">{lang === 'fa' ? 'مگاوات تحویل‌شده' : 'MW Delivered'}</div>
-            </div>
-          </div>
-        </section>
-      </AnimatedSection>
-
-      {/* Why Choose Us */}
-      <AnimatedSection direction="up">
-        <section className="py-20 px-6 bg-[#0a1628]">
-          <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                {lang === 'fa' ? 'مهندسی انرژی. ساختن آینده.' : 'Engineering Energy. Building the Future.'}
-              </h2>
-              <p className="text-gray-400 max-w-3xl mx-auto">
-                {lang === 'fa' 
-                  ? 'پارتوسولار یک شرکت فناوری‌محور انرژی خورشیدی است که در EPC نیروگاه‌های فتوولتائیک مقیاس بزرگ تخصص دارد.'
-                  : 'PartoSolar is a technology-driven solar energy company specializing in large-scale photovoltaic EPC projects.'}
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div className="bg-[#071426] rounded-xl p-8 border border-white/5">
-                <Award className="w-8 h-8 text-[#F4a261] mb-4" />
-                <h3 className="text-xl font-bold text-white mb-3">Proven Track Record</h3>
-                <p className="text-gray-400 text-sm">500+ MW delivered across 15+ countries.</p>
-              </div>
-
-              <div className="bg-[#071426] rounded-xl p-8 border border-white/5">
-                <Shield className="w-8 h-8 text-[#F4a261] mb-4" />
-                <h3 className="text-xl font-bold text-white mb-3">Quality First</h3>
-                <p className="text-gray-400 text-sm">Tier-1 equipment with full traceability and warranties.</p>
-              </div>
-
-              <div className="bg-[#071426] rounded-xl p-8 border border-white/5">
-                <Globe className="w-8 h-8 text-[#F4a261] mb-4" />
-                <h3 className="text-xl font-bold text-white mb-3">Global Reach</h3>
-                <p className="text-gray-400 text-sm">Operations across Middle East, Asia Pacific, and Europe.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-      </AnimatedSection>
-
-      {/* CTA */}
-      <AnimatedSection direction="up">
-        <section className="py-20 px-6 bg-gradient-to-b from-[#0a1628] to-[#071426]">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">
-              {lang === 'fa' ? 'بیایید چیزی چشمگیر بسازیم' : 'Let\'s Build Something Remarkable'}
-            </h2>
-            <p className="text-gray-400 mb-10 max-w-2xl mx-auto">
-              {lang === 'fa' 
-                ? 'چه در حال برنامه‌ریزی برای یک نیروگاه خورشیدی مقیاس بزرگ باشید و چه به پشتیبانی تأمین نیاز دارید، تیم مهندسی ما آماده کمک است.'
-                : 'Whether planning a large-scale solar farm or need supply support, our engineering team is ready to help.'}
-            </p>
-            <Link href={`/${locale}/contact`} className="inline-flex items-center gap-2 px-10 py-5 bg-[#F4a261] text-[#0a1628] rounded-lg font-bold text-lg hover:bg-[#e09150] transition">
-              {lang === 'fa' ? 'شروع پروژه شما' : 'Start Your Project'}
-              <ArrowRight className="w-5 h-5" />
-            </Link>
-          </div>
-        </section>
-      </AnimatedSection>
-    </div>
+    </main>
   );
 }
