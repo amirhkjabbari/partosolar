@@ -1,7 +1,7 @@
 ﻿import Link from "next/link";
-import { Mail, Phone, MessageCircle, MapPin, Clock, Building2, Globe, Send, ArrowRight } from "lucide-react";
+import { Mail, Phone, MessageCircle, MapPin, Clock, Send, ArrowRight } from "lucide-react";
 import ContactForm from "@/components/contact/ContactForm";
-import { getContactData } from "@/lib/data/cms";
+import { client } from "@/lib/sanity";
 import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
@@ -11,23 +11,45 @@ interface Props { params: { locale: string }; }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: params.locale === "fa" ? "تماس با ما | پارتوسولار" : "Contact Us | PartoSolar",
-    description: "Get in touch with PartoSolar for solar, wind, and hybrid energy projects.",
   };
 }
 
 export default async function ContactPage({ params }: Props) {
   const lang = params.locale === "fa" ? "fa" : "en";
   const rtl = lang === "fa";
-  const data = await getContactData();
 
-  const t = (obj?: { en: string; fa: string }) => rtl ? (obj?.fa || obj?.en || "") : (obj?.en || obj?.fa || "");
+  let c: any = null;
+  try {
+    c = await client.fetch(`*[_type == "contact"][0]`);
+  } catch (e) {}
 
-  const heroTitle = t(data.heroTitle);
-  const heroSubtitle = t(data.heroSubtitle);
+  const t = (en?: string, fa?: string) => rtl ? (fa || en || "") : (en || fa || "");
 
-  const infoIconMap: Record<string, any> = {
-    Mail, Phone, MessageCircle, MapPin, Globe, Building2, Clock, Send,
-  };
+  const heroTitle = t(c?.hero_title_en, c?.hero_title_fa) || (rtl ? "تماس با ما" : "Contact Us");
+  const heroSubtitle = t(c?.hero_subtitle_en, c?.hero_subtitle_fa);
+
+  const email = c?.email || "Technical@partosolar.com";
+  const phone = c?.phone || "+98 912 736 8463";
+  const whatsapp = c?.whatsapp || "+98 912 736 8463";
+
+  const offices = [
+    {
+      city: t(c?.office1_city_en, c?.office1_city_fa),
+      address: t(c?.office1_address_en, c?.office1_address_fa),
+      phone: c?.office1_phone || "",
+      email: c?.office1_email || "",
+      flag: "🇮🇷",
+      role: rtl ? "دفتر مرکزی" : "Head Office",
+    },
+    {
+      city: t(c?.office2_city_en, c?.office2_city_fa),
+      address: t(c?.office2_address_en, c?.office2_address_fa),
+      phone: c?.office2_phone || "",
+      email: c?.office2_email || "",
+      flag: "🇨🇳",
+      role: rtl ? "دفتر چین" : "China Office",
+    },
+  ].filter((o) => o.city);
 
   return (
     <main className="min-h-screen bg-[#071426] text-white" dir={rtl ? "rtl" : "ltr"}>
@@ -39,7 +61,7 @@ export default async function ContactPage({ params }: Props) {
             {rtl ? "ارتباط مستقیم" : "Direct Contact"}
           </div>
           <h1 className="text-[40px] leading-[48px] font-extrabold mb-4 tracking-tight">
-            {heroTitle || (rtl ? "بیایید صحبت کنیم" : "Let's Talk")}
+            {heroTitle}
           </h1>
           {heroSubtitle && (
             <p className="text-[#94a3b8] text-[16px] leading-[26px] max-w-[600px] mx-auto">
@@ -55,60 +77,35 @@ export default async function ContactPage({ params }: Props) {
 
           {/* LEFT: Contact Info — 5 cols */}
           <div className="lg:col-span-5 space-y-4">
-            {data.contactInfo.length > 0 ? (
-              data.contactInfo.map((item, idx) => {
-                const Icon = infoIconMap[item.icon] || Mail;
-                return (
-                  <a
-                    key={idx}
-                    href={item.href || "#"}
-                    target={item.href?.startsWith("http") ? "_blank" : undefined}
-                    rel="noopener"
-                    className="group flex items-center gap-4 p-6 bg-[#0a1628] rounded-[16px] border border-white/5 hover:border-[#F4a261]/30 hover:shadow-[0_4px_12px_rgba(0,0,0,.28),0_8px_24px_rgba(0,0,0,.18)] hover:-translate-y-0.5 transition-all duration-[250ms] ease-[cubic-bezier(0.2,0.8,0.2,1)]"
-                  >
-                    <div className="w-12 h-12 rounded-[10px] bg-[#F4a261]/10 flex items-center justify-center shrink-0 group-hover:bg-[#F4a261]/20 transition-colors duration-150">
-                      <Icon className="w-5 h-5 text-[#F4a261]" strokeWidth={1.5} />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-[14px] leading-[22px] text-[#64748b] mb-0.5">{t(item.label)}</div>
-                      <div className="text-[16px] leading-[26px] font-semibold text-white truncate" dir="ltr">
-                        {t(item.value)}
-                      </div>
-                    </div>
-                  </a>
-                );
-              })
-            ) : (
-              <>
-                <a href="mailto:Technical@partosolar.com" className="flex items-center gap-4 p-6 bg-[#0a1628] rounded-[16px] border border-white/5 hover:border-[#F4a261]/30 transition-all duration-250">
-                  <div className="w-12 h-12 rounded-[10px] bg-[#F4a261]/10 flex items-center justify-center">
-                    <Mail className="w-5 h-5 text-[#F4a261]" strokeWidth={1.5} />
-                  </div>
-                  <div>
-                    <div className="text-[14px] text-[#64748b]">{rtl ? "ایمیل" : "Email"}</div>
-                    <div className="text-[16px] font-semibold" dir="ltr">Technical@partosolar.com</div>
-                  </div>
-                </a>
-                <a href="tel:+989127368463" className="flex items-center gap-4 p-6 bg-[#0a1628] rounded-[16px] border border-white/5 hover:border-[#F4a261]/30 transition-all duration-250">
-                  <div className="w-12 h-12 rounded-[10px] bg-[#F4a261]/10 flex items-center justify-center">
-                    <Phone className="w-5 h-5 text-[#F4a261]" strokeWidth={1.5} />
-                  </div>
-                  <div>
-                    <div className="text-[14px] text-[#64748b]">{rtl ? "تلفن" : "Phone"}</div>
-                    <div className="text-[16px] font-semibold" dir="ltr">+98 912 736 8463</div>
-                  </div>
-                </a>
-                <a href="https://wa.me/989127368463" target="_blank" rel="noopener" className="flex items-center gap-4 p-6 bg-[#0a1628] rounded-[16px] border border-white/5 hover:border-[#F4a261]/30 transition-all duration-250">
-                  <div className="w-12 h-12 rounded-[10px] bg-[#F4a261]/10 flex items-center justify-center">
-                    <MessageCircle className="w-5 h-5 text-[#F4a261]" strokeWidth={1.5} />
-                  </div>
-                  <div>
-                    <div className="text-[14px] text-[#64748b]">WhatsApp</div>
-                    <div className="text-[16px] font-semibold" dir="ltr">+98 912 736 8463</div>
-                  </div>
-                </a>
-              </>
-            )}
+            <a href={`mailto:${email}`} className="group flex items-center gap-4 p-6 bg-[#0a1628] rounded-[16px] border border-white/5 hover:border-[#F4a261]/30 hover:shadow-[0_4px_12px_rgba(0,0,0,.28),0_8px_24px_rgba(0,0,0,.18)] hover:-translate-y-0.5 transition-all duration-[250ms]">
+              <div className="w-12 h-12 rounded-[10px] bg-[#F4a261]/10 flex items-center justify-center shrink-0 group-hover:bg-[#F4a261]/20 transition-colors duration-150">
+                <Mail className="w-5 h-5 text-[#F4a261]" strokeWidth={1.5} />
+              </div>
+              <div className="min-w-0">
+                <div className="text-[14px] leading-[22px] text-[#64748b] mb-0.5">{rtl ? "ایمیل" : "Email"}</div>
+                <div className="text-[16px] leading-[26px] font-semibold text-white truncate" dir="ltr">{email}</div>
+              </div>
+            </a>
+
+            <a href={`tel:${phone.replace(/\s/g, "")}`} className="group flex items-center gap-4 p-6 bg-[#0a1628] rounded-[16px] border border-white/5 hover:border-[#F4a261]/30 hover:shadow-[0_4px_12px_rgba(0,0,0,.28),0_8px_24px_rgba(0,0,0,.18)] hover:-translate-y-0.5 transition-all duration-[250ms]">
+              <div className="w-12 h-12 rounded-[10px] bg-[#F4a261]/10 flex items-center justify-center shrink-0 group-hover:bg-[#F4a261]/20 transition-colors duration-150">
+                <Phone className="w-5 h-5 text-[#F4a261]" strokeWidth={1.5} />
+              </div>
+              <div className="min-w-0">
+                <div className="text-[14px] leading-[22px] text-[#64748b] mb-0.5">{rtl ? "تلفن" : "Phone"}</div>
+                <div className="text-[16px] leading-[26px] font-semibold text-white truncate" dir="ltr">{phone}</div>
+              </div>
+            </a>
+
+            <a href={`https://wa.me/${whatsapp.replace(/[^0-9]/g, "")}`} target="_blank" rel="noopener" className="group flex items-center gap-4 p-6 bg-[#0a1628] rounded-[16px] border border-white/5 hover:border-[#F4a261]/30 hover:shadow-[0_4px_12px_rgba(0,0,0,.28),0_8px_24px_rgba(0,0,0,.18)] hover:-translate-y-0.5 transition-all duration-[250ms]">
+              <div className="w-12 h-12 rounded-[10px] bg-[#F4a261]/10 flex items-center justify-center shrink-0 group-hover:bg-[#F4a261]/20 transition-colors duration-150">
+                <MessageCircle className="w-5 h-5 text-[#F4a261]" strokeWidth={1.5} />
+              </div>
+              <div className="min-w-0">
+                <div className="text-[14px] leading-[22px] text-[#64748b] mb-0.5">WhatsApp</div>
+                <div className="text-[16px] leading-[26px] font-semibold text-white truncate" dir="ltr">{whatsapp}</div>
+              </div>
+            </a>
           </div>
 
           {/* RIGHT: Form — 7 cols */}
@@ -119,7 +116,7 @@ export default async function ContactPage({ params }: Props) {
       </section>
 
       {/* ═══ OFFICES ═══ */}
-      {data.offices.length > 0 && (
+      {offices.length > 0 && (
         <section className="px-6 pb-24">
           <div className="max-w-[1280px] mx-auto">
             <div className="text-center mb-12">
@@ -132,29 +129,29 @@ export default async function ContactPage({ params }: Props) {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {data.offices.map((office, idx) => (
+              {offices.map((office, idx) => (
                 <div
                   key={idx}
-                  className="group bg-[#0a1628] rounded-[16px] p-8 border border-white/5 hover:border-[#F4a261]/20 hover:shadow-[0_8px_24px_rgba(0,0,0,.32),0_16px_48px_rgba(0,0,0,.20)] hover:-translate-y-1 transition-all duration-[250ms] ease-[cubic-bezier(0.2,0.8,0.2,1)]"
+                  className="group bg-[#0a1628] rounded-[16px] p-8 border border-white/5 hover:border-[#F4a261]/20 hover:shadow-[0_8px_24px_rgba(0,0,0,.32),0_16px_48px_rgba(0,0,0,.20)] hover:-translate-y-1 transition-all duration-[250ms]"
                 >
                   <div className="flex items-center gap-3 mb-6">
                     <span className="text-2xl">{office.flag}</span>
                     <div>
                       <h3 className="text-[20px] leading-[28px] font-bold">
-                        {rtl ? office.city_fa : office.city_en}
+                        {office.city}
                       </h3>
                       <p className="text-[14px] text-[#64748b]">
-                        {rtl ? office.role_fa : office.role_en}
+                        {office.role}
                       </p>
                     </div>
                   </div>
 
                   <div className="space-y-3">
-                    {office.address_en && (
+                    {office.address && (
                       <div className="flex items-start gap-3">
                         <MapPin className="w-4 h-4 text-[#F4a261] mt-0.5 shrink-0" strokeWidth={1.5} />
                         <span className="text-[14px] text-[#94a3b8] leading-[22px]">
-                          {rtl ? office.address_fa : office.address_en}
+                          {office.address}
                         </span>
                       </div>
                     )}
@@ -164,23 +161,11 @@ export default async function ContactPage({ params }: Props) {
                         {office.phone}
                       </a>
                     )}
-                    {office.whatsapp && (
-                      <a href={`https://wa.me/${office.whatsapp.replace(/[^0-9]/g, "")}`} target="_blank" rel="noopener" className="flex items-center gap-3 text-[14px] text-[#94a3b8] hover:text-[#F4a261] transition-colors duration-150" dir="ltr">
-                        <MessageCircle className="w-4 h-4 text-[#F4a261] shrink-0" strokeWidth={1.5} />
-                        WhatsApp
-                      </a>
-                    )}
                     {office.email && (
                       <a href={`mailto:${office.email}`} className="flex items-center gap-3 text-[14px] text-[#94a3b8] hover:text-[#F4a261] transition-colors duration-150" dir="ltr">
                         <Mail className="w-4 h-4 text-[#F4a261] shrink-0" strokeWidth={1.5} />
                         {office.email}
                       </a>
-                    )}
-                    {office.working_hours && (
-                      <div className="flex items-center gap-3 text-[14px] text-[#64748b]">
-                        <Clock className="w-4 h-4 text-[#F4a261] shrink-0" strokeWidth={1.5} />
-                        {office.working_hours}
-                      </div>
                     )}
                   </div>
                 </div>
@@ -215,14 +200,9 @@ export default async function ContactPage({ params }: Props) {
             {rtl ? "آماده شروع هستید؟" : "Ready to Start?"}
           </h2>
           <p className="text-[#94a3b8] text-[16px] leading-[26px] mb-8">
-            {rtl
-              ? "یک جلسهٔ فنی ۳۰ دقیقه‌ای رزرو کنید. بدون تعهد."
-              : "Book a 30-minute technical call. No commitment."}
+            {rtl ? "یک جلسهٔ فنی ۳۰ دقیقه‌ای رزرو کنید. بدون تعهد." : "Book a 30-minute technical call. No commitment."}
           </p>
-          <Link
-            href={`/${params.locale}`}
-            className="inline-flex items-center gap-2 px-8 py-4 bg-[#F4a261] text-[#0a1628] rounded-[10px] font-bold hover:bg-[#e09150] hover:shadow-[0_12px_32px_-8px_rgba(244,162,97,0.4)] hover:-translate-y-0.5 transition-all duration-150"
-          >
+          <Link href={`/${params.locale}`} className="inline-flex items-center gap-2 px-8 py-4 bg-[#F4a261] text-[#0a1628] rounded-[10px] font-bold hover:bg-[#e09150] hover:shadow-[0_12px_32px_-8px_rgba(244,162,97,0.4)] hover:-translate-y-0.5 transition-all duration-150">
             {rtl ? "بازگشت به صفحه اصلی" : "Back to Home"}
             <ArrowRight className="w-5 h-5" />
           </Link>
