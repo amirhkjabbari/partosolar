@@ -78,20 +78,6 @@ export function HeroSection({ title, title2, subtitle, bgImages }: { title?: str
           </Link>
         </div>
 
-        {/* Stats */}
-        <div className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto animate-fade-in-up delay-1000">
-          {[
-            { v: '500+', l: 'MW Delivered' },
-            { v: '40+', l: 'Projects' },
-            { v: '15+', l: 'Countries' },
-            { v: '20+', l: 'Years' },
-          ].map((s, i) => (
-            <div key={i} className="text-center">
-              <div className="text-3xl md:text-4xl font-black text-gradient-blue">{s.v}</div>
-              <div className="text-xs uppercase tracking-widest text-[#DCE5EF]/50 mt-1">{s.l}</div>
-            </div>
-          ))}
-        </div>
       </div>
 
       {/* Scroll cue */}
