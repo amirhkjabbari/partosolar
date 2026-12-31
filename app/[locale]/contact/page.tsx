@@ -135,7 +135,7 @@ export default async function ContactPage({ params }: Props) {
                   className="group bg-[#0a1628] rounded-[16px] p-8 border border-white/5 hover:border-[#F4a261]/20 hover:shadow-[0_8px_24px_rgba(0,0,0,.32),0_16px_48px_rgba(0,0,0,.20)] hover:-translate-y-1 transition-all duration-[250ms]"
                 >
                   <div className="flex items-center gap-3 mb-6">
-                    <span className="text-2xl">{office.flag}</span>
+                    <img src={"https://flagcdn.com/w40/" + (idx === 0 ? "ir" : "cn") + ".png"} alt="" className="w-7 h-5 rounded-sm object-cover" />
                     <div>
                       <h3 className="text-[20px] leading-[28px] font-bold">
                         {office.city}
@@ -211,3 +211,4 @@ export default async function ContactPage({ params }: Props) {
     </main>
   );
 }
+
