@@ -98,6 +98,28 @@ export const contact = defineType({
     defineField({ name: "office2_address_fa", title: "Office 2 Address (Farsi)", type: "string" }),
     defineField({ name: "office2_phone", title: "Office 2 Phone", type: "string" }),
     defineField({ name: "office2_email", title: "Office 2 Email", type: "string" }),
+        defineField({
+      name: "offices",
+      title: "Offices (Dynamic)",
+      type: "array",
+      description: "Add unlimited offices. Each office has city, address, phone, email, flag code, and map coordinates.",
+      of: [{
+        type: "object",
+        fields: [
+          defineField({ name: "city_en", title: "City (English)", type: "string" }),
+          defineField({ name: "city_fa", title: "City (Farsi)", type: "string" }),
+          defineField({ name: "role_en", title: "Role (English)", type: "string" }),
+          defineField({ name: "role_fa", title: "Role (Farsi)", type: "string" }),
+          defineField({ name: "address_en", title: "Address (English)", type: "string" }),
+          defineField({ name: "address_fa", title: "Address (Farsi)", type: "string" }),
+          defineField({ name: "phone", title: "Phone", type: "string" }),
+          defineField({ name: "email", title: "Email", type: "string" }),
+          defineField({ name: "flag_code", title: "Flag Code (e.g., ir, cn, de)", type: "string" }),
+          defineField({ name: "lat", title: "Latitude (for map)", type: "number" }),
+          defineField({ name: "lng", title: "Longitude (for map)", type: "number" }),
+        ],
+      }],
+    }),
     defineField({ name: "footer_tagline_en", title: "Footer Tagline (English)", type: "string" }),
     defineField({ name: "footer_tagline_fa", title: "Footer Tagline (Farsi)", type: "string" }),
     defineField({ name: "footer_email", title: "Footer Email", type: "string" }),
@@ -185,3 +207,4 @@ export const hero = defineType({
     defineField({ name: "land_steps", title: "Land Steps", type: "array", of: [{ type: "string" }] }),
   ],
 });
+
