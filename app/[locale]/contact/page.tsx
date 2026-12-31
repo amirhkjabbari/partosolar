@@ -14,7 +14,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-// نقشهٔ خودکار مختصات شهرها (اگر کاربر lat/lng وارد نکرد)
 const CITY_COORDS: Record<string, { lat: number; lng: number }> = {
   "تهران": { lat: 35.6892, lng: 51.389 }, "tehran": { lat: 35.6892, lng: 51.389 },
   "قزوین": { lat: 36.2688, lng: 50.0041 }, "qazvin": { lat: 36.2688, lng: 50.0041 },
@@ -35,7 +34,15 @@ const CITY_COORDS: Record<string, { lat: number; lng: number }> = {
 function resolveCoords(city: string, lat?: number, lng?: number) {
   if (lat && lng) return { lat, lng };
   const key = (city || "").trim().toLowerCase();
-  return CITY_COORDS[key] || CITY_COORDS[city] || null;
+  // Exact match
+  if (CITY_COORDS[key]) return CITY_COORDS[key];
+  // Substring match
+  for (const [name, coords] of Object.entries(CITY_COORDS)) {
+    if (key.includes(name.toLowerCase()) || name.toLowerCase().includes(key)) {
+      return coords;
+    }
+  }
+  return null;
 }
 
 export default async function ContactPage({ params }: Props) {
@@ -89,7 +96,6 @@ export default async function ContactPage({ params }: Props) {
 
   return (
     <main className="min-h-screen bg-[#071426] text-white" dir={rtl ? "rtl" : "ltr"}>
-      {/* ═══ HERO ═══ */}
       <section className="pt-32 pb-16 px-6 text-center">
         <div className="max-w-[800px] mx-auto">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#F4a261]/30 text-[#F4a261] text-sm mb-8">
@@ -101,7 +107,6 @@ export default async function ContactPage({ params }: Props) {
         </div>
       </section>
 
-      {/* ═══ MAIN GRID: INFO + FORM ═══ */}
       <section className="px-6 pb-24">
         <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-5 space-y-4">
@@ -122,7 +127,6 @@ export default async function ContactPage({ params }: Props) {
         </div>
       </section>
 
-      {/* ═══ OFFICES (each with its own map) ═══ */}
       {offices.length > 0 && (
         <section className="px-6 pb-24">
           <div className="max-w-[1280px] mx-auto">
@@ -159,7 +163,6 @@ export default async function ContactPage({ params }: Props) {
                     )}
                   </div>
 
-                  {/* نقشه داخل کارت */}
                   {office.lat && office.lng && (
                     <div className="mt-6 rounded-[12px] overflow-hidden border border-white/5">
                       <div className="bg-[#071426] px-4 py-2.5 text-[12px] text-[#64748b] flex items-center gap-2 border-b border-white/5">
@@ -183,7 +186,6 @@ export default async function ContactPage({ params }: Props) {
         </section>
       )}
 
-      {/* ═══ BOTTOM CTA ═══ */}
       <section className="px-6 pb-24">
         <div className="max-w-[800px] mx-auto text-center bg-[#0a1628] rounded-[16px] p-12 border border-white/5">
           <h2 className="text-[28px] leading-[36px] font-bold mb-4">{rtl ? "آماده شروع هستید؟" : "Ready to Start?"}</h2>
@@ -197,4 +199,3 @@ export default async function ContactPage({ params }: Props) {
     </main>
   );
 }
-
