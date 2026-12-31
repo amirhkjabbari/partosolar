@@ -32,8 +32,10 @@ export default async function ContactPage({ params }: Props) {
   const phone = c?.phone || "+98 912 736 8463";
   const whatsapp = c?.whatsapp || "+98 912 736 8463";
 
-  // اولویت: آرایهٔ جدید offices → اگر خالی بود، از office1 و office2 قدیمی
+  // ترکیب آرایهٔ جدید + فیلدهای قدیمی
   let offices: any[] = [];
+  
+  // ۱. از آرایهٔ جدید offices
   if (c?.offices && Array.isArray(c.offices) && c.offices.length > 0) {
     offices = c.offices.map((o: any) => ({
       city: t(o.city_en, o.city_fa),
@@ -45,12 +47,17 @@ export default async function ContactPage({ params }: Props) {
       lat: o.lat,
       lng: o.lng,
     }));
-  } else {
-    // Fallback به داده‌های قدیمی
-    const o1 = t(c?.office1_city_en, c?.office1_city_fa);
-    const o2 = t(c?.office2_city_en, c?.office2_city_fa);
-    if (o1) offices.push({ city: o1, role: rtl ? "دفتر مرکزی" : "Head Office", address: t(c?.office1_address_en, c?.office1_address_fa), phone: c?.office1_phone || "", email: c?.office1_email || "", flagCode: "ir" });
-    if (o2) offices.push({ city: o2, role: rtl ? "دفتر چین" : "China Office", address: t(c?.office2_address_en, c?.office2_address_fa), phone: c?.office2_phone || "", email: c?.office2_email || "", flagCode: "cn" });
+  }
+  
+  // ۲. اضافه کردن office1 و office2 قدیمی (اگر در آرایه نباشند)
+  const o1City = t(c?.office1_city_en, c?.office1_city_fa);
+  const o2City = t(c?.office2_city_en, c?.office2_city_fa);
+  
+  if (o1City && !offices.find(o => o.city === o1City)) {
+    offices.push({ city: o1City, role: rtl ? "دفتر مرکزی" : "Head Office", address: t(c?.office1_address_en, c?.office1_address_fa), phone: c?.office1_phone || "", email: c?.office1_email || "", flagCode: "ir" });
+  }
+  if (o2City && !offices.find(o => o.city === o2City)) {
+    offices.push({ city: o2City, role: rtl ? "دفتر چین" : "China Office", address: t(c?.office2_address_en, c?.office2_address_fa), phone: c?.office2_phone || "", email: c?.office2_email || "", flagCode: "cn" });
   }
 
   return (
@@ -88,7 +95,7 @@ export default async function ContactPage({ params }: Props) {
         </div>
       </section>
 
-      {/* ═══ OFFICES (Dynamic) ═══ */}
+      {/* ═══ OFFICES (Combined) ═══ */}
       {offices.length > 0 && (
         <section className="px-6 pb-24">
           <div className="max-w-[1280px] mx-auto">
@@ -131,7 +138,7 @@ export default async function ContactPage({ params }: Props) {
         </section>
       )}
 
-      {/* ═══ MAPS (Dynamic per office with lat/lng) ═══ */}
+      {/* ═══ MAPS ═══ */}
       {offices.filter(o => o.lat && o.lng).length > 0 && (
         <section className="px-6 pb-24">
           <div className="max-w-[1280px] mx-auto">
