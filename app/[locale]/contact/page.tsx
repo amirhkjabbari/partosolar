@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const CITY_COORDS: Record<string, { lat: number; lng: number }> = {
   "تهران": { lat: 35.6892, lng: 51.389 }, "tehran": { lat: 35.6892, lng: 51.389 },
   "قزوین": { lat: 36.2688, lng: 50.0041 }, "qazvin": { lat: 36.2688, lng: 50.0041 },
-  "یی‌وو": { lat: 29.3069, lng: 120.0731 }, "yi wu": { lat: 29.3069, lng: 120.0731 }, "yiwu": { lat: 29.3069, lng: 120.0731 },
+  "یی‌وو": { lat: 29.3069, lng: 120.0731 }, "یی وو": { lat: 29.3069, lng: 120.0731 }, "ییوو": { lat: 29.3069, lng: 120.0731 }, "yi wu": { lat: 29.3069, lng: 120.0731 }, "yiwu": { lat: 29.3069, lng: 120.0731 },
   "شانگهای": { lat: 31.2304, lng: 121.4737 }, "shanghai": { lat: 31.2304, lng: 121.4737 },
   "مشهد": { lat: 36.2605, lng: 59.6168 }, "mashhad": { lat: 36.2605, lng: 59.6168 },
   "اصفهان": { lat: 32.6546, lng: 51.668 }, "isfahan": { lat: 32.6546, lng: 51.668 },
@@ -197,3 +197,4 @@ export default async function ContactPage({ params }: Props) {
     </main>
   );
 }
+
