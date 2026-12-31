@@ -38,16 +38,16 @@ export default async function ContactPage({ params }: Props) {
       address: t(c?.office1_address_en, c?.office1_address_fa),
       phone: c?.office1_phone || "",
       email: c?.office1_email || "",
-      flag: "🇮🇷",
       role: rtl ? "دفتر مرکزی" : "Head Office",
+      flagCode: "ir",
     },
     {
       city: t(c?.office2_city_en, c?.office2_city_fa),
       address: t(c?.office2_address_en, c?.office2_address_fa),
       phone: c?.office2_phone || "",
       email: c?.office2_email || "",
-      flag: "🇨🇳",
       role: rtl ? "دفتر چین" : "China Office",
+      flagCode: "cn",
     },
   ].filter((o) => o.city);
 
@@ -60,13 +60,9 @@ export default async function ContactPage({ params }: Props) {
             <Phone className="w-4 h-4" strokeWidth={1.5} />
             {rtl ? "ارتباط مستقیم" : "Direct Contact"}
           </div>
-          <h1 className="text-[40px] leading-[48px] font-extrabold mb-4 tracking-tight">
-            {heroTitle}
-          </h1>
+          <h1 className="text-[40px] leading-[48px] font-extrabold mb-4 tracking-tight">{heroTitle}</h1>
           {heroSubtitle && (
-            <p className="text-[#94a3b8] text-[16px] leading-[26px] max-w-[600px] mx-auto">
-              {heroSubtitle}
-            </p>
+            <p className="text-[#94a3b8] text-[16px] leading-[26px] max-w-[600px] mx-auto">{heroSubtitle}</p>
           )}
         </div>
       </section>
@@ -74,8 +70,6 @@ export default async function ContactPage({ params }: Props) {
       {/* ═══ MAIN GRID: INFO + FORM ═══ */}
       <section className="px-6 pb-24">
         <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
-
-          {/* LEFT: Contact Info — 5 cols */}
           <div className="lg:col-span-5 space-y-4">
             <a href={`mailto:${email}`} className="group flex items-center gap-4 p-6 bg-[#0a1628] rounded-[16px] border border-white/5 hover:border-[#F4a261]/30 hover:shadow-[0_4px_12px_rgba(0,0,0,.28),0_8px_24px_rgba(0,0,0,.18)] hover:-translate-y-0.5 transition-all duration-[250ms]">
               <div className="w-12 h-12 rounded-[10px] bg-[#F4a261]/10 flex items-center justify-center shrink-0 group-hover:bg-[#F4a261]/20 transition-colors duration-150">
@@ -86,7 +80,6 @@ export default async function ContactPage({ params }: Props) {
                 <div className="text-[16px] leading-[26px] font-semibold text-white truncate" dir="ltr">{email}</div>
               </div>
             </a>
-
             <a href={`tel:${phone.replace(/\s/g, "")}`} className="group flex items-center gap-4 p-6 bg-[#0a1628] rounded-[16px] border border-white/5 hover:border-[#F4a261]/30 hover:shadow-[0_4px_12px_rgba(0,0,0,.28),0_8px_24px_rgba(0,0,0,.18)] hover:-translate-y-0.5 transition-all duration-[250ms]">
               <div className="w-12 h-12 rounded-[10px] bg-[#F4a261]/10 flex items-center justify-center shrink-0 group-hover:bg-[#F4a261]/20 transition-colors duration-150">
                 <Phone className="w-5 h-5 text-[#F4a261]" strokeWidth={1.5} />
@@ -96,7 +89,6 @@ export default async function ContactPage({ params }: Props) {
                 <div className="text-[16px] leading-[26px] font-semibold text-white truncate" dir="ltr">{phone}</div>
               </div>
             </a>
-
             <a href={`https://wa.me/${whatsapp.replace(/[^0-9]/g, "")}`} target="_blank" rel="noopener" className="group flex items-center gap-4 p-6 bg-[#0a1628] rounded-[16px] border border-white/5 hover:border-[#F4a261]/30 hover:shadow-[0_4px_12px_rgba(0,0,0,.28),0_8px_24px_rgba(0,0,0,.18)] hover:-translate-y-0.5 transition-all duration-[250ms]">
               <div className="w-12 h-12 rounded-[10px] bg-[#F4a261]/10 flex items-center justify-center shrink-0 group-hover:bg-[#F4a261]/20 transition-colors duration-150">
                 <MessageCircle className="w-5 h-5 text-[#F4a261]" strokeWidth={1.5} />
@@ -107,8 +99,6 @@ export default async function ContactPage({ params }: Props) {
               </div>
             </a>
           </div>
-
-          {/* RIGHT: Form — 7 cols */}
           <div className="lg:col-span-7">
             <ContactForm />
           </div>
@@ -120,39 +110,24 @@ export default async function ContactPage({ params }: Props) {
         <section className="px-6 pb-24">
           <div className="max-w-[1280px] mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-[28px] leading-[36px] font-bold mb-2">
-                {rtl ? "دفاتر ما" : "Our Offices"}
-              </h2>
-              <p className="text-[#64748b] text-[14px]">
-                {rtl ? "حضور فیزیکی در ایران و چین" : "Physical presence in Iran & China"}
-              </p>
+              <h2 className="text-[28px] leading-[36px] font-bold mb-2">{rtl ? "دفاتر ما" : "Our Offices"}</h2>
+              <p className="text-[#64748b] text-[14px]">{rtl ? "حضور فیزیکی در ایران و چین" : "Physical presence in Iran & China"}</p>
             </div>
-
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {offices.map((office, idx) => (
-                <div
-                  key={idx}
-                  className="group bg-[#0a1628] rounded-[16px] p-8 border border-white/5 hover:border-[#F4a261]/20 hover:shadow-[0_8px_24px_rgba(0,0,0,.32),0_16px_48px_rgba(0,0,0,.20)] hover:-translate-y-1 transition-all duration-[250ms]"
-                >
+                <div key={idx} className="group bg-[#0a1628] rounded-[16px] p-8 border border-white/5 hover:border-[#F4a261]/20 hover:shadow-[0_8px_24px_rgba(0,0,0,.32),0_16px_48px_rgba(0,0,0,.20)] hover:-translate-y-1 transition-all duration-[250ms]">
                   <div className="flex items-center gap-3 mb-6">
-                    <img src={"https://flagcdn.com/w40/" + (idx === 0 ? "ir" : "cn") + ".png"} alt="" className="w-7 h-5 rounded-sm object-cover" />
+                    <img src={"https://flagcdn.com/w40/" + office.flagCode + ".png"} alt="" className="w-7 h-5 rounded-sm object-cover" />
                     <div>
-                      <h3 className="text-[20px] leading-[28px] font-bold">
-                        {office.city}
-                      </h3>
-                      <p className="text-[14px] text-[#64748b]">
-                        {office.role}
-                      </p>
+                      <h3 className="text-[20px] leading-[28px] font-bold">{office.city}</h3>
+                      <p className="text-[14px] text-[#64748b]">{office.role}</p>
                     </div>
                   </div>
-
                   <div className="space-y-3">
                     {office.address && (
                       <div className="flex items-start gap-3">
                         <MapPin className="w-4 h-4 text-[#F4a261] mt-0.5 shrink-0" strokeWidth={1.5} />
-                        <span className="text-[14px] text-[#94a3b8] leading-[22px]">
-                          {office.address}
-                        </span>
+                        <span className="text-[14px] text-[#94a3b8] leading-[22px]">{office.address}</span>
                       </div>
                     )}
                     {office.phone && (
@@ -175,20 +150,38 @@ export default async function ContactPage({ params }: Props) {
         </section>
       )}
 
-      {/* ═══ MAP ═══ */}
+      {/* ═══ MAPS (OpenStreetMap — works in Iran & China) ═══ */}
       <section className="px-6 pb-24">
         <div className="max-w-[1280px] mx-auto">
-          <div className="rounded-[16px] overflow-hidden border border-white/5 shadow-[0_4px_12px_rgba(0,0,0,.28)]">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3238.4!2d51.38!3d35.69!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2z5rWL6K+V!5e0!3m2!1sen!2s!4v1"
-              width="100%"
-              height="400"
-              style={{ border: 0, filter: "invert(90%) hue-rotate(180deg) brightness(0.8) contrast(1.2)" }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="PartoSolar Office Locations"
-            />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="rounded-[16px] overflow-hidden border border-white/5 shadow-[0_4px_12px_rgba(0,0,0,.28)]">
+              <div className="bg-[#0a1628] px-5 py-3 border-b border-white/5 text-[14px] font-semibold flex items-center gap-2">
+                <MapPin className="w-4 h-4 text-[#F4a261]" strokeWidth={1.5} />
+                {rtl ? "دفتر تهران" : "Tehran Office"}
+              </div>
+              <iframe
+                src="https://www.openstreetmap.org/export/embed.html?bbox=51.38%2C35.75%2C51.49%2C35.84&layer=mapnik&marker=35.795%2C51.435"
+                width="100%"
+                height="320"
+                style={{ border: 0 }}
+                loading="lazy"
+                title="PartoSolar Tehran Office"
+              />
+            </div>
+            <div className="rounded-[16px] overflow-hidden border border-white/5 shadow-[0_4px_12px_rgba(0,0,0,.28)]">
+              <div className="bg-[#0a1628] px-5 py-3 border-b border-white/5 text-[14px] font-semibold flex items-center gap-2">
+                <MapPin className="w-4 h-4 text-[#F4a261]" strokeWidth={1.5} />
+                {rtl ? "دفتر یی‌وو" : "Yiwu Office"}
+              </div>
+              <iframe
+                src="https://www.openstreetmap.org/export/embed.html?bbox=119.98%2C29.24%2C120.16%2C29.38&layer=mapnik&marker=29.31%2C120.07"
+                width="100%"
+                height="320"
+                style={{ border: 0 }}
+                loading="lazy"
+                title="PartoSolar Yiwu Office"
+              />
+            </div>
           </div>
         </div>
       </section>
@@ -196,9 +189,7 @@ export default async function ContactPage({ params }: Props) {
       {/* ═══ BOTTOM CTA ═══ */}
       <section className="px-6 pb-24">
         <div className="max-w-[800px] mx-auto text-center bg-[#0a1628] rounded-[16px] p-12 border border-white/5">
-          <h2 className="text-[28px] leading-[36px] font-bold mb-4">
-            {rtl ? "آماده شروع هستید؟" : "Ready to Start?"}
-          </h2>
+          <h2 className="text-[28px] leading-[36px] font-bold mb-4">{rtl ? "آماده شروع هستید؟" : "Ready to Start?"}</h2>
           <p className="text-[#94a3b8] text-[16px] leading-[26px] mb-8">
             {rtl ? "یک جلسهٔ فنی ۳۰ دقیقه‌ای رزرو کنید. بدون تعهد." : "Book a 30-minute technical call. No commitment."}
           </p>
@@ -211,4 +202,3 @@ export default async function ContactPage({ params }: Props) {
     </main>
   );
 }
-
