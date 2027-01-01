@@ -1,56 +1,342 @@
 ﻿import { defineField, defineType } from "sanity";
 
+// ═══════════════════════════════════════════════════════
+// SITE SETTINGS
+// ═══════════════════════════════════════════════════════
 export const siteSettings = defineType({
   name: "siteSettings",
   title: "Site Settings",
   type: "document",
   fields: [
-    defineField({
-      name: "force_default_home",
-      title: "Use Hardcoded Home Page",
-      type: "boolean",
-      description: "ON = Use old hardcoded hero. OFF = Read from CMS.",
-      initialValue: true,
-    }),
-    defineField({
-      name: "force_default_about",
-      title: "Use Hardcoded About Page",
-      type: "boolean",
-      description: "ON = Use old hardcoded about. OFF = Read from CMS.",
-      initialValue: false,
-    }),
-    defineField({
-      name: "force_default_products",
-      title: "Use Hardcoded Products",
-      type: "boolean",
-      description: "ON = Use old hardcoded products. OFF = Read from CMS.",
-      initialValue: false,
-    }),
+    defineField({ name: "force_default_home", title: "Use Hardcoded Home Page", type: "boolean", initialValue: true }),
+    defineField({ name: "force_default_about", title: "Use Hardcoded About Page", type: "boolean", initialValue: false }),
+    defineField({ name: "force_default_products", title: "Use Hardcoded Products", type: "boolean", initialValue: false }),
   ],
 });
 
+// ═══════════════════════════════════════════════════════
+// PRODUCT — با فیلدهای اختصاصی هر دسته
+// ═══════════════════════════════════════════════════════
 export const product = defineType({
   name: "product",
   title: "Product",
   type: "document",
   fields: [
-    defineField({ name: "slug", title: "Slug", type: "slug", options: { source: "name_en" } }),
-    defineField({ name: "name_en", title: "Name (English)", type: "string" }),
-    defineField({ name: "name_fa", title: "Name (Farsi)", type: "string" }),
-    defineField({ name: "category", title: "Category", type: "string", options: { list: ["panels", "inverters", "storage", "electrical", "systems"] } }),
-    defineField({ name: "featured", title: "Featured", type: "boolean" }),
-    defineField({ name: "image", title: "Main Image", type: "image" }),
-    defineField({ name: "gallery", title: "Gallery", type: "array", of: [{ type: "image" }] }),
-    defineField({ name: "description_en", title: "Description (English)", type: "text" }),
-    defineField({ name: "description_fa", title: "Description (Farsi)", type: "text" }),
-    defineField({ name: "specs", title: "Specifications", type: "array", of: [{ type: "object", fields: [
-      defineField({ name: "label_en", title: "Label (English)", type: "string" }),
-      defineField({ name: "label_fa", title: "Label (Farsi)", type: "string" }),
-      defineField({ name: "value", title: "Value", type: "string" }),
-    ]}] }),
+    // ─── IDENTITY ───
+    defineField({ name: "product_id", title: "Product ID", type: "string", validation: (Rule) => Rule.required() }),
+    defineField({
+      name: "category",
+      title: "Category",
+      type: "string",
+      options: {
+        list: [
+          { title: "PV Module (پنل خورشیدی)", value: "pv_module" },
+          { title: "Tracker (ردیاب خورشیدی)", value: "solar_tracker" },
+          { title: "Wind Turbine (توربین بادی)", value: "wind_turbine" },
+          { title: "Energy Storage (ذخیره‌ساز)", value: "bess" },
+          { title: "Structure System (سازه)", value: "structure" },
+        ],
+        layout: "dropdown",
+      },
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: "energy_type",
+      title: "Energy Type",
+      type: "string",
+      options: { list: [{ title: "Solar", value: "solar" }, { title: "Wind", value: "wind" }, { title: "Storage", value: "storage" }] },
+    }),
+    defineField({ name: "brand", title: "Brand", type: "string" }),
+    defineField({ name: "manufacturer", title: "Manufacturer", type: "string" }),
+    defineField({ name: "product_name", title: "Product Name", type: "string", validation: (Rule) => Rule.required() }),
+    defineField({ name: "model_code", title: "Model Code (MPN)", type: "string" }),
+    defineField({
+      name: "product_status",
+      title: "Lifecycle Status",
+      type: "string",
+      options: { list: [{ title: "Active", value: "active" }, { title: "Discontinued", value: "discontinued" }, { title: "Pre-order", value: "preorder" }] },
+      initialValue: "active",
+    }),
+
+    // ─── CONTENT ───
+    defineField({ name: "summary_fa", title: "Summary (Farsi)", type: "text", rows: 3 }),
+    defineField({ name: "summary_en", title: "Summary (English)", type: "text", rows: 3 }),
+    defineField({ name: "description_fa", title: "Description (Farsi)", type: "text", rows: 8 }),
+    defineField({ name: "description_en", title: "Description (English)", type: "text", rows: 8 }),
+    defineField({ name: "applications", title: "Applications", type: "array", of: [{ type: "string" }] }),
+    defineField({ name: "limitations", title: "Limitations", type: "text", rows: 4 }),
+
+    // ─── SEO ───
+    defineField({ name: "slug", title: "Slug", type: "slug", options: { source: "product_name" } }),
+    defineField({ name: "seo_title", title: "SEO Title", type: "string" }),
+    defineField({ name: "meta_description", title: "Meta Description", type: "text", rows: 3 }),
+    defineField({ name: "h1", title: "H1", type: "string" }),
+    defineField({ name: "canonical_url", title: "Canonical URL", type: "url" }),
+
+    // ─── MEDIA ───
+    defineField({ name: "image_main", title: "Main Image", type: "image", options: { hotspot: true } }),
+    defineField({ name: "image_alt", title: "Image Alt Text", type: "string" }),
+    defineField({ name: "gallery", title: "Gallery", type: "array", of: [{ type: "image", options: { hotspot: true } }] }),
+    defineField({ name: "drawing", title: "Dimensional Drawing", type: "file" }),
+
+    // ─── DOCUMENTS ───
+    defineField({ name: "datasheet_pdf", title: "Datasheet PDF", type: "file" }),
+    defineField({ name: "datasheet_version", title: "Datasheet Version", type: "string" }),
+    defineField({ name: "warranty_doc", title: "Warranty Document", type: "file" }),
+    defineField({ name: "certificates", title: "Certificates", type: "array", of: [{ type: "string" }] }),
+
+    // ─── TRUST ───
+    defineField({ name: "updated_at", title: "Last Reviewed", type: "datetime" }),
+    defineField({ name: "reviewed_by", title: "Technical Reviewer", type: "string" }),
+
+    // ─── SALES ───
+    defineField({ name: "price", title: "Price", type: "number" }),
+    defineField({ name: "price_currency", title: "Currency (ISO 4217)", type: "string" }),
+    defineField({ name: "availability", title: "Availability", type: "string" }),
+
+    // ═══════════════════════════════════════════════════
+    // CATEGORY-SPECIFIC SPECS (فقط وقتی دسته انتخاب شود نمایش داده می‌شود)
+    // ═══════════════════════════════════════════════════
+
+    // ─── PV MODULE SPECS ───
+    defineField({
+      name: "pv_specs",
+      title: "PV Module Specifications",
+      type: "object",
+      hidden: ({ parent }) => parent?.category !== "pv_module",
+      fields: [
+        defineField({ name: "power_min", title: "Pmax Min (W)", type: "number" }),
+        defineField({ name: "power_max", title: "Pmax Max (W)", type: "number" }),
+        defineField({ name: "efficiency_max", title: "Max Efficiency (%)", type: "number" }),
+        defineField({ name: "cell_tech", title: "Cell Technology", type: "string" }),
+        defineField({ name: "cell_count", title: "Cell Count", type: "number" }),
+        defineField({ name: "half_cut", title: "Half-cut", type: "boolean" }),
+        defineField({ name: "bifacial", title: "Bifacial", type: "boolean" }),
+        defineField({ name: "bifaciality", title: "Bifaciality (%)", type: "number" }),
+        defineField({ name: "power_tolerance", title: "Power Tolerance", type: "string" }),
+        defineField({ name: "measure_tolerance", title: "Measuring Tolerance (%)", type: "number" }),
+        defineField({ name: "noct", title: "NOCT (°C)", type: "number" }),
+        defineField({ name: "tc_pmax", title: "Temp. Coeff. Pmax (%/°C)", type: "number" }),
+        defineField({ name: "tc_voc", title: "Temp. Coeff. Voc (%/°C)", type: "number" }),
+        defineField({ name: "tc_isc", title: "Temp. Coeff. Isc (%/°C)", type: "number" }),
+        defineField({ name: "temp_min", title: "Min Operating Temp (°C)", type: "number" }),
+        defineField({ name: "temp_max", title: "Max Operating Temp (°C)", type: "number" }),
+        defineField({ name: "max_system_voltage", title: "Max System Voltage (V)", type: "number" }),
+        defineField({ name: "max_fuse", title: "Max Series Fuse (A)", type: "number" }),
+        defineField({ name: "length", title: "Length (mm)", type: "number" }),
+        defineField({ name: "width", title: "Width (mm)", type: "number" }),
+        defineField({ name: "depth", title: "Thickness (mm)", type: "number" }),
+        defineField({ name: "weight", title: "Weight (kg)", type: "number" }),
+        defineField({ name: "front_glass", title: "Front Glass", type: "string" }),
+        defineField({ name: "back_glass", title: "Back Glass", type: "string" }),
+        defineField({ name: "frame", title: "Frame", type: "string" }),
+        defineField({ name: "junction_box", title: "Junction Box", type: "string" }),
+        defineField({ name: "cable_section", title: "Cable Section (mm²)", type: "number" }),
+        defineField({ name: "cable_length", title: "Cable Length", type: "string" }),
+        defineField({ name: "connector", title: "Connector", type: "string" }),
+        defineField({ name: "resistance", title: "Environmental Resistance", type: "array", of: [{ type: "string" }] }),
+        defineField({ name: "warranty_product", title: "Product Warranty (years)", type: "number" }),
+        defineField({ name: "warranty_power", title: "Power Warranty (years)", type: "number" }),
+        defineField({ name: "degradation_y1", title: "Year-1 Degradation (%)", type: "number" }),
+        defineField({ name: "degradation_annual", title: "Annual Degradation (%)", type: "number" }),
+        defineField({ name: "power_end", title: "Guaranteed Power at Year 30 (%)", type: "number" }),
+        defineField({ name: "modules_per_box", title: "Modules per Box", type: "number" }),
+        defineField({ name: "modules_per_container", title: "Modules per 40' Container", type: "number" }),
+        // Variants table
+        defineField({
+          name: "variants",
+          title: "Power Variants",
+          type: "array",
+          of: [{
+            type: "object",
+            fields: [
+              defineField({ name: "model_code", title: "Model Code", type: "string" }),
+              defineField({ name: "pmax_stc", title: "Pmax STC (W)", type: "number" }),
+              defineField({ name: "vmpp_stc", title: "Vmpp STC (V)", type: "number" }),
+              defineField({ name: "impp_stc", title: "Impp STC (A)", type: "number" }),
+              defineField({ name: "voc_stc", title: "Voc STC (V)", type: "number" }),
+              defineField({ name: "isc_stc", title: "Isc STC (A)", type: "number" }),
+              defineField({ name: "efficiency", title: "Efficiency (%)", type: "number" }),
+            ],
+          }],
+        }),
+      ],
+    }),
+
+    // ─── TRACKER SPECS ───
+    defineField({
+      name: "tracker_specs",
+      title: "Tracker Specifications",
+      type: "object",
+      hidden: ({ parent }) => parent?.category !== "solar_tracker",
+      fields: [
+        defineField({ name: "tracker_type", title: "Tracker Type", type: "string" }),
+        defineField({ name: "configuration", title: "Configuration", type: "string" }),
+        defineField({ name: "modules_max", title: "Max Modules per Tracker", type: "number" }),
+        defineField({ name: "tracking_range", title: "Tracking Range (±°)", type: "number" }),
+        defineField({ name: "drive", title: "Drive", type: "string" }),
+        defineField({ name: "module_type", title: "Supported Modules", type: "string" }),
+        defineField({ name: "foundations", title: "Foundations", type: "array", of: [{ type: "string" }] }),
+        defineField({ name: "pile_section", title: "Pile Section", type: "string" }),
+        defineField({ name: "attachment", title: "Module Attachment", type: "string" }),
+        defineField({ name: "slope_ns", title: "Max N-S Slope (%)", type: "number" }),
+        defineField({ name: "slope_ew", title: "Max E-W Slope (%)", type: "number" }),
+        defineField({ name: "slope_between_posts", title: "Slope Between Posts (°)", type: "number" }),
+        defineField({ name: "gcr_min", title: "Min GCR (%)", type: "number" }),
+        defineField({ name: "wind_design", title: "Design Wind Speed (m/s)", type: "number" }),
+        defineField({ name: "loads", title: "Wind/Snow Loads", type: "string" }),
+        defineField({ name: "material", title: "Structure Material", type: "string" }),
+        defineField({ name: "coating", title: "Coating", type: "string" }),
+        defineField({ name: "controller", title: "Controller", type: "string" }),
+        defineField({ name: "ip", title: "Controller IP", type: "string" }),
+        defineField({ name: "algorithm", title: "Tracking Algorithm", type: "string" }),
+        defineField({ name: "wind_control", title: "Wind Control", type: "string" }),
+        defineField({ name: "anemometer", title: "Anemometer", type: "string" }),
+        defineField({ name: "night_stow", title: "Night Stow", type: "string" }),
+        defineField({ name: "communication", title: "Communication", type: "string" }),
+        defineField({ name: "altitude_max", title: "Max Altitude (m)", type: "number" }),
+        defineField({ name: "temp_min", title: "Min Temp (°C)", type: "number" }),
+        defineField({ name: "temp_max", title: "Max Temp (°C)", type: "number" }),
+        defineField({ name: "sensor", title: "Sensor", type: "string" }),
+        defineField({ name: "motor_energy", title: "Motor Consumption (kWh/day)", type: "number" }),
+        defineField({ name: "power_supply", title: "Power Supply", type: "array", of: [{ type: "string" }] }),
+        defineField({ name: "warranty_structure", title: "Structure Warranty (years)", type: "number" }),
+        defineField({ name: "warranty_components", title: "Component Warranty (years)", type: "number" }),
+      ],
+    }),
+
+    // ─── WIND TURBINE SPECS ───
+    defineField({
+      name: "turbine_specs",
+      title: "Wind Turbine Specifications",
+      type: "object",
+      hidden: ({ parent }) => parent?.category !== "wind_turbine",
+      fields: [
+        defineField({ name: "rated_power", title: "Rated Power (MW)", type: "number" }),
+        defineField({ name: "design_class", title: "IEC Design Class", type: "string" }),
+        defineField({ name: "cut_in", title: "Cut-in Wind Speed (m/s)", type: "number" }),
+        defineField({ name: "cut_out", title: "Cut-out Wind Speed (m/s)", type: "number" }),
+        defineField({ name: "rated_wind", title: "Rated Wind Speed (m/s)", type: "number" }),
+        defineField({ name: "max_wind_10min", title: "Max 10-min Wind (m/s)", type: "number" }),
+        defineField({ name: "design_life", title: "Design Life (years)", type: "number" }),
+        defineField({ name: "operational_life", title: "Operational Life (years)", type: "number" }),
+        defineField({ name: "altitude_max", title: "Max Altitude (m)", type: "number" }),
+        defineField({ name: "temp_min", title: "Min Temp (°C)", type: "number" }),
+        defineField({ name: "temp_max", title: "Max Temp (°C)", type: "number" }),
+        defineField({ name: "temp_min_cold", title: "Cold Version Min Temp (°C)", type: "number" }),
+        defineField({ name: "sound_power", title: "Sound Power Level (dB(A))", type: "number" }),
+        defineField({ name: "grid_frequency", title: "Grid Frequency (Hz)", type: "string" }),
+        defineField({ name: "nominal_voltage", title: "Nominal Voltage (V)", type: "number" }),
+        defineField({ name: "rotor_diameter", title: "Rotor Diameter (m)", type: "number" }),
+        defineField({ name: "swept_area", title: "Swept Area (m²)", type: "number" }),
+        defineField({ name: "pitch", title: "Pitch System", type: "string" }),
+        defineField({ name: "generator", title: "Generator", type: "string" }),
+        defineField({ name: "converter", title: "Converter", type: "string" }),
+        defineField({ name: "converter_voltage", title: "Converter Output (V)", type: "number" }),
+        defineField({ name: "converter_frequency", title: "Converter Frequency (Hz)", type: "string" }),
+        defineField({ name: "transformer", title: "Transformer", type: "string" }),
+        defineField({ name: "mv_voltage", title: "MV Voltage (kV)", type: "string" }),
+        defineField({ name: "gearbox", title: "Gearbox", type: "string" }),
+        defineField({ name: "tower_type", title: "Tower Type", type: "string" }),
+        defineField({ name: "hub_heights", title: "Hub Heights (m)", type: "string" }),
+        defineField({ name: "power_curve", title: "Power Curve (table)", type: "text", rows: 6, description: "Paste as CSV: wind_speed,power" }),
+        defineField({ name: "aep", title: "AEP Table", type: "text", rows: 6, description: "Paste as CSV: wind_speed,aep" }),
+      ],
+    }),
+
+    // ─── ENERGY STORAGE SPECS ───
+    defineField({
+      name: "storage_specs",
+      title: "Energy Storage Specifications",
+      type: "object",
+      hidden: ({ parent }) => parent?.category !== "bess",
+      fields: [
+        defineField({ name: "energy_nominal", title: "Nominal Capacity (kWh)", type: "number" }),
+        defineField({ name: "energy_usable", title: "Usable Capacity (kWh)", type: "number" }),
+        defineField({ name: "power_rated", title: "Rated Power (kW)", type: "number" }),
+        defineField({ name: "c_rate", title: "C-rate", type: "number" }),
+        defineField({ name: "rte", title: "Round-trip Efficiency (%)", type: "number" }),
+        defineField({ name: "dod", title: "Depth of Discharge (%)", type: "number" }),
+        defineField({ name: "chemistry", title: "Battery Chemistry", type: "string" }),
+        defineField({ name: "cell_voltage", title: "Cell Voltage (V)", type: "number" }),
+        defineField({ name: "cell_capacity", title: "Cell Capacity (Ah)", type: "number" }),
+        defineField({ name: "configuration", title: "Battery Configuration", type: "string" }),
+        defineField({ name: "duration_min", title: "Min Duration (h)", type: "number" }),
+        defineField({ name: "duration_max", title: "Max Duration (h)", type: "number" }),
+        defineField({ name: "voltage_min", title: "Min DC Voltage (V)", type: "number" }),
+        defineField({ name: "voltage_max", title: "Max DC Voltage (V)", type: "number" }),
+        defineField({ name: "cycle_life", title: "Cycle Life", type: "number" }),
+        defineField({ name: "width", title: "Width (mm)", type: "number" }),
+        defineField({ name: "height", title: "Height (mm)", type: "number" }),
+        defineField({ name: "depth", title: "Depth (mm)", type: "number" }),
+        defineField({ name: "weight", title: "Weight (t)", type: "number" }),
+        defineField({ name: "ip_container", title: "Container IP", type: "string" }),
+        defineField({ name: "ip_module", title: "Module IP", type: "string" }),
+        defineField({ name: "temp_min", title: "Min Ambient Temp (°C)", type: "number" }),
+        defineField({ name: "temp_max", title: "Max Ambient Temp (°C)", type: "number" }),
+        defineField({ name: "derating_above", title: "Derating Above (°C)", type: "number" }),
+        defineField({ name: "altitude_max", title: "Max Altitude (m)", type: "number" }),
+        defineField({ name: "humidity", title: "Operating Humidity", type: "string" }),
+        defineField({ name: "cooling", title: "Cooling", type: "string" }),
+        defineField({ name: "cell_delta_t", title: "Max Cell ΔT (°C)", type: "number" }),
+        defineField({ name: "anticorrosion", title: "Anti-corrosion Class", type: "string" }),
+        defineField({ name: "noise", title: "Noise at 25°C (dB)", type: "number" }),
+        defineField({ name: "noise_option", title: "Optional Noise (dB)", type: "number" }),
+        defineField({ name: "fire_safety", title: "Fire Safety", type: "text", rows: 3 }),
+        defineField({ name: "fire_options", title: "Fire Options", type: "array", of: [{ type: "string" }] }),
+        defineField({ name: "nfpa", title: "NFPA Compliance", type: "string" }),
+        defineField({ name: "seismic", title: "Seismic Standard", type: "string" }),
+        defineField({ name: "protocols", title: "Communication Protocols", type: "array", of: [{ type: "string" }] }),
+        defineField({ name: "layouts", title: "Installation Layouts", type: "string" }),
+        defineField({ name: "architecture", title: "Architecture", type: "string" }),
+        defineField({ name: "warranty", title: "Warranty (years)", type: "number" }),
+      ],
+    }),
+
+    // ─── STRUCTURE SPECS ───
+    defineField({
+      name: "structure_specs",
+      title: "Structure Specifications",
+      type: "object",
+      hidden: ({ parent }) => parent?.category !== "structure",
+      fields: [
+        defineField({ name: "structure_level", title: "Level", type: "string", options: { list: [{ title: "System", value: "system" }, { title: "Part", value: "part" }] } }),
+        defineField({ name: "name_fa", title: "Name (Farsi)", type: "string" }),
+        defineField({ name: "name_en", title: "Name (English)", type: "string" }),
+        defineField({ name: "installation_location", title: "Installation Location", type: "string" }),
+        defineField({ name: "mounting_angle", title: "Mounting Angle", type: "string" }),
+        defineField({ name: "wind_load_ms", title: "Wind Load (m/s)", type: "number" }),
+        defineField({ name: "snow_load_kn_m2", title: "Snow Load (kN/m²)", type: "number" }),
+        defineField({ name: "panel_orientation", title: "Panel Orientation", type: "array", of: [{ type: "string" }] }),
+        defineField({ name: "design_standards", title: "Design Standards", type: "array", of: [{ type: "string" }] }),
+        defineField({ name: "profile_material", title: "Profile Material", type: "string" }),
+        defineField({ name: "fastener_material", title: "Fastener Material", type: "string" }),
+        defineField({ name: "warranty_years", title: "Warranty (years)", type: "number" }),
+        defineField({ name: "compatible_module_frame_mm", title: "Compatible Frame Thickness (mm)", type: "string" }),
+        defineField({ name: "max_span_mm", title: "Max Span (mm)", type: "number" }),
+        defineField({ name: "structure_weight_kg_m2", title: "Weight per Area (kg/m²)", type: "number" }),
+        // Part-specific
+        defineField({ name: "model_code_part", title: "Part Code", type: "string" }),
+        defineField({ name: "material_part", title: "Material", type: "string" }),
+        defineField({ name: "surface_treatment", title: "Surface Treatment", type: "string" }),
+        defineField({ name: "used_in_systems", title: "Used In Systems", type: "array", of: [{ type: "string" }] }),
+        defineField({ name: "length_mm", title: "Length (mm)", type: "number" }),
+        defineField({ name: "width_mm", title: "Width (mm)", type: "number" }),
+        defineField({ name: "thickness_mm", title: "Thickness (mm)", type: "number" }),
+        defineField({ name: "weight_kg", title: "Weight (kg)", type: "number" }),
+        defineField({ name: "load_capacity_kn", title: "Load Capacity (kN)", type: "number" }),
+        defineField({ name: "torque_nm", title: "Tightening Torque (N·m)", type: "number" }),
+      ],
+    }),
   ],
+  preview: {
+    select: { title: "product_name", subtitle: "category", media: "image_main" },
+  },
 });
 
+// ═══════════════════════════════════════════════════════
+// PROJECT
+// ═══════════════════════════════════════════════════════
 export const project = defineType({
   name: "project",
   title: "Project",
@@ -68,6 +354,9 @@ export const project = defineType({
   ],
 });
 
+// ═══════════════════════════════════════════════════════
+// CONTACT
+// ═══════════════════════════════════════════════════════
 export const contact = defineType({
   name: "contact",
   title: "Contact & Footer",
@@ -98,11 +387,10 @@ export const contact = defineType({
     defineField({ name: "office2_address_fa", title: "Office 2 Address (Farsi)", type: "string" }),
     defineField({ name: "office2_phone", title: "Office 2 Phone", type: "string" }),
     defineField({ name: "office2_email", title: "Office 2 Email", type: "string" }),
-        defineField({
+    defineField({
       name: "offices",
       title: "Offices (Dynamic)",
       type: "array",
-      description: "Add unlimited offices. Each office has city, address, phone, email, flag code, and map coordinates.",
       of: [{
         type: "object",
         fields: [
@@ -114,9 +402,9 @@ export const contact = defineType({
           defineField({ name: "address_fa", title: "Address (Farsi)", type: "string" }),
           defineField({ name: "phone", title: "Phone", type: "string" }),
           defineField({ name: "email", title: "Email", type: "string" }),
-          defineField({ name: "flag_code", title: "Flag Code (e.g., ir, cn, de)", type: "string" }),
-          defineField({ name: "lat", title: "Latitude (for map)", type: "number" }),
-          defineField({ name: "lng", title: "Longitude (for map)", type: "number" }),
+          defineField({ name: "flag_code", title: "Flag Code", type: "string" }),
+          defineField({ name: "lat", title: "Latitude", type: "number" }),
+          defineField({ name: "lng", title: "Longitude", type: "number" }),
         ],
       }],
     }),
@@ -132,6 +420,9 @@ export const contact = defineType({
   ],
 });
 
+// ═══════════════════════════════════════════════════════
+// ABOUT
+// ═══════════════════════════════════════════════════════
 export const about = defineType({
   name: "about",
   title: "About Page",
@@ -170,6 +461,9 @@ export const about = defineType({
   ],
 });
 
+// ═══════════════════════════════════════════════════════
+// HERO
+// ═══════════════════════════════════════════════════════
 export const hero = defineType({
   name: "hero",
   title: "Story Hero",
@@ -207,4 +501,3 @@ export const hero = defineType({
     defineField({ name: "land_steps", title: "Land Steps", type: "array", of: [{ type: "string" }] }),
   ],
 });
-
